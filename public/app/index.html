@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
 /* One phone column: header, one main thing per screen, floating nav. Three Themes share one token set. */
 :root{
@@ -153,6 +153,7 @@ html[data-theme="atlas"] .habit{border-radius:8px}
 html[data-theme="atlas"] .tick{border-radius:6px}
 .hcount{font-size:.74rem;color:var(--faint);font-weight:600;display:none}
 html[data-theme="atlas"] .hcount{display:inline}
+.demobar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:16px;border:1px dashed var(--accent);text-align:left;font-weight:600}
 .note{font-size:.9rem;color:var(--soft);text-align:center}
 .quiet-link{background:none;border:0;color:var(--accent);font-weight:600;padding:8px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 
@@ -290,6 +291,7 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
     <button class="btn primary block" type="button" id="loadPlan">Open My Planner</button>
     <button class="quiet-link" type="button" id="loadDemo">Just looking? Try Maya's example</button>
     <p class="small soft">Have a Backup Code instead? Paste it in the same box.</p>
+    <p class="small soft">Tip: add this page to your Home Screen first, then open it from there and paste. On iPhone that keeps your planner in the app.</p>
   </section>
 
   <!-- Theme pick after first load -->
@@ -306,6 +308,7 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
 
   <!-- Today -->
   <section class="screen" id="s-today" hidden>
+    <div class="demobar" id="demoBar" hidden><span>You are looking at Maya's example.</span><button class="btn primary" type="button" id="demoExit">Paste My Plan Code</button></div>
     <div>
       <div class="eyebrow" id="todayDate"></div>
       <h1 id="hello" style="margin-top:6px"></h1>
@@ -417,22 +420,27 @@ function nice(s,opt){return parse(s).toLocaleDateString('en-US',opt||{day:'numer
 function monday(d){var x=parse(iso(d));var wd=(x.getDay()+6)%7;return addDays(x,-wd)}
 
 /* Plan parsing, forgiving */
+function fixNewlines(t){var o='',inS=false,e2=false;for(var i=0;i<t.length;i++){var ch=t[i];if(inS){if(e2){e2=false}else if(ch==='\\'){e2=true}else if(ch==='"'){inS=false}else if(ch==='\n'||ch==='\r'){if(ch==='\n')o+='\\n';continue}else if(ch==='\t'){o+=' ';continue}}else if(ch==='"'){inS=true}o+=ch}return o}
 function cleanJSON(txt){
   var t=String(txt||'').trim();
   if(/^TNB1:/.test(t))return {backup:t};
-  t=t.replace(/```[a-z]*/gi,'').replace(/[“”„″]/g,'"').replace(/[‘’]/g,"'");
+  t=t.replace(/```[a-z]*/gi,'');
   var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('none');
-  t=t.slice(a,b+1).replace(/,\s*([}\]])/g,'$1');
-  try{return JSON.parse(t)}catch(e){}
-  // Claude sometimes breaks lines inside a string (the letter). Escape raw newlines that sit inside quotes.
-  var o='',inS=false,esc2=false;for(var i=0;i<t.length;i++){var ch=t[i];if(inS){if(esc2){esc2=false}else if(ch==='\\'){esc2=true}else if(ch==='"'){inS=false}else if(ch==='\n'||ch==='\r'){if(ch==='\n')o+='\\n';continue}else if(ch==='\t'){o+=' ';continue}}else if(ch==='"'){inS=true}o+=ch}
-  return JSON.parse(o);
+  var raw=t.slice(a,b+1);
+  // Try the code as Claude wrote it first, so curly quotes inside the letter stay safe.
+  var tries=[raw,fixNewlines(raw),raw.replace(/,\s*([}\]])/g,'$1')];
+  var norm=raw.replace(/[“”„″]/g,'"').replace(/[‘’]/g,"'").replace(/,\s*([}\]])/g,'$1');
+  tries.push(norm,fixNewlines(norm));
+  for(var k=0;k<tries.length;k++){try{return JSON.parse(tries[k])}catch(e){}}
+  throw new Error('parse');
 }
 function normalize(p){
   if(!p||typeof p!=='object')throw new Error('bad');
   if(!p.name||!p.challenges||!p.challenges.length)throw new Error('missing');
   p.keys=(p.keys||[]).slice(0,5);p.objectives=p.objectives||[];p.wheel=p.wheel||[];p.rules=p.rules||[];
-  p.challenges=p.challenges.slice(0,4).map(function(c,i){c.name=c.name||('Challenge '+(i+1));c.habits=(c.habits||[]).filter(function(h){return h&&(h.name||typeof h==='string')}).map(function(h){return typeof h==='string'?{name:h,min:''}:{name:h.name,min:h.min||h.minimum||''}}).slice(0,3);return c});
+  var okDate=function(d){var x=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(d||''));if(!x){var n=new Date(d);if(isNaN(n))throw new Error('date');return iso(n)}return iso(new Date(+x[1],+x[2]-1,+x[3]))};
+  p.challenges=p.challenges.slice(0,4).map(function(c,i){c.name=c.name||('Challenge '+(i+1));c.start=okDate(c.start);c.end=okDate(c.end);c.habits=(c.habits||[]).filter(function(h){return h&&(h.name||typeof h==='string')}).map(function(h){return typeof h==='string'?{name:h,min:''}:{name:h.name,min:h.min||h.minimum||''}}).slice(0,3);return c});
+  if(p.planning&&p.planning.start){try{p.planning={start:okDate(p.planning.start),end:okDate(p.planning.end||p.planning.start)}}catch(e){p.planning=null}}
   if(!p.planning){var last=p.challenges[p.challenges.length-1];p.planning={start:iso(addDays(parse(last.end),8)),end:iso(addDays(parse(last.end),60))}}
   p.year=p.year||parse(p.challenges[0].start).getFullYear();
   return p;
@@ -478,6 +486,7 @@ function themeCard(big){
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 function renderToday(){
+  $('demoBar').hidden=!S.demo;
   var P=S.plan,ph=phase(),ci=currentCI(ph),hs=habitsFor(ci),c=P.challenges[ci];
   var hour=TODAY.getHours();var greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
   $('todayDate').textContent=TODAY.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
@@ -676,11 +685,12 @@ $('loadPlan').addEventListener('click',function(){
   var v=$('planIn').value;$('planErr').textContent='';
   if(!v.trim()){$('planErr').textContent='Paste your Plan Code first.';return}
   try{var o=cleanJSON(v);if(o.backup){S=decodeBackup(o.backup);save();applyTheme(S.theme);applyFs();markShown();show('today');toast('Your year is back.');return}
-    S.plan=normalize(o);save();show(S.theme?'today':'pick');if(S.theme)markShown();}
+    S.plan=normalize(o);S.demo=false;save();show(S.theme?'today':'pick');if(S.theme)markShown();}
   catch(e){$('planErr').textContent='That code didn\'t quite read. Copy the whole block from Claude, from the first { to the last }, and try again. Or ask Claude: "Please give me my Plan Code again."'}
 });
-$('loadDemo').addEventListener('click',function(){S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));save();show('pick')});
+$('loadDemo').addEventListener('click',function(){S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;save();show('pick')});
 $('ciSave').addEventListener('click',saveCheckin);
+$('demoExit').addEventListener('click',function(){var th=S.theme,fs=S.fs;S=blank();S.theme=th;S.fs=fs;save();show('welcome')});
 $('rerate').addEventListener('click',openRerate);
 $('shotBtn').addEventListener('click',screenshotMode);
 $('openSettings').addEventListener('click',openSheet);

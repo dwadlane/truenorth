@@ -95,10 +95,10 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. Tap the copy button on the code block.
-2. On my phone, open https://truenorth-compass.pages.dev/app
-3. Paste the code into the box and tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas.
-4. Add it to my home screen. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.
+1. On my phone, open https://truenorth-compass.pages.dev/app
+2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
+3. Come back here and tap the copy button on the code block.
+4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.
 5. Once a month, tap Copy My Backup Code in the app's Settings and paste it into my notes. It brings my whole year back on any phone.
 
 If the planner says the code didn't read, I will ask "Please give me my Plan Code again." Give it again, complete, in one code block.
