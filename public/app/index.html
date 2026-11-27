@@ -269,28 +269,100 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
 .tpick b{font-size:1.9rem;line-height:1}
 .confirm{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Cold user layer: help, tour, moment cards, ceremonies, flows */
+.top-r{display:flex;gap:8px;align-items:center}
+.fsq{display:flex;gap:6px}
+.fsq .icon-btn{font-weight:700;font-size:.85rem}
+.pace{white-space:normal;text-align:left}
+.pace .dot{flex:none}
+.linkish{background:none;border:0;padding:6px 0;min-height:40px;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:2px;text-align:left}
+.info{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font:700 .68rem/1 var(--sans);font-style:normal;margin-left:5px;opacity:.75;flex:none;position:relative}
+.hstr{cursor:pointer;display:inline-flex;align-items:center;padding:4px 0}
+.mcard{background:var(--card);border:1px solid var(--accent);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;box-shadow:0 14px 34px var(--glow)}
+html[data-theme="midnight"] .mcard{background:rgba(20,23,28,.94)}
+.mcard h3{font-family:var(--hfont);font-weight:var(--hw);letter-spacing:var(--hls);font-size:1.35rem;line-height:1.15}
+html[data-theme="midnight"] .mcard h3{font-size:1.6rem}
+.mcard p{margin:0}
+.mcard .row>.btn{flex:1 1 9rem;min-height:48px}
+.mcard textarea{margin-top:4px}
+.over{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 64px) max(20px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(20px,env(safe-area-inset-right,0px))}
+.over::before{content:"";position:fixed;width:34rem;height:28rem;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);top:-10rem;left:50%;margin-left:-17rem;pointer-events:none}
+.over-in{position:relative;max-width:30rem;margin:auto;width:100%;display:flex;flex-direction:column;gap:18px;text-align:center}
+.over-in.left{text-align:left}
+.over .x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));z-index:2;font-size:1.3rem;font-weight:700}
+.big-n{font-family:var(--hfont);font-weight:800;font-size:4.2rem;line-height:.95;letter-spacing:-.03em;color:var(--accent)}
+html[data-theme="midnight"] .big-n{font-weight:400;font-style:italic}
+.cere-h{font-size:2.3rem}
+.hpills{display:flex;flex-direction:column;gap:8px}
+.hpills span{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.tour{position:fixed;inset:0;z-index:89}
+.tour-hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,6,8,.66);pointer-events:none;transition:all .3s}
+.tour-bub{position:fixed;left:16px;right:16px;max-width:30rem;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.tour-bub .row>.btn{flex:1 1 7rem}
+.yday{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding:14px;border:1px dashed var(--line);border-radius:16px;text-align:left}
+.anchors{display:flex;justify-content:space-between;margin-top:-6px}
+.update{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:95;width:min(30rem,calc(100% - 28px));background:var(--card);color:var(--ink);border:1px solid var(--accent);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.update span{flex:1;font-weight:600;font-size:.92rem}
+.update small{display:block;font-weight:500;color:var(--soft);font-size:.82rem}
+.update .btn{min-height:48px;padding:0 16px}
+.sealed{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:6px 0}
+.sealed svg{width:64px;height:50px;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 14px;min-height:44px;font-size:.85rem;font-weight:600;color:var(--soft)}
+.chips button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.hrow{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left}
+.ideas{display:flex;flex-wrap:wrap;gap:6px}
+.ideas button{border:1px dashed var(--accent);background:transparent;border-radius:999px;padding:0 12px;min-height:40px;font-size:.82rem;font-weight:600;color:var(--ink)}
+.orow{display:flex;flex-direction:column;gap:8px;text-align:left}
+.past{display:flex;flex-direction:column;gap:10px}
+.pcard{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left}
+.pcard b{font-family:var(--hfont);font-weight:var(--hw);font-size:1.3rem;display:block}
+.nextai{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--accent);border-radius:14px}
+.nextai .row a{flex:1 1 8rem;text-decoration:none}
+dl.gl{margin:0;display:flex;flex-direction:column;gap:10px}
+dl.gl dt{font-weight:700}
+dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
+.help-p{margin:0;color:var(--soft);font-size:.95rem}
+.tipsheet{z-index:57}
+#help{z-index:55}
+.ok-line{font-size:.86rem;font-weight:600;color:var(--tick)}
+
 </style>
 </head>
 <body>
 <div class="ambient" id="ambient" aria-hidden="true"></div>
+<div class="update" id="update" role="status" hidden><span>A fresh version of TrueNorth is ready.<small>Your plan stays put.</small></span><button class="btn primary" type="button" id="updBtn">Refresh</button></div>
 <div class="app" id="app">
   <header class="top">
     <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><g class="needle"><path d="M16 4.5l3.2 11.5H12.8z" fill="var(--accent)"/><path d="M16 27.5l-3.2-11.5h6.4z" fill="currentColor" opacity=".35"/></g><circle cx="16" cy="16" r="1.8" fill="var(--bg)"/></svg>TrueNorth</div>
-    <button class="icon-btn" id="openSettings" type="button" aria-label="Open Settings" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+    <div class="top-r">
+      <span class="fsq" id="fsQuick" role="group" aria-label="Text size"><button class="icon-btn" type="button" data-fs="-1" aria-label="Smaller text">A-</button><button class="icon-btn" type="button" data-fs="1" aria-label="Larger text">A+</button></span>
+      <button class="icon-btn" id="openSettings" type="button" aria-label="Open Settings" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+    </div>
   </header>
 
   <!-- Welcome: paste the Plan Code -->
   <section class="screen welcome" id="s-welcome" hidden>
-    <div class="eyebrow">Your planner is ready</div>
+    <div class="eyebrow">Your TrueNorth planner</div>
     <h1>Let's bring your <span class="gradtext">plan</span> home.</h1>
-    <p class="soft">At the end of your TrueNorth chat, Claude (or your AI) gave you a Plan Code. Copy the whole code block and paste it here.</p>
+    <p class="soft">At the end of your TrueNorth chat, your AI gave you a Plan Code. Copy the whole code block and paste it here.</p>
     <label class="q" for="planIn">Your Plan Code</label>
-    <textarea id="planIn" class="codebox" placeholder="Paste your Plan Code here" spellcheck="false" autocomplete="off"></textarea>
+    <button class="btn ghost block" type="button" id="pasteBtn">Paste My Code</button>
+    <textarea id="planIn" class="codebox" placeholder="Or long-press here and tap Paste" spellcheck="false" autocomplete="off"></textarea>
     <div class="err" id="planErr" role="alert"></div>
     <button class="btn primary block" type="button" id="loadPlan">Open My Planner</button>
-    <button class="quiet-link" type="button" id="loadDemo">Just looking? Try Maya's example</button>
-    <p class="small soft">Have a Backup Code instead? Paste it in the same box.</p>
-    <p class="small soft">Tip: add this page to your Home Screen first, then open it from there and paste. On iPhone that keeps your planner in the app.</p>
+    <div class="panel">
+      <b>No Plan Code yet?</b>
+      <span class="soft small">Your Plan Code comes at the end of your TrueNorth chat.</span>
+      <a class="btn ghost block" href="/" style="text-decoration:none">Start My TrueNorth Chat</a>
+      <button class="quiet-link" type="button" id="loadDemo">Just looking? Try Maya's example</button>
+    </div>
+    <p class="small soft" style="margin:0">Have a Backup Code instead? Paste it in the same box.</p>
+    <p class="small soft" style="margin:0">Tip: install TrueNorth first, then open it from your home screen and paste. On iPhone this matters most, because Safari and home screen apps keep separate data.</p>
   </section>
 
   <!-- Theme pick after first load -->
@@ -307,7 +379,8 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
 
   <!-- Today -->
   <section class="screen" id="s-today" hidden>
-    <div class="demobar" id="demoBar" hidden><span>You are looking at Maya's example.</span><button class="btn primary" type="button" id="demoExit">Paste My Plan Code</button></div>
+    <div class="demobar" id="demoBar" hidden><span>You're looking at Maya's example. Tap around, nothing here is saved.</span><button class="btn primary" type="button" id="demoExit">Paste My Plan Code</button></div>
+    <div id="moment"></div>
     <div>
       <div class="eyebrow" id="todayDate"></div>
       <h1 id="hello" style="margin-top:6px"></h1>
@@ -315,22 +388,25 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
     <div class="bigday" id="bigDay"></div>
     <div id="todayCard"></div>
     <div class="prog" id="prog"></div>
-    <div>
+    <div id="habitsBlock">
       <div class="prog-row" style="margin-bottom:10px;text-align:left"><h2 id="habitsTitle">Today's Habits</h2><span class="soft small" id="habitsCount"></span></div>
       <div class="hlist" id="habits"></div>
+      <div id="ydayWrap" style="text-align:left"></div>
     </div>
     <div class="note" id="todayNote"></div>
   </section>
 
   <!-- Week -->
   <section class="screen" id="s-week" hidden>
-    <div><div class="eyebrow" id="weekLabel"></div><h1 style="margin-top:6px">Sunday Check-in</h1></div>
+    <div><div class="eyebrow" id="weekLabel"></div><h1 style="margin-top:6px" id="ciTitle">Sunday Check-in</h1></div>
     <p class="soft" style="margin:0">Five minutes, three questions. The only thing you ever commit to.</p>
+    <div id="ciLate" class="small soft"></div>
     <div class="panel">
       <label class="q" for="ciWin">What is one win from this week?</label>
       <textarea id="ciWin" placeholder="Big or tiny, it counts"></textarea>
       <div class="q" id="ciScoreLabel">How was your week, 1 to 10?</div>
       <div class="scores" id="ciScore" role="group" aria-labelledby="ciScoreLabel"></div>
+      <div class="anchors small soft" aria-hidden="true"><span>1 Rough</span><span>10 Wonderful</span></div>
       <label class="q" for="ciTweak">One small tweak for next week?</label>
       <input type="text" id="ciTweak" placeholder="Something gentle">
       <button class="btn primary block" type="button" id="ciSave">Save My Check-in</button>
@@ -344,7 +420,7 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
     <div><div class="eyebrow" id="yearLabel"></div><h1 style="margin-top:6px">Your Year</h1></div>
     <div class="tl" id="timeline"></div>
     <div class="panel"><h2>Key Objectives</h2><ul class="objs" id="objs"></ul></div>
-    <div class="panel" id="letterPanel"><div class="eyebrow">Letter From Future Me</div><div class="letter" id="letter"></div></div>
+    <div class="panel" id="letterPanel"><div class="eyebrow">Letter From Future Me</div><div id="letter"></div></div>
     <div class="panel">
       <h2>Life Wheel</h2>
       <p class="soft small" style="margin:0">Where you started, where you're headed, and your latest re-rate.</p>
@@ -353,6 +429,8 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
       <button class="btn ghost block" type="button" id="rerate">Re-rate This Month</button>
       <div id="rerateBox" hidden></div>
     </div>
+    <div class="panel" id="rulesPanel"><h2>Your Kind Rules</h2><ul class="objs" id="rules"></ul></div>
+    <div class="panel" id="pastPanel" hidden><h2>Past Years</h2><div class="past" id="past"></div></div>
   </section>
 
   <!-- Theme Card -->
@@ -375,22 +453,49 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
   <div class="grab"></div>
   <h2 id="setTitle">Settings</h2>
+  <div class="sec"><h3>Help and Questions</h3><p class="small soft" style="margin:0">What every word means, switching phones, backups and privacy.</p><button class="btn ghost block" type="button" id="openHelp">Open Help</button></div>
   <div class="sec"><h3>Theme</h3><div class="swatches" id="swatches">
     <button class="sw" type="button" data-theme-set="daybreak" style="background:#fbfaf7;color:#16181d"><b style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800">Daybreak</b><span>Warm and light</span></button>
     <button class="sw" type="button" data-theme-set="midnight" style="background:#0c0e12;color:#f3efe6"><b style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#e3b46a">Midnight</b><span>Dark and gold</span></button>
     <button class="sw" type="button" data-theme-set="atlas" style="background:#0f5c52;color:#fff"><b style="font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800">Atlas</b><span>Crisp and bold</span></button>
   </div></div>
   <div class="sec"><h3>Text Size</h3><div class="row"><button class="btn ghost" type="button" id="fsDown">Smaller</button><button class="btn ghost" type="button" id="fsUp">Larger</button></div></div>
-  <div class="sec"><h3>Life Happens</h3><p class="small soft" style="margin:0" id="pauseText"></p><button class="btn ghost block" type="button" id="pauseBtn"></button></div>
+  <div class="sec"><h3>Life Happens</h3><p class="small soft" style="margin:0" id="pauseText"></p><button class="btn ghost block" type="button" id="pauseBtn"></button>
+    <p class="small soft" style="margin:0" id="heavyText"></p><button class="btn ghost block" type="button" id="heavyBtn"></button></div>
   <div class="sec"><h3>Edit My Habits</h3><p class="small soft" style="margin:0">For a new challenge, or when a habit needs to be smaller.</p><div id="hEdit"></div><button class="btn ghost block" type="button" id="hSave">Save My Habits</button></div>
-  <div class="sec"><h3>Backup Code</h3><p class="small soft" style="margin:0">Keep this code in your notes. It brings your whole year back on any phone.</p><button class="btn primary block" type="button" id="copyBackup">Copy My Backup Code</button>
-    <label class="small soft" for="restoreIn">Restore from a Backup Code</label><textarea id="restoreIn" class="codebox" placeholder="Paste a Backup Code" spellcheck="false"></textarea><button class="btn ghost block" type="button" id="restoreBtn">Restore</button></div>
-  <div class="sec"><h3>Reflect With Your AI</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new chat with Claude, ChatGPT or Gemini.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy My Month</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div></div>
+  <div class="sec"><h3>Your Calendar</h3><p class="small soft" style="margin:0">Put your year in your phone's calendar: your check-in, a monthly re-rate, each challenge start and finish, Reset Weeks, Planning Season and your letter's opening day.</p><button class="btn ghost block" type="button" id="calBtn">Add to My Calendar</button></div>
+  <div class="sec"><h3>Backup Code</h3><p class="small soft" style="margin:0">Keep this code in your notes. It brings your whole year back on any phone.</p><p class="small" style="margin:0" id="persistLine"></p>
+    <button class="btn primary block" type="button" id="copyBackup">Copy My Backup Code</button>
+    <button class="btn ghost block" type="button" id="fileBackup">Save Backup File</button>
+    <label class="small soft" for="restoreIn">Restore from a Backup Code</label><textarea id="restoreIn" class="codebox" placeholder="Paste a Backup Code" spellcheck="false"></textarea><button class="btn ghost block" type="button" id="restoreBtn">Restore</button><div id="restoreBox"></div></div>
+  <div class="sec"><h3>Reflect With Your AI</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new chat with Claude, ChatGPT or Gemini.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy My Month</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div><div id="reflectNext"></div></div>
   <div class="sec"><h3>Add to Home Screen</h3><p class="small soft" style="margin:0">Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.</p></div>
-  <div class="sec"><h3>Start Fresh</h3><div id="freshBox"><button class="btn ghost block" type="button" id="freshBtn">Load a Different Plan</button></div></div>
+  <div class="sec"><h3>Start Fresh</h3><p class="small soft" style="margin:0">Load a new Plan Code. If you've started this year, it moves to Past Years, so nothing is lost.</p><div id="freshBox"></div></div>
   <button class="btn block" type="button" id="closeSettings" style="margin-top:12px">Done</button>
 </div>
 
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="grab"></div>
+  <h2 id="helpTitle">Help</h2>
+  <div class="sec"><h3>Getting started</h3><p class="help-p">Glance at your Theme Card when you like, tick your habits if you feel like it, and do your Check-in once a week. That's the whole system.</p><button class="btn ghost block" type="button" id="replayTour">Replay the Tour</button></div>
+  <div class="sec"><h3>The words, explained</h3><dl class="gl" id="gloss"></dl></div>
+  <div class="sec"><h3>Switching phones</h3><p class="help-p">On your old phone, tap Copy My Backup Code in Settings and send it to yourself. On the new phone, open TrueNorth and paste it into the first box.</p></div>
+  <div class="sec"><h3>Backups</h3><p class="help-p">Your planner lives in this browser on this phone. Clearing your browser data, or a phone very low on space, can erase it. Save your Backup Code once a month, in your notes or as a file.</p></div>
+  <div class="sec"><h3>If TrueNorth moves house</h3><p class="help-p">If the planner ever gets a new web address, open the old one, copy your Backup Code, then paste it at the new one. Everything comes with you.</p></div>
+  <div class="sec"><h3>Privacy</h3><p class="help-p">Your planner lives only on this phone. Nothing is sent anywhere. No account, no tracking. Your session answers stay in your own AI chat.</p></div>
+  <div class="sec"><h3>Open source</h3><p class="help-p">TrueNorth is free and open source, made with love by Dwad. The code lives at github.com/dwadlane/truenorth.</p></div>
+  <button class="btn block" type="button" id="closeHelp" style="margin-top:12px">Back</button>
+</div>
+
+<div class="sheet tipsheet" id="tip" role="dialog" aria-modal="true" aria-labelledby="tipT" hidden>
+  <div class="grab"></div>
+  <h2 id="tipT"></h2>
+  <p class="soft" id="tipX" style="margin:8px 0 18px"></p>
+  <button class="btn primary block" type="button" id="tipOk">Got It</button>
+</div>
+
+<div class="over" id="over" role="dialog" aria-modal="true" hidden></div>
+<div class="tour" id="tour" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="fx"></div>
 <textarea id="copyFallback" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0"></textarea>
@@ -404,10 +509,10 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var DEMO={v:1,name:"Maya",year:2027,people:"Leo, Ava and Biscuit",theme:"#Bloom2027",title:"The Steady Gardener",vision:"Grow slowly, rest deeply, say yes to the people I love.",creed:"Small steps, warm heart. Today is enough.",keys:["Rest First","Move Daily","Show Up for Ava"],letter:"Dear Maya,\nYou did it gently. You walked most mornings and your back stopped aching.\nAva learned to ride her bike with you running beside her.\nLeo says you laugh more. You said no to the extra project and yes to Sunday pancakes.\nLove, December you.",signed:{name:"Maya",date:"2026-11-27"},wheel:[{area:"Home",now:6,goal:8},{area:"Health",now:4,goal:7},{area:"Self",now:5,goal:8},{area:"Family",now:7,goal:9},{area:"Love",now:6,goal:8},{area:"Friends",now:4,goal:7},{area:"Joy and Play",now:3,goal:7},{area:"Work and Wealth",now:6,goal:7}],objectives:["Walk 150 mornings in 2027","One device-free family evening every week","Read 12 books"],challenges:[{name:"Roots",start:"2027-01-01",end:"2027-04-10",focus:"Build the morning walk",habits:[{name:"Morning Walk",min:"Shoes on, step outside"},{name:"Read 10 Pages",min:"Read one page"},{name:"Phone Off 10 PM",min:"Phone in the kitchen by 10:30"}]},{name:"Branches",start:"2027-04-18",end:"2027-07-26",focus:"Friends and play",habits:[]},{name:"Bloom",start:"2027-08-03",end:"2027-11-10",focus:"Rest and reading",habits:[]}],planning:{start:"2027-11-18",end:"2027-12-31"},rules:["Showing up counts. Opening my planner is already a win.","Win Rule: hit 80% of days and the challenge counts.","Miss a day, never miss two.","A Minimum Version still counts as a win.","Life happens: I can pause, then pick up where I left off."],safeguards:["If I skip two walks, walk 5 minutes with Biscuit.","Sunday alarm at 7 PM."],checkinDay:"Sunday"};
 
 var S=load();
-function blank(){return {plan:null,theme:null,fs:18,ticks:{},shown:{},checkins:{},wheelLog:[],pauses:[],habits:{},celebrated:{}}}
-function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);var b=blank();for(var k in b){if(!(k in o))o[k]=b[k]}return o}}catch(e){}return blank()}
-var saveOK=true;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveOK=true}catch(e){saveOK=false;toast('Saving is blocked here. Copy your Backup Code from Settings to keep your progress.')}}
+function blank(){return {ver:2,plan:null,theme:null,fs:18,ticks:{},shown:{},checkins:{},wheelLog:[],pauses:[],habits:{},celebrated:{},seen:{},objLog:[],past:[],heavy:null,lastOpen:null,lastBackup:null,letterOpen:false,tour:false,persist:null}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);var b=blank();for(var k in b){if(!(k in o))o[k]=b[k]}o.ver=2;return o}}catch(e){}return blank()}
+var saveOK=true,_ch=null;
+function save(){_ch=null;try{localStorage.setItem(KEY,JSON.stringify(S));saveOK=true}catch(e){saveOK=false;toast('Saving is blocked here. Copy your Backup Code from Settings to keep your progress.')}}
 
 /* Dates (local) */
 function iso(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
@@ -417,6 +522,9 @@ function diff(a,b){return Math.round((parse(iso(b))-parse(iso(a)))/864e5)}
 var TODAY=new Date();var T=iso(TODAY);
 function nice(s,opt){return parse(s).toLocaleDateString('en-US',opt||{day:'numeric',month:'long'})}
 function monday(d){var x=parse(iso(d));var wd=(x.getDay()+6)%7;return addDays(x,-wd)}
+function yest(){return iso(addDays(parse(T),-1))}
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function ciDayName(){var d=String((S.plan&&S.plan.checkinDay)||'Sunday').toLowerCase().slice(0,3);for(var i=0;i<7;i++)if(DAYS[i].toLowerCase().slice(0,3)===d)return DAYS[i];return 'Sunday'}
 
 /* Plan parsing, forgiving */
 function fixNewlines(t){var o='',inS=false,e2=false;for(var i=0;i<t.length;i++){var ch=t[i];if(inS){if(e2){e2=false}else if(ch==='\\'){e2=true}else if(ch==='"'){inS=false}else if(ch==='\n'||ch==='\r'){if(ch==='\n')o+='\\n';continue}else if(ch==='\t'){o+=' ';continue}}else if(ch==='"'){inS=true}o+=ch}return o}
@@ -426,7 +534,6 @@ function cleanJSON(txt){
   t=t.replace(/```[a-z]*/gi,'');
   var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('none');
   var raw=t.slice(a,b+1);
-  // Try the code as Claude wrote it first, so curly quotes inside the letter stay safe.
   var tries=[raw,fixNewlines(raw),raw.replace(/,\s*([}\]])/g,'$1')];
   var norm=raw.replace(/[“”„″]/g,'"').replace(/[‘’]/g,"'").replace(/,\s*([}\]])/g,'$1');
   tries.push(norm,fixNewlines(norm));
@@ -436,7 +543,7 @@ function cleanJSON(txt){
 function normalize(p){
   if(!p||typeof p!=='object')throw new Error('bad');
   if(!p.name||!p.challenges||!p.challenges.length)throw new Error('missing');
-  p.keys=(p.keys||[]).slice(0,5);p.objectives=p.objectives||[];p.wheel=p.wheel||[];p.rules=p.rules||[];
+  p.keys=(p.keys||[]).slice(0,5);p.objectives=p.objectives||[];p.wheel=p.wheel||[];p.rules=p.rules||[];p.safeguards=p.safeguards||[];
   var okDate=function(d){var x=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(d||''));if(!x){var n=new Date(d);if(isNaN(n))throw new Error('date');return iso(n)}return iso(new Date(+x[1],+x[2]-1,+x[3]))};
   p.challenges=p.challenges.slice(0,4).map(function(c,i){c.name=c.name||('Challenge '+(i+1));c.start=okDate(c.start);c.end=okDate(c.end);c.habits=(c.habits||[]).filter(function(h){return h&&(h.name||typeof h==='string')}).map(function(h){return typeof h==='string'?{name:h,min:''}:{name:h.name,min:h.min||h.minimum||''}}).slice(0,3);return c});
   if(p.planning&&p.planning.start){try{p.planning={start:okDate(p.planning.start),end:okDate(p.planning.end||p.planning.start)}}catch(e){p.planning=null}}
@@ -444,32 +551,75 @@ function normalize(p){
   p.year=p.year||parse(p.challenges[0].start).getFullYear();
   return p;
 }
-function decodeBackup(t){var j=decodeURIComponent(escape(atob(t.replace(/^TNB1:/,'').replace(/\s+/g,''))));var o=JSON.parse(j);if(!o.plan)throw new Error('nobackup');var b=blank();for(var k in b){if(!(k in o))o[k]=b[k]}return o}
+function decodeBackup(t){var j=decodeURIComponent(escape(atob(t.replace(/^TNB1:/,'').replace(/\s+/g,''))));var o=JSON.parse(j);if(!o.plan)throw new Error('nobackup');var b=blank();for(var k in b){if(!(k in o))o[k]=b[k]}o.ver=2;return o}
 function encodeBackup(){return 'TNB1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+var MSG={
+  empty:'Paste your Plan Code first. It\'s the block your AI gave you at the very end.',
+  save:'That\'s a Save Point. It keeps your chat\'s progress. Your Plan Code comes at the very end. Go back to your chat and type Continue.',
+  prompt:'That\'s the TrueNorth prompt. Paste it into a new chat with your AI first. Your Plan Code comes at the end.',
+  cut:'This looks cut off. Go back to your chat and tap the copy button on the code block, so you get all of it.',
+  missing:'Your code is missing part of your plan. In your chat, ask: "Please give me my Plan Code again."',
+  bad:'That code didn\'t quite read. Copy the whole block from your chat and try again. Or ask your AI: "Please give me my Plan Code again."',
+  backup:'That Backup Code didn\'t read. Paste the whole code, starting with TNB1:'
+};
+function readCode(v){
+  v=String(v||'');if(!v.trim())return {error:MSG.empty};
+  if(/TRUENORTH SAVE POINT/i.test(v))return {error:MSG.save};
+  if(/TrueNorth AnnualCompass guide/i.test(v))return {error:MSG.prompt};
+  var o;try{o=cleanJSON(v)}catch(e){var a=(v.match(/\{/g)||[]).length,b=(v.match(/\}/g)||[]).length;return {error:(a&&a>b)?MSG.cut:MSG.bad}}
+  if(o.backup){try{return {backup:decodeBackup(o.backup)}}catch(e){return {error:MSG.backup}}}
+  try{return {plan:normalize(o)}}catch(e){return {error:e.message==='missing'?MSG.missing:MSG.bad}}
+}
 
-/* Phase of the year */
-function pausedDaysBetween(a,b){var n=0;S.pauses.forEach(function(p){var s=parse(p.start),e=p.end?parse(p.end):TODAY;var lo=s>a?s:a,hi=e<b?e:b;var d=diff(lo,hi);if(d>=0)n+=d+1});return n}
+/* Pauses and effective dates: paused days push the finish line out */
+function pausedDaysBetween(a,b){var n=0;S.pauses.forEach(function(p){var s=parse(p.start),e=p.end?parse(p.end):parse(T);var lo=s>a?s:a,hi=e<b?e:b;var d=diff(lo,hi);if(d>=0)n+=d+1});return n}
 function isPaused(dateStr){return S.pauses.some(function(p){return dateStr>=p.start&&(!p.end||dateStr<=p.end)})}
 function activePause(){for(var i=0;i<S.pauses.length;i++)if(!S.pauses[i].end)return S.pauses[i];return null}
+function CH(){
+  if(_ch)return _ch;var shift=0;
+  _ch=S.plan.challenges.map(function(c){var s=iso(addDays(parse(c.start),shift)),e0=iso(addDays(parse(c.end),shift)),e=e0,pd=0,prev=-1,g=0;while(pd!==prev&&g++<30){prev=pd;pd=pausedDaysBetween(parse(s),parse(e));e=iso(addDays(parse(e0),pd))}shift+=pd;return {name:c.name,start:s,end:e,focus:c.focus,moved:pd>0,shift:shift}});
+  return _ch;
+}
+function PL(){var cs=CH(),sh=cs[cs.length-1].shift,P=S.plan;var st=iso(addDays(parse(P.planning.start),sh));return {start:st,end:P.planning.end<st?st:P.planning.end}}
 function phase(){
-  var P=S.plan,cs=P.challenges;
+  var cs=CH(),pl=PL();
   if(T<cs[0].start)return {kind:'before',ci:0,days:diff(TODAY,parse(cs[0].start))};
   for(var i=0;i<cs.length;i++){
     var c=cs[i];
-    if(T>=c.start&&T<=c.end){var len=diff(parse(c.start),parse(c.end))+1;var el=diff(parse(c.start),TODAY)+1;var pd=pausedDaysBetween(parse(c.start),TODAY);return {kind:'challenge',ci:i,day:Math.max(1,el-pd),len:len,elapsed:el}}
+    if(T>=c.start&&T<=c.end){var len=diff(parse(S.plan.challenges[i].start),parse(S.plan.challenges[i].end))+1;var el=diff(parse(c.start),TODAY)+1;var pd=pausedDaysBetween(parse(c.start),parse(T));return {kind:'challenge',ci:i,day:Math.max(1,Math.min(len,el-pd)),len:len,elapsed:el}}
     var next=cs[i+1];var restEnd=iso(addDays(parse(c.end),7));
     if(T>c.end&&T<=restEnd&&(!next||T<next.start))return {kind:'reset',ci:i,next:i+1<cs.length?i+1:null};
     if(next&&T>c.end&&T<next.start)return {kind:'reset',ci:i,next:i+1};
   }
-  if(P.planning&&T>=P.planning.start&&T<=P.planning.end)return {kind:'planning',ci:cs.length-1};
-  if(T<(P.planning&&P.planning.start||'9'))return {kind:'reset',ci:cs.length-1,next:null};
+  if(T>=pl.start&&T<=pl.end)return {kind:'planning',ci:cs.length-1};
+  if(T<pl.start)return {kind:'reset',ci:cs.length-1,next:null};
   return {kind:'after',ci:cs.length-1};
 }
+function ciForDate(k){var cs=CH();for(var i=0;i<cs.length;i++)if(k<=cs[i].end)return i;return cs.length-1}
 function habitsFor(ci){var o=S.habits[ci];if(o&&o.length)return o;var c=S.plan.challenges[ci];if(c&&c.habits&&c.habits.length)return c.habits;for(var i=ci;i>=0;i--){var h=S.habits[i]||S.plan.challenges[i].habits;if(h&&h.length)return h}return []}
+function chosen(ci){var c=S.plan.challenges[ci];return !!((S.habits[ci]&&S.habits[ci].length)||(c&&c.habits&&c.habits.length))}
 function currentCI(ph){return ph.kind==='reset'&&ph.next!=null?ph.next:ph.ci}
+function heavyOn(){return !!(S.heavy&&T>=S.heavy&&T<=iso(addDays(parse(S.heavy),6)))}
+
+/* Stats */
+function firstDay(){var k=Object.keys(S.shown).concat(Object.keys(S.ticks)).sort();return k[0]||T}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+function anyTick(k){var t=S.ticks[k];return !!(t&&Object.keys(t).some(function(x){return t[x]}))}
+function challengeStats(ci){var c=CH()[ci];var fd=firstDay();var start=parse(c.start>fd?c.start:fd);var end=TODAY<parse(c.end)?TODAY:parse(c.end);var wins=0,elapsed=0;
+  for(var d=new Date(start);d<=end;d=addDays(d,1)){var k=iso(d);if(isPaused(k))continue;var any=anyTick(k);if(k===T&&!any)continue;elapsed++;if(any)wins++}
+  return {wins:wins,elapsed:elapsed,rate:elapsed?wins/elapsed:1}}
+function idxOn(k,name){var hs=habitsFor(ciForDate(k));for(var j=0;j<hs.length;j++)if(hs[j].name===name)return j;return -1}
+/* Habit strength follows the habit by name across challenges. It grows faster early, and needs about a month of days to reach Rooted. */
+function habitStats(name){var fd=firstDay(),m=Math.pow(.5,1/14),sc=0,n=0,total=0;
+  for(var d=parse(fd);d<=TODAY;d=addDays(d,1)){var k=iso(d);var j=idxOn(k,name);if(j<0)continue;var t=S.ticks[k];var v=t&&t[j];if(v)total++;if(isPaused(k))continue;if(k===T&&!v)continue;if(!v&&!inCh(k))continue;sc=sc*m+(v?1-m:0);n++}
+  if(!n)return {strength:null,total:total};
+  var corr=sc/(1-Math.pow(m,n)),conf=Math.sqrt(Math.min(1,n/30));return {strength:Math.round(corr*conf*100),total:total}}
+function inCh(k){return CH().some(function(c){return k>=c.start&&k<=c.end})}
+function strengthWord(p){return p<25?'Seedling':p<60?'Growing':p<85?'Strong':'Rooted'}
 
 /* Rendering helpers */
-var compass=function(cls){return '<svg class="emblem '+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/>'+[0,45,90,135,180,225,270,315].map(function(a){var r=a%90===0?40:37;var x=50+Math.sin(a*Math.PI/180)*r,y=50-Math.cos(a*Math.PI/180)*r;var x2=50+Math.sin(a*Math.PI/180)*44,y2=50-Math.cos(a*Math.PI/180)*44;return '<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>'}).join('')+'<g class="needle-big" style="transform-origin:50px 50px"><path d="M50 14l7 36H43z" fill="var(--accent)"/><path d="M50 86l-7-36h14z" fill="currentColor" fill-opacity=".45"/></g><circle cx="50" cy="50" r="4" fill="currentColor"/><text x="50" y="11" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" fill-opacity=".7" font-family="Inter,sans-serif">N</text></svg>'};
+var INFO='<i class="info" aria-hidden="true">i</i>';
+var compass=function(cls){return '<svg class="emblem '+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/>'+[0,45,90,135,180,225,270,315].map(function(a){var r=a%90===0?40:37;var x=50+Math.sin(a*Math.PI/180)*r,y=50-Math.cos(a*Math.PI/180)*r;var x2=50+Math.sin(a*Math.PI/180)*44,y2=50-Math.cos(a*Math.PI/180)*44;return '<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>'}).join('')+'<g class="needle-big" style="transform-origin:50px 50px"><path d="M50 14l7 36H43z" fill="var(--accent)"/><path d="M50 86l-7-36h14z" fill="currentColor" fill-opacity=".45"/></g><circle cx="50" cy="50" r="4" fill="currentColor"/></svg>'};
 function themeCard(big){
   var P=S.plan;
   var h='<div class="tcard'+(big?' bigcard':'')+'">';
@@ -483,62 +633,74 @@ function themeCard(big){
   return h+'</div>';
 }
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function btns(list){return '<div class="row">'+list.filter(function(b){return b&&b[0]}).map(function(b){return '<button type="button" class="btn '+(b[2]?'primary':'ghost')+'" data-act="'+b[1]+'"'+(b[3]?' data-key="'+esc(b[3])+'"':'')+'>'+b[0]+'</button>'}).join('')+'</div>'}
+function mcard(key,title,body,list,extra){return '<div class="mcard" data-card="'+esc(key)+'"><h3>'+title+'</h3>'+(body?'<p class="soft">'+body+'</p>':'')+btns(list.map(function(b){return b?[b[0],b[1],b[2],b[3]||key]:null}))+(extra||'')+'</div>'}
 
+/* Today */
 function renderToday(){
   $('demoBar').hidden=!S.demo;
-  var P=S.plan,ph=phase(),ci=currentCI(ph),hs=habitsFor(ci),c=P.challenges[ci];
-  var hour=TODAY.getHours();var greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+  var P=S.plan,ph=phase(),ci=currentCI(ph),hs=habitsFor(ci),cs=CH(),c=cs[ci],heavy=heavyOn();
+  var hour=new Date().getHours();var greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
   $('todayDate').textContent=TODAY.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
   $('hello').innerHTML=greet+', <span class="gradtext">'+esc(P.name)+'.</span>';
   $('todayCard').innerHTML=themeCard(false);
   var shownN=Object.keys(S.shown).length;
+  var showed='<button type="button" class="linkish soft small nw" data-help="showed">Showed up '+plural(shownN,'day')+INFO+'</button>';
   var prog='',big='';
+  function line(t,cls,help){return '<div class="pace'+(cls||'')+'"><span class="dot"></span>'+(help?'<button type="button" class="linkish" data-help="'+help+'">'+t+INFO+'</button>':'<span>'+t+'</span>')+'</div>'}
   if(ph.kind==='before'){
-    big=ph.days+'<small>days to go</small>';
-    prog='<div class="prog-row"><b>'+esc(c.name)+' begins '+nice(c.start)+'</b><span class="soft small">'+ph.days+' days</span></div><div class="pace"><span class="dot"></span>Warm-up days count too. Try your habits whenever you like.</div>';
+    big=ph.days+'<small>'+(ph.days===1?'day':'days')+' to go</small>';
+    prog='<div class="prog-row"><b>'+esc(c.name)+' begins '+nice(c.start)+'</b><span class="soft small">'+plural(ph.days,'day')+' to go</span></div>'+line('Warm-up days. Try your habits whenever you like. They count toward Showed Up.')+'<div class="prog-row">'+showed+'</div>';
   }else if(ph.kind==='challenge'){
     var st=challengeStats(ph.ci);var pct=Math.min(100,Math.round(ph.day/ph.len*100));
     big='Day '+ph.day+'<small>of '+ph.len+'</small>';
     var on=st.rate>=0.8||st.elapsed<3;
     prog='<div class="prog-row"><b>Challenge '+(ph.ci+1)+': '+esc(c.name)+'</b><span class="soft small">Day '+ph.day+' of '+ph.len+'</span></div><div class="bar" role="img" aria-label="Day '+ph.day+' of '+ph.len+'"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="prog-row"><div class="pace'+(on?'':' catch')+'"><span class="dot"></span>'+(on?'On Pace':'Gentle Catch-up')+(st.elapsed?' · '+st.wins+' of '+plural(st.elapsed,'day'):'')+'</div><span class="soft small nw">Showed up '+plural(shownN,'day')+'</span></div>';
-    if(activePause())prog+='<div class="pace"><span class="dot"></span>Paused for life happening. Nothing counts against you.</div>';
+      '<div class="prog-row"><div class="pace'+(on?'':' catch')+'"><span class="dot"></span><button type="button" class="linkish" data-help="'+(on?'pace':'catch')+'">'+(on?'On Pace':'Gentle Catch-up')+(st.elapsed?' · '+st.wins+' of '+plural(st.elapsed,'day'):'')+INFO+'</button></div>'+showed+'</div>';
+    if(activePause())prog+=line('Paused for life happening. Nothing counts against you. Your challenge now ends '+nice(c.end)+'.');
+    else if(c.moved)prog+=line('Your pause moved the finish to '+nice(c.end)+'.');
+    if(heavy)prog+=line('Heavy Week until '+nice(iso(addDays(parse(S.heavy),6)))+'. The Minimum is the whole goal.');
   }else if(ph.kind==='reset'){
-    var nx=ph.next!=null?P.challenges[ph.next]:null;
+    var nx=ph.next!=null?cs[ph.next]:null;
     big='Rest';
-    prog='<div class="prog-row"><b>Reset Week</b><span class="soft small">Showed up '+plural(shownN,'day')+'</span></div><div class="pace"><span class="dot"></span>'+(nx?'Rest, celebrate, then '+esc(nx.name)+' begins '+nice(nx.start)+'. Choose its 3 habits in Settings.':'Rest and celebrate. Your Planning Season is next.')+'</div>';
+    prog='<div class="prog-row"><b>Reset Week</b>'+showed+'</div>'+line(nx?'Rest and celebrate. '+esc(nx.name)+' begins '+nice(nx.start)+'.':'Rest and celebrate. Your Planning Season is next.')+
+      '<div class="row" style="justify-content:flex-start">'+(nx&&!chosen(ph.next)?'<button type="button" class="btn primary" data-act="reset3">Choose My Habits</button>':'')+'<button type="button" class="btn ghost" data-act="reset">Open My Reset Week</button></div>';
   }else if(ph.kind==='planning'){
     big='Season';
-    prog='<div class="prog-row"><b>Planning Season</b><span class="soft small">Showed up '+plural(shownN,'day')+'</span></div><div class="pace"><span class="dot"></span>Time to celebrate. Tap Copy My Year in Settings for your Year Wrapped, then start your next TrueNorth chat.</div>';
+    prog='<div class="prog-row"><b>Planning Season</b>'+showed+'</div>'+line('Time to celebrate. Watch your Year Wrapped, then plan next year.')+
+      '<div class="row"><button type="button" class="btn primary" data-act="wrapped">My Year Wrapped</button><button type="button" class="btn ghost" data-act="nextyear">Plan My Next Year</button></div>';
   }else{
-    big='Done';prog='<div class="prog-row"><b>What a year</b><span class="soft small">Showed up '+plural(shownN,'day')+'</span></div>';
+    big='Done';prog='<div class="prog-row"><b>What a year</b>'+showed+'</div>';
   }
   $('bigDay').innerHTML=big;$('prog').innerHTML=prog;
+  $('habitsBlock').hidden=ph.kind==='after';
   var tk=S.ticks[T]||{};var done=0;
-  $('habits').innerHTML=hs.map(function(h,i){var v=tk[i];if(v)done++;var cnt=habitCount(i,ci);var sg=habitStrength(i,ci);return '<div class="habit '+(v||'')+'" data-i="'+i+'"><button class="tap" type="button" aria-pressed="'+(v?'true':'false')+'"><span class="tick">'+CHECK+'</span><span><span class="hname">'+esc(h.name)+'</span><span class="hsub">'+(v==='min'?'Minimum: '+esc(h.min||'done small'):(h.min?'Tired day: '+esc(h.min):''))+' <span class="hcount">· '+plural(cnt,'day')+'</span>'+(sg!=null?' <span class="hstr" title="Habit strength grows with every tick. One missed day barely dents it.">· '+strengthWord(sg)+' '+sg+'%</span>':'')+'</span></span></button>'+(h.min?'<button class="minbtn" type="button" aria-pressed="'+(v==='min')+'">Minimum</button>':'')+'</div>'}).join('')||'<p class="soft">No habits yet. Add three tiny ones in Settings.</p>';
+  $('habits').innerHTML=hs.map(function(h,i){var v=tk[i];if(v)done++;var hst=habitStats(h.name),sg=hst.strength;
+    var sub=heavy&&!v?'Heavy Week: '+esc(h.min||'the smallest version counts'):(v==='min'?'Minimum: '+esc(h.min||'done small'):(h.min?'Tired day: '+esc(h.min):''));
+    return '<div class="habit '+(v||'')+'" data-i="'+i+'"><button class="tap" type="button" aria-pressed="'+(v?'true':'false')+'"><span class="tick">'+CHECK+'</span><span><span class="hname">'+esc(h.name)+'</span><span class="hsub">'+sub+' <span class="hcount">· '+plural(hst.total,'day')+'</span>'+(sg!=null&&hst.total?' <span class="hstr" data-help="strength">· '+strengthWord(sg)+' '+sg+'%'+INFO+'</span>':'')+'</span></span></button>'+(h.min&&!heavy?'<button class="minbtn" type="button" aria-pressed="'+(v==='min')+'">Minimum</button>':'')+'</div>'}).join('')||'<p class="soft">No habits yet. Add three tiny ones in Settings.</p>';
   $('habitsCount').textContent=hs.length?done+' of '+hs.length:'';
+  renderYday();
   var note='';
-  var wd=TODAY.getDay();var ciDay=(P.checkinDay||'Sunday').toLowerCase().slice(0,3);var names=['sun','mon','tue','wed','thu','fri','sat'];
-  if(names[wd]===ciDay&&!S.checkins[iso(monday(TODAY))])note='It\'s Check-in day. <button class="quiet-link" type="button" data-go="week">Open your Sunday Check-in</button>';
+  var wd=TODAY.getDay();var day=ciDayName();
+  if(DAYS[wd]===day&&!S.checkins[iso(monday(TODAY))])note='It\'s Check-in day. <button class="quiet-link" type="button" data-go="week">Open your '+day+' Check-in</button>';
   else if(done===hs.length&&hs.length)note='Perfect Day. Rest easy.';
   else if(!saveOK)note='Saving is blocked here. Copy your Backup Code from Settings.';
   $('todayNote').innerHTML=note;
+  $('moment').innerHTML=moment();
 }
-function habitStrength(i,ci){var c=S.plan.challenges[ci];if(!c)return null;var fd=firstDay();var s=parse(c.start>fd?c.start:fd);var e=TODAY<parse(c.end)?TODAY:parse(c.end);if(s>e)return null;var m=Math.pow(.5,1/14),sc=0,n=0;for(var d=new Date(s);d<=e;d=addDays(d,1)){var k=iso(d);if(isPaused(k))continue;var t=S.ticks[k];var v=t&&t[i];if(k===T&&!v)continue;sc=sc*m+(v?1-m:0);n++}return n?Math.round(sc*100):null}
-function strengthWord(p){return p<25?'Seedling':p<60?'Growing':p<85?'Strong':'Rooted'}
-function habitCount(i,ci){var c=S.plan.challenges[ci];var n=0;for(var d in S.ticks){if(c&&d>=c.start&&d<=c.end&&S.ticks[d][i])n++}return n}
-function firstDay(){var k=Object.keys(S.shown).concat(Object.keys(S.ticks)).sort();return k[0]||T}
-function plural(n,w){return n+' '+w+(n===1?'':'s')}
-function challengeStats(ci){var c=S.plan.challenges[ci];var fd=firstDay();var start=parse(c.start>fd?c.start:fd);var end=TODAY<parse(c.end)?TODAY:parse(c.end);var wins=0,elapsed=0;
-  for(var d=new Date(start);d<=end;d=addDays(d,1)){var k=iso(d);if(isPaused(k))continue;var t=S.ticks[k];var any=t&&Object.keys(t).some(function(x){return t[x]});if(k===T&&!any)continue;elapsed++;if(any)wins++}
-  return {wins:wins,elapsed:elapsed,rate:elapsed?wins/elapsed:1}}
-
+var ydayOpen=false;
+function canYday(){var y=yest();if(!S.plan||y<firstDay()||isPaused(y))return false;var ph=phase();if(ph.kind==='after')return false;var hs=habitsFor(ciForDate(y));if(!hs.length)return false;var t=S.ticks[y]||{};return hs.some(function(_,j){return !t[j]})||ydayOpen}
+function renderYday(){
+  var w=$('ydayWrap');if(!canYday()){w.innerHTML='';return}
+  var y=yest(),hs=habitsFor(ciForDate(y)),t=S.ticks[y]||{};
+  w.innerHTML='<button type="button" class="quiet-link" data-act="yday" aria-expanded="'+ydayOpen+'">'+(ydayOpen?'Hide yesterday':'Forgot yesterday? Tick it here.')+'</button>'+(ydayOpen?'<div class="yday"><div class="small soft">'+nice(y,{weekday:'long',day:'numeric',month:'long'})+'</div><div class="hlist">'+hs.map(function(h,i){var v=t[i];return '<div class="habit '+(v||'')+'" data-yi="'+i+'"><button class="tap" type="button" aria-pressed="'+(v?'true':'false')+'"><span class="tick">'+CHECK+'</span><span class="hname">'+esc(h.name)+'</span></button>'+(h.min?'<button class="minbtn" type="button" aria-pressed="'+(v==='min')+'">Minimum</button>':'')+'</div>'}).join('')+'</div></div>':'');
+}
+function setTickDay(day,i,mode){var tk=S.ticks[day]||(S.ticks[day]={});tk[i]=tk[i]===mode?null:mode;if(!tk[i])delete tk[i];if(!Object.keys(tk).length)delete S.ticks[day];save()}
 function setTick(i,mode){
-  var tk=S.ticks[T]||(S.ticks[T]={});
-  tk[i]=tk[i]===mode?null:mode;if(!tk[i])delete tk[i];
-  save();renderToday();
+  var was=(S.ticks[T]||{})[i];setTickDay(T,i,mode);var now=(S.ticks[T]||{})[i];renderToday();
   var hs=habitsFor(currentCI(phase()));var done=hs.filter(function(_,j){return (S.ticks[T]||{})[j]}).length;
-  if(done===hs.length&&hs.length&&!S.celebrated[T]){S.celebrated[T]=1;save();celebrate()}
+  if(done===hs.length&&hs.length&&!S.celebrated[T]){S.celebrated[T]=1;save();celebrate();return}
+  if(now&&now!==was){if(now==='min'&&!S.seen.min1){S.seen.min1=1;save();toast('Minimum Version done. It counts as a win.')}else if(now==='full'&&!S.seen.tick1){S.seen.tick1=1;save();toast('Ticked for today. Tap again to undo.')}}
 }
 function celebrate(){
   var fx=$('fx');fx.innerHTML='<div class="celebrate"><div class="cel-ring"></div><div class="cel-msg">Perfect Day</div></div>';
@@ -546,13 +708,168 @@ function celebrate(){
   setTimeout(function(){fx.innerHTML=''},2300);
 }
 
+/* Moment cards: one warm card at a time, each shown until dismissed */
+var deferredInstall=null;
+function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function moment(){
+  var P=S.plan,ph=phase(),cs=CH(),fd=firstDay(),ym=T.slice(0,7),seen=S.seen,c=cs[currentCI(ph)];
+  if(!S.tour)return mcard('tour','Welcome home, '+esc(P.name)+'.','Want a 20 second tour?',[['Show Me','tour',1],['Skip','tourend']]);
+  if(ph.kind==='after'&&!seen['done-'+T])return mcard('done-'+T,'Your '+P.year+' is complete. Ready for '+(P.year+1)+'?','Paste your new Plan Code and this year moves safely to Past Years.',[['Paste My New Plan Code','newplan',1],['Get the Prompt','nextyear']],'<div id="npBox"></div>');
+  if(S.gap&&ph.kind==='challenge'&&S.gap.to>=cs[0].start&&!seen['gap-'+S.gap.to])return mcard('gap-'+S.gap.to,'Welcome back, '+esc(P.name)+'.','No catching up needed. Today is a fresh day. Were you away? Mark those days as paused.',[['Mark as Paused','gappause',1],['Just Carry On','dismiss']]);
+  if(S.past.length&&!seen['carry-'+P.year]){var r=S.past[S.past.length-1].rooted||[];if(r.length)return mcard('carry-'+P.year,'These habits are Rooted. Bring any into '+P.year+'?',r.map(function(h){return esc(h.name)}).join(' · '),[['Bring Them','carry',1],['Start Clean','dismiss']])}
+  if(ph.kind==='planning'){
+    if(!seen.season)return mcard('season','Planning Season is here.','Time to celebrate your year and dream up the next one.',[['Start My Year Wrapped','wrapped',1],['Later','dismiss']]);
+    if(P.letter&&!S.letterOpen&&!seen['letter-'+T])return mcard('letter-'+T,'Your Letter From Future Me is ready.','You wrote it the night you planned this year.',[['Open My Letter','letter',1],['Later','dismiss']]);
+  }
+  if(ph.kind==='reset'&&!seen['reset-'+ph.ci]&&!seen['rlater-'+T])return mcard('reset-'+ph.ci,'Reset Week is here.',ph.next!=null?'Rest, celebrate, then choose your habits for '+esc(cs[ph.next].name)+'. It takes about ten minutes.':'Rest and celebrate. Your Planning Season is next.',[['Start My Reset','reset',1],['Later','dismiss',0,'rlater-'+T]]);
+  if(ph.kind==='challenge'&&ph.ci>0&&!chosen(ph.ci)&&seen['day1-'+ph.ci])return mcard('keep-'+ph.ci,'Keep the same three habits for '+esc(c.name)+'?',habitsFor(ph.ci).map(function(h){return esc(h.name)}).join(' · '),[['Keep Them','keep',1],['Choose New Ones','reset3']]);
+  var wd=TODAY.getDay(),prev=iso(addDays(monday(TODAY),-7));
+  if(wd>=1&&wd<=3&&!S.checkins[prev]&&fd<=prev&&!seen['cimiss-'+prev]&&ph.kind!=='before')return mcard('cimiss-'+prev,'Missed your check-in? No problem.','You can still do last week\'s until Wednesday.',[['Do Last Week\'s','lastweek',1],['Not Now','dismiss']]);
+  if(ph.kind==='challenge'&&ph.elapsed>1){var y=yest();if(!anyTick(y)&&!anyTick(T)&&!isPaused(y)&&fd<=y&&!seen['missed-'+T]){var sg=(P.safeguards||[])[0];return mcard('missed-'+T,'Yesterday was a rest day. That\'s allowed.','The rule is never miss two, so today even the Minimum counts.'+(sg?'<br><b>Your safeguard:</b> '+esc(sg):''),[['Got It','dismiss',1]])}}
+  var age=diff(parse(fd),TODAY);
+  if(!S.demo){
+    if(!S.lastBackup&&age>=6&&!seen.sun1)return mcard('sun1','Time to save your Backup Code.','If you ever change phones, it brings everything back.',[['Copy My Backup Code','backup',1],['Later','dismiss']]);
+    if(seen.sun1&&!seen['bk-'+ym]&&+T.slice(8)<=7&&(!S.lastBackup||diff(parse(S.lastBackup),TODAY)>=25))return mcard('bk-'+ym,'Save your Backup Code.',S.lastBackup?'Last saved '+nice(S.lastBackup)+'.':'Not saved yet.',[['Copy My Backup Code','backup',1],['Later','dismiss']]);
+  }
+  if(ph.kind!=='before'&&+T.slice(8)<=7&&fd<ym+'-01'&&!S.wheelLog.some(function(x){return x.date.slice(0,7)===ym})&&!seen['month-'+ym])return mcard('month-'+ym,'New month. Re-rate your Life Wheel?','It takes two minutes.',[['Re-rate Now','rerate',1],['Later','dismiss']]);
+  if(ph.kind==='before'&&ph.days===1&&!seen.eve)return mcard('eve','Tomorrow is Day 1 of '+esc(cs[0].name)+'.','Sleep well. Your Morning Creed will be waiting.',[['Good Night','dismiss',1]]);
+  if(!S.demo&&!standalone()){
+    var ins=deferredInstall?'It opens like an app and works offline.':'It opens like an app and works offline. Tap the three dots at the top right, then Add to Home Screen. On iPhone, tap Share, then Add to Home Screen.';
+    if(!seen.install1)return mcard('install1','Put TrueNorth on your home screen',ins,[deferredInstall?['Install TrueNorth','install',1]:null,['Not Now','dismiss',!deferredInstall]]);
+    if(!seen.install3&&age>=3)return mcard('install3','Put TrueNorth on your home screen',ins,[deferredInstall?['Install TrueNorth','install',1]:null,['Not Now','dismiss',!deferredInstall]]);
+  }
+  if(ph.kind==='before'&&!seen.cal&&!S.demo)return mcard('cal','Put your year in your calendar','Your check-in, a monthly re-rate, each challenge start and finish, Reset Weeks, Planning Season and your letter\'s opening day.',[['Add to My Calendar','cal',1],['Not Now','dismiss']]);
+  return '';
+}
+
+/* Full screen moments: Day 1 and the finale */
+function openOver(html,cls){var o=$('over');o.innerHTML='<button class="icon-btn x" type="button" data-act="close" aria-label="Close">×</button><div class="over-in '+(cls||'')+'">'+html+'</div>';o.hidden=false;document.documentElement.style.overflow='hidden';o.scrollTop=0;var f=o.querySelector('.over-in .btn');if(f)f.focus({preventScroll:true})}
+function closeOver(){$('over').hidden=true;$('over').innerHTML='';document.documentElement.style.overflow='';if(current==='today')renderToday()}
+function maybeCeremony(){
+  if(!$('over').hidden||!$('tour').hidden||!S.tour)return;
+  var ph=phase(),cs=CH();
+  for(var i=cs.length-1;i>=0;i--){var c=cs[i];if(T>c.end&&diff(parse(c.end),TODAY)<=30&&!S.seen['finale-'+i]&&challengeStats(i).wins>0){finale(i);return}}
+  if(ph.kind==='challenge'&&ph.elapsed<=3&&!S.seen['day1-'+ph.ci])day1(ph);
+}
+function day1(ph){
+  var P=S.plan,ci=ph.ci,c=CH()[ci],hs=habitsFor(ci),ask=ci>0&&!chosen(ci);
+  var h='<div class="eyebrow">Day '+ph.day+' of '+ph.len+'</div><h1 class="cere-h">'+esc(c.name)+' starts now.</h1>'+(c.focus?'<p class="soft" style="margin:0">'+esc(c.focus)+'</p>':'')+(P.creed?'<p class="creed" style="margin:0">'+esc(P.creed)+'</p>':'');
+  if(ask)h+='<h3>Keep the same three habits for '+esc(c.name)+'?</h3><div class="hpills">'+hs.map(function(x){return '<span>'+esc(x.name)+'</span>'}).join('')+'</div>'+btns([['Keep Them','keep',1],['Choose New Ones','reset3']]);
+  else h+='<div class="eyebrow">Your three habits</div><div class="hpills">'+hs.map(function(x){return '<span>'+esc(x.name)+'</span>'}).join('')+'</div>'+btns([['Let\'s Begin','close',1]]);
+  S.seen['day1-'+ci]=1;save();openOver(h);
+}
+function finale(i){
+  var c=CH()[i],st=challengeStats(i),pct=Math.round(st.rate*100),won=st.rate>=0.8,best=bestHabit(i);
+  S.seen['finale-'+i]=1;save();
+  openOver('<div class="eyebrow">Challenge '+(i+1)+' complete</div><h1 class="cere-h">'+esc(c.name)+'</h1><div class="big-n">'+pct+'%</div><p style="margin:0;font-size:1.1rem">You showed up '+st.wins+' of '+plural(st.elapsed,'day')+'.</p><h2>'+(won?'Challenge Won.':'Every day counted.')+'</h2>'+(won?'':'<p class="soft" style="margin:0">That\'s '+plural(st.wins,'day')+' of you showing up.</p>')+(best?'<p class="soft" style="margin:0">Strongest habit: <b>'+esc(best.name)+'</b>, '+plural(best.total,'day')+'.</p>':'')+btns([['Save My Card','finalecard',1],['Continue','close']]).replace('data-act="finalecard"','data-act="finalecard" data-i="'+i+'"'));
+}
+function bestHabit(ci){var b=null;habitsFor(ci).forEach(function(h){var s=habitStats(h.name);if(!b||s.total>b.total)b={name:h.name,total:s.total}});return b}
+
+/* Pictures to save or share */
+function shareOrSave(blob,name,msg){
+  try{var f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}}catch(e){}
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);if(msg)toast(msg);
+}
+function picture(eyebrow,title,lines,name){
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var x=cv.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#1b1f26');g.addColorStop(1,'#0c0e12');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.strokeStyle='rgba(227,180,106,.45)';x.lineWidth=3;x.strokeRect(60,60,960,1230);
+  x.textAlign='center';x.fillStyle='#b3ada1';x.font='600 34px Inter, sans-serif';x.fillText(eyebrow.toUpperCase(),540,230);
+  x.fillStyle='#e3b46a';x.font='italic 120px "Instrument Serif", Georgia, serif';wrap(x,title,540,400,900,124);
+  x.fillStyle='#f3efe6';x.font='48px Inter, sans-serif';var y=700;lines.forEach(function(l){y=wrap(x,l,540,y,880,64)+30});
+  x.fillStyle='#9d9a92';x.font='600 30px Inter, sans-serif';x.fillText('TrueNorth AnnualCompass',540,1210);
+  cv.toBlob(function(b){if(b)shareOrSave(b,name,'Saved to your downloads.')},'image/png');
+}
+function wrap(x,text,cx,y,max,lh){var words=String(text).split(' '),line='';for(var i=0;i<words.length;i++){var t=line?line+' '+words[i]:words[i];if(x.measureText(t).width>max&&line){x.fillText(line,cx,y);line=words[i];y+=lh}else line=t}x.fillText(line,cx,y);return y+lh}
+
+/* Reset Week, guided */
+var IDEAS={'Home':[['Tidy one surface','Put away five things'],['Ten minute reset','Clear the sink'],['Water the plants','Water one plant']],'Health':[['Walk 15 minutes','Shoes on, step outside'],['Stretch 5 minutes','One long stretch'],['Water before coffee','One glass']],'Self':[['Five quiet breaths','One slow breath'],['Journal three lines','One line'],['Phone off at 10 PM','Phone in another room by 10:30']],'Family':[['Ten minutes of undivided time','One real question'],['Dinner without phones','Phones away for dessert'],['Call family','Send a voice note']],'Love':[['Say one kind thing','A thank you'],['Ten minute walk together','Sit together two minutes'],['Plan a small date','Suggest one idea']],'Friends':[['Message one friend','Send a heart'],['Plan a catch-up','Suggest a date'],['Share something they would love','One emoji']],'Joy and Play':[['Ten minutes of a hobby','Two minutes'],['Music while cooking','One song'],['Something just for fun','One silly thing']],'Work and Wealth':[['Check spending 5 minutes','Open the app'],['One focused 25 minute block','Five focused minutes'],['Learn for 10 minutes','Read one page']]};
+function gaps(){var W=S.plan.wheel||[],L=S.wheelLog.length?S.wheelLog[S.wheelLog.length-1].scores:{};return W.map(function(w){var now=L[w.area]!=null?L[w.area]:w.now;return {area:w.area,gap:(w.goal||0)-(now||0)}}).sort(function(a,b){return b.gap-a.gap}).slice(0,2)}
+var RS=null;
+function openReset(step,next){
+  var ph=phase();if(next===undefined)next=ph.kind==='reset'?ph.next:(ph.kind==='challenge'?ph.ci:null);
+  var ended=next!=null?next-1:ph.ci;
+  var last=S.objLog.length?S.objLog[S.objLog.length-1].scores:[];
+  RS={step:step||1,next:next,ended:ended,scores:(S.plan.objectives||[]).map(function(_,i){return last[i]||null}),rows:(next!=null?habitsFor(next):[]).map(function(h){return {name:h.name,min:h.min||'',mode:'keep'}})};
+  while(RS.rows.length<3)RS.rows.push({name:'',min:'',mode:'swap'});
+  renderReset();
+}
+function renderReset(){
+  var P=S.plan,cs=CH(),st=RS.step,h='<div class="eyebrow">Reset Week · Step '+st+' of 4</div>';
+  if(st===1){var e=RS.ended,s=e>=0?challengeStats(e):null,b=e>=0?bestHabit(e):null;
+    h+='<h1 class="cere-h">Celebrate first.</h1>'+(s&&s.elapsed?'<div class="big-n">'+Math.round(s.rate*100)+'%</div><p style="margin:0">'+esc(cs[e].name)+': you showed up '+s.wins+' of '+plural(s.elapsed,'day')+'. '+(s.rate>=0.8?'Challenge Won.':'Every day counted.')+'</p>':'<p class="soft" style="margin:0">A whole challenge behind you. That counts.</p>')+(b?'<p class="soft" style="margin:0">Strongest habit: <b>'+esc(b.name)+'</b>, '+plural(b.total,'day')+'.</p>':'');
+  }else if(st===2){
+    h+='<h1 class="cere-h">How are your Key Objectives?</h1><p class="soft" style="margin:0">Rate each one, 1 to 10. Honest is kind.</p>'+(P.objectives||[]).map(function(o,i){return '<div class="orow"><b>'+esc(o)+'</b><div class="scores" role="group" aria-label="'+esc(o)+'">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" data-os="'+i+'" data-n="'+n+'" aria-pressed="'+(RS.scores[i]===n)+'" aria-label="'+n+' out of 10">'+n+'</button>'}).join('')+'</div></div>'}).join('')+((P.objectives||[]).length?'':'<p class="soft">No objectives in your plan. Skip ahead.</p>');
+  }else if(st===3){
+    if(RS.next==null){h+='<h1 class="cere-h">No new habits to choose.</h1><p class="soft" style="margin:0">Your challenges are done. Planning Season is next.</p>'}
+    else{var G=gaps();
+      h+='<h1 class="cere-h">Your habits for '+esc(cs[RS.next].name)+'</h1>'+(cs[RS.next].focus?'<p class="soft" style="margin:0">Focus: '+esc(cs[RS.next].focus)+'</p>':'')+'<p class="soft" style="margin:0">Each one under ten minutes, small enough for a bad day.</p>'+
+      RS.rows.map(function(r,i){return '<div class="hrow"><div class="chips" role="group" aria-label="Habit '+(i+1)+'">'+[['keep','Keep'],['small','Make Smaller'],['swap','Swap']].map(function(m){return '<button type="button" data-hm="'+i+'" data-m="'+m[0]+'" aria-pressed="'+(r.mode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div>'+
+        '<input type="text" id="rn'+i+'" value="'+esc(r.name)+'" placeholder="Habit '+(i+1)+', under 10 minutes" aria-label="Habit '+(i+1)+'"'+(r.mode==='keep'&&r.name?' readonly':'')+'><input type="text" id="rm'+i+'" value="'+esc(r.min)+'" placeholder="Minimum Version for tired days" aria-label="Minimum Version for habit '+(i+1)+'"'+(r.mode==='keep'&&r.name?' readonly':'')+'>'+
+        (r.mode==='small'?'<p class="small soft" style="margin:0">Make it so small you could do it on your worst day.</p>':'')+
+        (r.mode==='swap'?'<div class="small soft">Ideas from your biggest Life Wheel gaps:</div><div class="ideas">'+G.map(function(g){return (IDEAS[g.area]||[]).map(function(d){return '<button type="button" data-idea="'+i+'" data-name="'+esc(d[0])+'" data-min="'+esc(d[1])+'">'+esc(d[0])+'</button>'}).join('')}).join('')+'</div>':'')+'</div>'}).join('');}
+  }else{
+    h+='<h1 class="cere-h">Want a second opinion?</h1><p class="soft" style="margin:0">Copy your review and paste it into a new chat with your AI for a short, kind reflection.</p>'+btns([['Copy My Review','review']])+'<div id="reviewNext"></div>';
+  }
+  h+='<div class="dots" aria-hidden="true">'+[1,2,3,4].map(function(n){return '<i class="'+(n<=st?'on':'')+'"></i>'}).join('')+'</div>'+btns([st>1?['Back','rsback']:null,[st<4?'Next':'Done','rsnext',1]]);
+  openOver(h,st===3||st===2?'left':'');
+}
+function readRows(){if(!RS||RS.step!==3||RS.next==null)return;RS.rows.forEach(function(r,i){var n=$('rn'+i),m=$('rm'+i);if(n){r.name=n.value.trim();r.min=m.value.trim()}})}
+function finishReset(){
+  var P=S.plan;
+  if(RS.scores.some(function(x){return x}))S.objLog.push({date:T,ci:RS.ended,scores:RS.scores.slice()});
+  if(RS.next!=null){var hs=RS.rows.filter(function(r){return r.name}).map(function(r){return {name:r.name,min:r.min}}).slice(0,3);if(hs.length)S.habits[RS.next]=hs}
+  if(RS.ended>=0)S.seen['reset-'+RS.ended]=1;
+  save();closeOver();toast(RS.next!=null?'Your habits for '+P.challenges[RS.next].name+' are set.':'Reset Week done. Rest well.');RS=null;
+}
+function reviewText(){
+  var P=S.plan,cs=CH(),e=RS.ended,lines=['Here is my TrueNorth challenge review. Give me a short, kind reflection and tell me whether my next three habits look right. Keep it light.',''];
+  if(e>=0){var s=challengeStats(e);lines.push('Challenge '+(e+1)+' '+cs[e].name+': '+s.wins+' of '+s.elapsed+' days ('+Math.round(s.rate*100)+'%).','Habits: '+habitsFor(e).map(function(h){var x=habitStats(h.name);return h.name+' ('+x.total+' days'+(x.strength!=null?', '+strengthWord(x.strength):'')+')'}).join(', '))}
+  (P.objectives||[]).forEach(function(o,i){lines.push('Objective: '+o+(RS.scores[i]?': '+RS.scores[i]+'/10':''))});
+  if(RS.next!=null){lines.push('','Next: '+cs[RS.next].name+(cs[RS.next].focus?', focus '+cs[RS.next].focus:'')+'.','Habits I chose: '+RS.rows.filter(function(r){return r.name}).map(function(r){return r.name+(r.min?' (Minimum: '+r.min+')':'')}).join(', '))}
+  lines.push('Biggest Life Wheel gaps: '+gaps().map(function(g){return g.area}).join(', '));
+  return lines.join('\n');
+}
+
+/* Year Wrapped and the letter */
+var WR=null;
+function wrappedSlides(){
+  var P=S.plan,cs=CH(),shown=Object.keys(S.shown).length,best=null,seenN={};
+  P.challenges.forEach(function(_,i){habitsFor(i).forEach(function(h){if(seenN[h.name])return;seenN[h.name]=1;var s=habitStats(h.name);if(!best||s.total>best.total)best={name:h.name,total:s.total}})});
+  var bw=null;Object.keys(S.checkins).forEach(function(k){var c=S.checkins[k];if(c.score&&(!bw||c.score>bw.score))bw={k:k,score:c.score,win:c.win}});
+  var won=0,ran=0;cs.forEach(function(c,i){if(T>=c.start){var s=challengeStats(i);if(s.elapsed){ran++;if(s.rate>=.8&&T>c.end)won++}}});
+  var W=P.wheel||[],L=S.wheelLog.length?S.wheelLog[S.wheelLog.length-1]:null,moves=[];
+  if(L)W.forEach(function(w){var v=L.scores[w.area];if(v!=null)moves.push({a:w.area,d:v-w.now,from:w.now,to:v})});moves.sort(function(a,b){return b.d-a.d});
+  var sl=[];
+  sl.push(['Your '+P.year,'<h1 class="cere-h">'+esc(P.theme||'Your year')+', wrapped.</h1><p class="soft" style="margin:0">'+esc(P.title||'')+'</p>']);
+  sl.push(['Showing up','<div class="big-n">'+shown+'</div><h2>days you showed up.</h2><p class="soft" style="margin:0">Every one of them counted.</p>']);
+  if(best)sl.push(['Your strongest habit','<h1 class="cere-h">'+esc(best.name)+'</h1><div class="big-n">'+best.total+'</div><p class="soft" style="margin:0">days you did it.</p>']);
+  if(bw)sl.push(['Your best week','<div class="big-n">'+bw.score+'/10</div><h2>Week of '+nice(bw.k)+'</h2>'+(bw.win?'<p class="soft" style="margin:0">Your win: '+esc(bw.win)+'</p>':'')]);
+  if(moves.length)sl.push(['Your Life Wheel','<h2>Then and now</h2><div class="hpills">'+moves.slice(0,4).map(function(m){return '<span>'+esc(m.a)+': '+m.from+' to '+m.to+'</span>'}).join('')+'</div>']);
+  sl.push(['Your challenges','<div class="big-n">'+won+' of '+cs.length+'</div><h2>challenges won.</h2><p class="soft" style="margin:0">'+(won?'The Win Rule, met.':'Every challenge you started counted.')+'</p>']);
+  if(P.letter)sl.push(['Letter From Future Me','<div class="letter">'+esc(P.letter)+'</div>','letter']);
+  sl.push(['That was your year','<h1 class="cere-h">Here\'s to '+(P.year+1)+'.</h1><p class="soft" style="margin:0">Save your picture, then plan your next year with your AI.</p>'+btns([['Save My Year Picture','yearpic',1],['Plan My Next Year','nextyear']])]);
+  return sl;
+}
+function openWrapped(n){WR={n:n||0,sl:wrappedSlides()};renderWrapped()}
+function renderWrapped(){var s=WR.sl[WR.n];if(s[2]==='letter'&&!S.letterOpen){S.letterOpen=true;save()}
+  openOver('<div class="eyebrow">'+s[0]+'</div>'+s[1]+'<div class="dots" aria-hidden="true">'+WR.sl.map(function(_,i){return '<i class="'+(i===WR.n?'on':'')+'"></i>'}).join('')+'</div>'+btns([WR.n>0?['Back','wrback']:null,WR.n<WR.sl.length-1?['Next','wrnext',1]:['Done','close']]));
+  S.seen.season=1;save()}
+function openLetter(){S.letterOpen=true;save();openOver('<div class="eyebrow">Letter From Future Me</div><div class="letter">'+esc(S.plan.letter)+'</div>'+btns([['Keep It Close','close',1]]))}
+function planningText(){return yearText().replace(/^Here is my TrueNorth year\..*\n/,'Here is my TrueNorth year, for my Planning Season. Use it for Look Back.\n')}
+function goNextYear(){try{localStorage.setItem('tn.returning',planningText())}catch(e){}location.href='/?returning=1#prompt-section'}
+
 /* Week */
-var ciScore=null;
+var ciScore=null,ciWeek=null;
 function renderWeek(){
-  var wk=iso(monday(TODAY));$('weekLabel').textContent='Week of '+nice(wk);
-  var cur=S.checkins[wk]||{};$('ciWin').value=cur.win||'';$('ciTweak').value=cur.tweak||'';ciScore=cur.score||null;
+  var cur=iso(monday(TODAY)),wk=ciWeek||cur,day=ciDayName(),prev=iso(addDays(parse(cur),-7));
+  $('ciTitle').textContent=day+' Check-in';
+  $('weekLabel').textContent='Week of '+nice(wk)+(wk!==cur?' (last week)':'');
+  var wd=TODAY.getDay(),late=wd>=1&&wd<=3&&!S.checkins[prev]&&firstDay()<=prev;
+  $('ciLate').innerHTML=wk!==cur?'<button type="button" class="quiet-link" data-act="thisweek">Back to this week</button>':(late?'Missed last week? You can still do it until Wednesday. <button type="button" class="quiet-link" data-act="lastweek">Do Last Week\'s</button>':'');
+  var c=S.checkins[wk]||{};$('ciWin').value=c.win||'';$('ciTweak').value=c.tweak||'';ciScore=c.score||null;
   $('ciScore').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" aria-pressed="'+(ciScore===n)+'" data-score="'+n+'" aria-label="'+n+' out of 10">'+n+'</button>'}).join('');
-  $('ciSaved').textContent=cur.saved?'Saved':'';
+  $('ciSaved').textContent=c.saved?'Saved':'';
   var keys=Object.keys(S.checkins).sort().reverse();
   if(!keys.length){$('histWrap').innerHTML='<p class="soft small" style="text-align:center">Your past weeks will gather here, one quiet line at a time.</p>';return}
   var pts=keys.slice(0,12).reverse().map(function(k){return S.checkins[k].score||0});
@@ -560,26 +877,32 @@ function renderWeek(){
   $('histWrap').innerHTML='<div class="panel"><h2>Past Weeks</h2>'+spark+'<div class="hist">'+keys.map(function(k){var c=S.checkins[k];return '<div class="hist-item"><div class="hist-score">'+(c.score||'·')+'</div><div><div class="small soft">Week of '+nice(k)+'</div>'+(c.win?'<p><b>Win:</b> '+esc(c.win)+'</p>':'')+(c.tweak?'<p class="soft"><b>Tweak:</b> '+esc(c.tweak)+'</p>':'')+'</div></div>'}).join('')+'</div></div>';
 }
 function saveCheckin(){
-  var wk=iso(monday(TODAY));var win=$('ciWin').value.trim(),tw=$('ciTweak').value.trim();
+  var cur=iso(monday(TODAY)),wk=ciWeek||cur;var win=$('ciWin').value.trim(),tw=$('ciTweak').value.trim();
   if(!win&&!ciScore&&!tw){$('ciSaved').textContent='Add a win, a score or a tweak first.';return}
-  S.checkins[wk]={win:win,score:ciScore,tweak:tw,saved:new Date().toISOString()};save();renderWeek();$('ciSaved').textContent=saveOK?'Saved. See you next Sunday.':'Could not save here. Copy your Backup Code.';
+  S.checkins[wk]={win:win,score:ciScore,tweak:tw,saved:new Date().toISOString()};save();var was=ciWeek;ciWeek=null;renderWeek();
+  $('ciSaved').textContent=saveOK?(was?'Last week saved. Thank you for coming back to it.':'Saved. See you next '+ciDayName()+'.'):'Could not save here. Copy your Backup Code.';
 }
 
 /* Year */
 function renderYear(){
-  var P=S.plan,ph=phase();$('yearLabel').textContent=String(P.year);
-  var h='';P.challenges.forEach(function(c,i){
+  var P=S.plan,ph=phase(),cs=CH(),pl=PL();$('yearLabel').textContent=String(P.year);
+  var h='';cs.forEach(function(c,i){
     var cls=(ph.kind==='challenge'&&ph.ci===i)?'now':(T>c.end?'done':'');
-    var st=T>=c.start?challengeStats(i):null;
-    var hs=habitsFor(i);
-    h+='<div class="tl-item '+cls+'"><div class="tl-dates">'+nice(c.start,{day:'numeric',month:'short'})+' to '+nice(c.end,{day:'numeric',month:'short'})+'</div><div class="tl-name">Challenge '+(i+1)+': '+esc(c.name)+'</div>'+(c.focus?'<div class="soft small">'+esc(c.focus)+'</div>':'')+(st&&st.elapsed?'<div class="small" style="color:var(--tick);font-weight:600">'+Math.round(st.rate*100)+'% of days'+(T>c.end?(st.rate>=0.8?' · Challenge won':' · Every day counted'):'')+'</div>':'')+(hs.length&&(T>=c.start||i===0)?'<div class="small soft">'+hs.map(function(x){return esc(x.name)}).join(' · ')+'</div>':'')+'</div>';
-    var restS=addDays(parse(c.end),1),restE=addDays(parse(c.end),7);
-    h+='<div class="tl-item rest '+(ph.kind==='reset'&&ph.ci===i?'now':'')+'"><div class="tl-dates">'+nice(iso(restS),{day:'numeric',month:'short'})+' to '+nice(iso(restE),{day:'numeric',month:'short'})+' · Reset Week</div></div>';
+    var st=T>=c.start?challengeStats(i):null;var hs=habitsFor(i);
+    h+='<div class="tl-item '+cls+'"><div class="tl-dates">'+nice(c.start,{day:'numeric',month:'short'})+' to '+nice(c.end,{day:'numeric',month:'short'})+(c.moved?' · moved by your pause':'')+'</div><div class="tl-name">Challenge '+(i+1)+': '+esc(c.name)+'</div>'+(c.focus?'<div class="soft small">'+esc(c.focus)+'</div>':'')+(st&&st.elapsed?'<div class="small" style="color:var(--tick);font-weight:600">'+Math.round(st.rate*100)+'% of days'+(T>c.end?(st.rate>=0.8?' · Challenge Won':' · Every day counted'):'')+'</div>':'')+
+      '<div class="small soft">'+(chosen(i)||T>=c.start?hs.map(function(x){return esc(x.name)}).join(' · '):'Habits chosen in Reset Week')+'</div></div>';
+    var rs=addDays(parse(c.end),1),re=addDays(parse(c.end),7);
+    h+='<div class="tl-item rest '+(ph.kind==='reset'&&ph.ci===i?'now':'')+'"><div class="tl-dates">'+nice(iso(rs),{day:'numeric',month:'short'})+' to '+nice(iso(re),{day:'numeric',month:'short'})+' · Reset Week</div></div>';
   });
-  if(P.planning)h+='<div class="tl-item '+(ph.kind==='planning'?'now':'')+'"><div class="tl-dates">'+nice(P.planning.start,{day:'numeric',month:'short'})+' to '+nice(P.planning.end,{day:'numeric',month:'short'})+'</div><div class="tl-name">Planning Season</div><div class="soft small">Celebrate, get your Year Wrapped, design the next year.</div></div>';
+  h+='<div class="tl-item '+(ph.kind==='planning'?'now':'')+'"><div class="tl-dates">'+nice(pl.start,{day:'numeric',month:'short'})+' to '+nice(pl.end,{day:'numeric',month:'short'})+'</div><div class="tl-name">Planning Season</div><div class="soft small">Celebrate, get your Year Wrapped, design the next year.</div></div>';
   $('timeline').innerHTML=h;
-  $('objs').innerHTML=(P.objectives||[]).map(function(o){return '<li><span>'+esc(o)+'</span></li>'}).join('')||'<li><span class="soft">No objectives saved.</span></li>';
-  $('letterPanel').hidden=!P.letter;$('letter').textContent=P.letter||'';
+  var L=S.objLog,first=L.length?L[0].scores:[],last=L.length?L[L.length-1].scores:[];
+  $('objs').innerHTML=(P.objectives||[]).map(function(o,i){var v=last[i],f=first[i];return '<li><span>'+esc(o)+(v?'<span class="small soft" style="display:block">'+v+' of 10'+(L.length>1&&f&&v>f?', up from '+f:'')+'</span>':'')+'</span></li>'}).join('')+((P.objectives||[]).length?'<li style="display:block"><span class="small soft">You rate these in each Reset Week.</span></li>':'<li><span class="soft">No objectives saved.</span></li>');
+  $('letterPanel').hidden=!P.letter;
+  if(S.letterOpen||ph.kind==='after')$('letter').innerHTML='<div class="letter">'+esc(P.letter||'')+'</div>';
+  else $('letter').innerHTML='<div class="sealed"><svg viewBox="0 0 64 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="58" height="44" rx="5"/><path d="M3 8l29 21L61 8"/><circle cx="32" cy="29" r="6" fill="currentColor"/></svg><b>Sealed until '+nice(pl.start)+'.</b><span class="soft small">Future you wrote this for later.</span><span id="letterAsk"><button type="button" class="quiet-link" data-act="earlyask">Open It Early</button></span></div>';
+  $('rulesPanel').hidden=!(P.rules&&P.rules.length);$('rules').innerHTML=(P.rules||[]).map(function(r){return '<li><span>'+esc(r)+'</span></li>'}).join('');
+  $('pastPanel').hidden=!S.past.length;$('past').innerHTML=S.past.slice().reverse().map(function(p){return '<div class="pcard"><span class="small soft">'+p.year+(p.title?' · '+esc(p.title):'')+'</span><b>'+esc(p.theme||p.year)+'</b><span class="small soft">Showed up '+plural(p.showed,'day')+' · '+p.won+' of '+p.of+' challenges won</span></div>'}).join('');
   renderWheel();
 }
 function renderWheel(){
@@ -596,9 +919,9 @@ function renderWheel(){
   $('wheelLegend').innerHTML='<span><b style="color:var(--faint)">━</b> Start</span><span><b style="color:var(--accent)">┅</b> Goal</span>'+(latest?'<span><b style="color:var(--tick)">━</b> '+nice(latest.date,{month:'long'})+'</span>':'');
 }
 function openRerate(){
-  var W=S.plan.wheel||[];var latest=S.wheelLog.length?S.wheelLog[S.wheelLog.length-1].scores:{};
+  var W=S.plan.wheel||[];var latest=S.wheelLog.length?S.wheelLog[S.wheelLog.length-1].scores:{};var has=S.wheelLog.length>0;
   var b=$('rerateBox');b.hidden=false;
-  b.innerHTML='<div class="sliders">'+W.map(function(w,i){var v=latest[w.area]!=null?latest[w.area]:w.now;return '<div class="slider-row"><label for="sl'+i+'">'+esc(w.area)+'</label><input type="range" min="1" max="10" step="1" id="sl'+i+'" value="'+v+'" data-area="'+esc(w.area)+'"><output id="so'+i+'">'+v+'</output></div>'}).join('')+'</div><button class="btn primary block" type="button" id="rerateSave" style="margin-top:12px">Save This Month</button>';
+  b.innerHTML='<div class="sliders">'+W.map(function(w,i){var v=latest[w.area]!=null?latest[w.area]:w.now;return '<div><div class="slider-row"><label for="sl'+i+'">'+esc(w.area)+'</label><input type="range" min="1" max="10" step="1" id="sl'+i+'" value="'+v+'" data-area="'+esc(w.area)+'"><output id="so'+i+'">'+v+'</output></div><div class="small soft" style="margin-top:-4px">'+(has?'Last time':'At the start')+': '+v+' · Goal: '+(w.goal||'?')+'</div></div>'}).join('')+'</div><button class="btn primary block" type="button" id="rerateSave" style="margin-top:12px">Save This Month</button>';
   b.querySelectorAll('input[type=range]').forEach(function(r,i){r.addEventListener('input',function(){$('so'+i).textContent=r.value})});
   $('rerateSave').addEventListener('click',function(){var sc={};b.querySelectorAll('input[type=range]').forEach(function(r){sc[r.getAttribute('data-area')]=+r.value});var mk=T.slice(0,7);S.wheelLog=S.wheelLog.filter(function(x){return x.date.slice(0,7)!==mk});S.wheelLog.push({date:T,scores:sc});save();b.hidden=true;renderWheel();toast('Life Wheel saved for '+nice(T,{month:'long'})+'.')});
 }
@@ -613,10 +936,11 @@ var SCREENS=['welcome','pick','today','week','year','card'];
 function show(name){
   SCREENS.forEach(function(s){$('s-'+s).hidden=s!==name});
   var inApp=['today','week','year','card'].indexOf(name)>=0;
-  $('nav').hidden=!inApp;$('openSettings').hidden=!inApp;
+  $('nav').hidden=!inApp;$('openSettings').hidden=!inApp;$('fsQuick').hidden=inApp;
   if(inApp){current=name;document.querySelectorAll('.nav button').forEach(function(b){if(b.getAttribute('data-go')===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+  if(name!=='week')ciWeek=ciWeek&&name==='week'?ciWeek:null;
   var el=$('s-'+name);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');clearTimeout(show.t);show.t=setTimeout(function(){el.classList.remove('enter')},1100);
-  if(name==='today')renderToday();if(name==='week')renderWeek();if(name==='year')renderYear();if(name==='card')renderCard();
+  if(name==='today'){renderToday();setTimeout(maybeCeremony,250)}if(name==='week')renderWeek();if(name==='year')renderYear();if(name==='card')renderCard();
   window.scrollTo(0,0);
 }
 function applyTheme(t){
@@ -626,23 +950,71 @@ function applyTheme(t){
   var lg=document.querySelector('.logo .needle');if(lg){lg.style.animation='none';void lg.offsetWidth;lg.style.animation=''}
 }
 function applyFs(){document.documentElement.style.setProperty('--fs',S.fs+'px')}
+function bumpFs(d){S.fs=Math.max(17,Math.min(24,S.fs+d));applyFs();save()}
+
+/* Tap for Help */
+var HELP={
+  plancode:['Plan Code','The block of text your AI gives you at the end of your TrueNorth chat. It holds your whole plan. Paste it into your planner once.'],
+  backupcode:['Backup Code','Your whole year packed into one code, starting with TNB1. Keep it in your notes. It brings everything back on any phone.'],
+  themecard:['Theme Card','Your theme, Year Title, vision and Three Keys on one card. Glance at it each morning. Ten seconds is plenty.'],
+  minimum:['Minimum Version','The tiny version of a habit for tired days. It still counts as a win.'],
+  showed:['Showed Up','Every day you open TrueNorth counts. Showing up is already a win.'],
+  pace:['On Pace','You\'ve done at least one habit on 80% of days so far. That\'s the Win Rule.'],
+  catch:['Gentle Catch-up','You\'re a little under 80%. A few kind days bring you back. Even Minimum counts.'],
+  strength:['Habit Strength','It grows a little with every tick and fades slowly when you skip. One missed day barely dents it. Seedling, Growing, Strong, then Rooted.'],
+  challenge:['100 Day Challenge','Your year in three acts. Each has its own name, focus and three tiny habits.'],
+  win:['Win Rule','Show up on 80% of days and the challenge counts as won.'],
+  reset:['Reset Week','A week off after each challenge to rest, celebrate and choose your next three habits.'],
+  checkin:['Check-in','Five minutes, three questions, once a week on your check-in day. The only thing you commit to.'],
+  wheel:['Life Wheel','Eight areas of life rated 1 to 10. Re-rate it monthly to see what\'s moving.'],
+  season:['Planning Season','The last weeks of your year: celebrate, open your letter, get your Year Wrapped and plan the next one.'],
+  pause:['Pause','For sickness, travel or a hard week. Paused days don\'t count against you, and your challenge end date moves out to match.'],
+  heavy:['Heavy Week','Seven days where every habit shows as its Minimum Version. Still counts. No guilt.']
+};
+var tipFrom=null;
+function openTip(k){var h=HELP[k];if(!h)return;tipFrom=document.activeElement;$('tipT').textContent=h[0];$('tipX').textContent=h[1];var t=$('tip');t.hidden=false;$('scrim').classList.add('on');requestAnimationFrame(function(){t.classList.add('on')});$('tipOk').focus({preventScroll:true})}
+function closeTip(){var t=$('tip');t.classList.remove('on');if(!$('sheet').classList.contains('on')&&!$('help').classList.contains('on'))$('scrim').classList.remove('on');setTimeout(function(){t.hidden=true},320);if(tipFrom&&tipFrom.focus)tipFrom.focus({preventScroll:true})}
+
+/* Tour */
+var TOUR=[['#todayCard .tcard','Your Theme Card. Glance at it each morning. Ten seconds is plenty.'],['#habits','Tap a habit when you do it. Tired? Tap Minimum. It still counts.'],['.nav [data-go="week"]',function(){return 'Your '+ciDayName()+' Check-in lives here. Five minutes, once a week. The only thing you commit to.'}],['#openSettings','Backup Code, Pause, text size and Help live here.']];
+function tourStep(n){
+  var L=$('tour');document.documentElement.style.overflow='hidden';
+  if(n>=TOUR.length){L.innerHTML='<div class="tour-bub" style="top:34%"><h3 style="font-family:var(--hfont);font-size:1.5rem">That\'s it. You\'re all set.</h3>'+btns([['Let\'s Go','tourend',1]])+'</div>';L.hidden=false;L.querySelector('.btn').focus();return}
+  var el=document.querySelector(TOUR[n][0]);if(!el||!el.getClientRects().length){tourStep(n+1);return}
+  el.scrollIntoView({block:'center'});
+  setTimeout(function(){var r=el.getBoundingClientRect(),vh=innerHeight,txt=typeof TOUR[n][1]==='function'?TOUR[n][1]():TOUR[n][1];var top=Math.max(8,r.top-6),hh=Math.min(r.height+12,vh*0.5);var below=r.top+hh/2<vh/2;
+    L.innerHTML='<div class="tour-hole" style="top:'+top+'px;left:'+(r.left-6)+'px;width:'+(r.width+12)+'px;height:'+hh+'px"></div><div class="tour-bub" role="dialog" aria-live="polite" style="'+(below?'top:'+Math.min(top+hh+14,vh-230)+'px':'bottom:'+Math.max(14,vh-top+14)+'px')+'"><div class="eyebrow">'+(n+1)+' of '+TOUR.length+'</div><p style="margin:0;font-size:1.05rem">'+txt+'</p>'+btns([['Skip','tourend'],['Next','tournext',1,String(n+1)]])+'</div>';
+    L.hidden=false;var nb=L.querySelector('[data-act="tournext"]');if(nb)nb.focus({preventScroll:true})},380);
+}
+function endTour(){S.tour=true;save();$('tour').hidden=true;$('tour').innerHTML='';document.documentElement.style.overflow='';window.scrollTo(0,0);renderToday();setTimeout(maybeCeremony,250)}
 
 /* Settings */
+var hPrefill=null;
 function openSheet(){var sh=$('sheet');sh.hidden=false;renderSettings();requestAnimationFrame(function(){sh.classList.add('on');$('scrim').classList.add('on')});$('closeSettings').focus({preventScroll:true})}
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');setTimeout(function(){$('sheet').hidden=true},320)}
+function openHelp(){var h=$('help');h.hidden=false;$('gloss').innerHTML=['plancode','backupcode','themecard','minimum','showed','pace','catch','strength','challenge','win','reset','checkin','wheel','season','pause','heavy'].map(function(k){return '<div><dt>'+HELP[k][0]+'</dt><dd>'+HELP[k][1]+'</dd></div>'}).join('');$('scrim').classList.add('on');requestAnimationFrame(function(){h.classList.add('on')});h.scrollTop=0;$('closeHelp').focus({preventScroll:true})}
+function closeHelp(){$('help').classList.remove('on');if(!$('sheet').classList.contains('on'))$('scrim').classList.remove('on');setTimeout(function(){$('help').hidden=true},320)}
 function renderSettings(){
-  var ph=phase(),ci=currentCI(ph),p=activePause();
-  $('pauseText').textContent=p?'Paused since '+nice(p.start)+'. Resume whenever you are ready, right where you left off.':'Sick, travelling, or just a hard week? Pause your challenge. No guilt, no starting over.';
+  var ph=phase(),ci=currentCI(ph),p=activePause(),cs=CH();
+  var endTxt=ph.kind==='challenge'?' Your challenge ends '+nice(cs[ph.ci].end)+'.':'';
+  $('pauseText').textContent=p?'Paused since '+nice(p.start)+'.'+endTxt+' Resume whenever you are ready, right where you left off.':'Sick, travelling, or just a hard week? Pause your challenge. Paused days don\'t count, and your finish line moves out to match.';
   $('pauseBtn').textContent=p?'Resume My Challenge':'Pause My Challenge';
-  var hs=habitsFor(ci).slice();while(hs.length<3)hs.push({name:'',min:''});
+  var hv=heavyOn();$('heavyText').textContent=hv?'Heavy Week until '+nice(iso(addDays(parse(S.heavy),6)))+'. Every habit shows as its Minimum Version.':'Heavy Week: for the next seven days every habit shows as its Minimum Version. Still counts. No guilt.';
+  $('heavyBtn').textContent=hv?'End Heavy Week Early':'Start a Heavy Week';
+  var hs=(hPrefill||habitsFor(ci)).slice(0,3);hPrefill=null;while(hs.length<3)hs.push({name:'',min:''});
   $('hEdit').innerHTML='<div class="small soft">Challenge '+(ci+1)+': '+esc(S.plan.challenges[ci].name)+'</div>'+hs.map(function(h,i){return '<div class="hedit"><input type="text" id="hn'+i+'" value="'+esc(h.name)+'" placeholder="Habit '+(i+1)+', under 10 minutes" aria-label="Habit '+(i+1)+'"><input type="text" id="hm'+i+'" value="'+esc(h.min)+'" placeholder="Minimum Version for tired days" aria-label="Minimum Version for habit '+(i+1)+'"></div>'}).join('');
-  $('freshBox').innerHTML='<button class="btn ghost block" type="button" id="freshBtn">Load a Different Plan</button>';
+  $('persistLine').innerHTML=(S.persist===true?'<span class="ok-line">Saved safely on this phone.</span>':S.persist===false?'<span class="soft">This phone may clear your planner if storage runs low. Keep your Backup Code in your notes.</span>':'')+(S.lastBackup?'<span class="soft" style="display:block">Last backup: '+nice(S.lastBackup)+'.</span>':'<span class="soft" style="display:block">Not backed up yet.</span>');
+  $('freshBox').innerHTML='<button class="btn ghost block" type="button" data-act="freshopen">Load a New Plan</button>';
+  $('restoreBox').innerHTML='';$('reflectNext').innerHTML='';
 }
-function copyText(text,okMsg,btn){
-  var fb=function(){var sec=(btn&&btn.closest('.sec'))||$('sheet');var ta=sec.querySelector('.copyout');if(!ta){ta=document.createElement('textarea');ta.className='codebox copyout';ta.setAttribute('aria-label','Text to copy');ta.readOnly=true;sec.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Copying is blocked here. The text is selected in the box, copy it from your menu.')};
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(okMsg)},function(){legacy()})}else legacy()}catch(e){legacy()}
-  function legacy(){try{var t=$('copyFallback');t.value=text;t.select();if(document.execCommand('copy')){toast(okMsg);return}}catch(e){}fb()}
+function nextAI(where,lead){$(where).innerHTML='<div class="nextai"><b>'+lead+'</b><span class="small soft">Open your AI, start a new chat, paste and send.</span><div class="row"><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a></div></div>'}
+function copyText(text,okMsg,btn,after){
+  var fb=function(){var sec=(btn&&btn.closest('.sec,.over-in,.mcard'))||$('sheet');var ta=sec.querySelector('.copyout');if(!ta){ta=document.createElement('textarea');ta.className='codebox copyout';ta.setAttribute('aria-label','Text to copy');ta.readOnly=true;sec.appendChild(ta)}ta.value=text;ta.focus();ta.select();toast('Copying is blocked here. The text is selected in the box, copy it from your menu.');if(after)after()};
+  function ok(){toast(okMsg);if(after)after()}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,function(){legacy()})}else legacy()}catch(e){legacy()}
+  function legacy(){try{var t=$('copyFallback');t.value=text;t.select();if(document.execCommand('copy')){ok();return}}catch(e){}fb()}
 }
+function copyBackup(btn){copyText(encodeBackup(),'Backup Code copied. Paste it into your notes.',btn,function(){S.lastBackup=T;save();if(!$('sheet').hidden)renderSettings()})}
 function monthText(){
   var P=S.plan,mk=T.slice(0,7),lines=[];
   lines.push('Here is my TrueNorth month. Give me a warm 5 line reflection: what went well, one pattern you notice, and one tiny tweak. Keep it kind.','');
@@ -653,10 +1025,10 @@ function monthText(){
   return lines.join('\n');
 }
 function yearText(){
-  var P=S.plan,lines=[];
+  var P=S.plan,cs=CH(),lines=[];
   lines.push('Here is my TrueNorth year. Write my Year Wrapped: my Year Title, my top 3 moments, my best week, the habit I showed up for most, how my Life Wheel moved, and a short toast to me. Then ask if I\'m ready for my Planning Season.','');
-  lines.push('Me: '+P.name+' · '+P.year+' · Theme '+P.theme+(P.title?' · Year Title: '+P.title:''),'Vision: '+(P.vision||''),'Key Objectives: '+(P.objectives||[]).join('; '),'Days showed up: '+Object.keys(S.shown).length,'');
-  P.challenges.forEach(function(c,i){var st=T>=c.start?challengeStats(i):{wins:0,elapsed:0,rate:0};lines.push('Challenge '+(i+1)+' '+c.name+' ('+c.start+' to '+c.end+'): '+st.wins+' of '+st.elapsed+' days. Habits: '+habitsFor(i).map(function(h,j){return h.name+' ('+habitCount(j,i)+' days)'}).join(', '))});
+  lines.push('Me: '+P.name+' · '+P.year+' · Theme '+P.theme+(P.title?' · Year Title: '+P.title:''),'Vision: '+(P.vision||''),'Key Objectives: '+(P.objectives||[]).map(function(o,i){var L=S.objLog.length?S.objLog[S.objLog.length-1].scores:[];return o+(L[i]?' ('+L[i]+'/10)':'')}).join('; '),'Days showed up: '+Object.keys(S.shown).length,'');
+  cs.forEach(function(c,i){var st=T>=c.start?challengeStats(i):{wins:0,elapsed:0,rate:0};lines.push('Challenge '+(i+1)+' '+c.name+' ('+c.start+' to '+c.end+'): '+st.wins+' of '+st.elapsed+' days. Habits: '+habitsFor(i).map(function(h){return h.name+' ('+habitStats(h.name).total+' days in all)'}).join(', '))});
   lines.push('','Life Wheel at the start: '+(P.wheel||[]).map(function(w){return w.area+' '+w.now+' (goal '+w.goal+')'}).join(', '));
   S.wheelLog.forEach(function(x){lines.push('Life Wheel '+x.date+': '+Object.keys(x.scores).map(function(k){return k+' '+x.scores[k]}).join(', '))});
   lines.push('','Weekly check-ins:');Object.keys(S.checkins).sort().forEach(function(k){var c=S.checkins[k];lines.push(k+': '+(c.score||'?')+'/10. Win: '+(c.win||'-')+'. Tweak: '+(c.tweak||'-'))});
@@ -664,58 +1036,163 @@ function yearText(){
   return lines.join('\n');
 }
 
+/* Calendar file */
+function icsText(){
+  var P=S.plan,cs=CH(),pl=PL(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TrueNorth//AnnualCompass//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:TrueNorth '+P.year],n=0;
+  function d8(s){return s.replace(/-/g,'')}
+  function ie(s){return String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n')}
+  function ev(date,title,desc,rule){L.push('BEGIN:VEVENT','UID:tn-'+P.year+'-'+(n++)+'-'+d8(date)+'@truenorth','DTSTAMP:'+d8(T)+'T000000Z','DTSTART;VALUE=DATE:'+d8(date),'DTEND;VALUE=DATE:'+d8(iso(addDays(parse(date),1))),'SUMMARY:'+ie(title),'DESCRIPTION:'+ie(desc));if(rule)L.push(rule);L.push('END:VEVENT')}
+  var day=ciDayName(),wi=DAYS.indexOf(day),d=parse(T);while(d.getDay()!==wi)d=addDays(d,1);
+  ev(iso(d),'TrueNorth '+day+' Check-in','Five minutes, three questions. Open TrueNorth.','RRULE:FREQ=WEEKLY;UNTIL='+d8(pl.end));
+  var m1=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);ev(iso(m1),'TrueNorth: Re-rate your Life Wheel','Two minutes in the Year tab.','RRULE:FREQ=MONTHLY;BYMONTHDAY=1;UNTIL='+d8(pl.end));
+  cs.forEach(function(c){if(c.start>=T)ev(c.start,'TrueNorth: Day 1 of '+c.name,c.focus||'A fresh 100 days.');if(c.end>=T){ev(c.end,'TrueNorth: '+c.name+' finale','Open TrueNorth to see how you did.');ev(iso(addDays(parse(c.end),1)),'TrueNorth: Reset Week begins','Rest, celebrate, choose your next three habits.')}});
+  ev(pl.start,'TrueNorth: Planning Season begins','Celebrate, get your Year Wrapped, plan next year.');
+  if(P.letter)ev(pl.start,'TrueNorth: Your Letter From Future Me opens','Open TrueNorth to read it.');
+  L.push('END:VCALENDAR');return L.join('\r\n');
+}
+
+/* New plans and Past Years */
+function archive(){
+  var had=Object.keys(S.ticks).length||Object.keys(S.checkins).length;if(!S.plan||S.demo||!had)return false;
+  var cs=CH(),won=0,rooted=[],seenN={};cs.forEach(function(c,i){if(T>c.end){var st=challengeStats(i);if(st.elapsed&&st.rate>=.8)won++}});
+  S.plan.challenges.forEach(function(_,i){habitsFor(i).forEach(function(h){if(seenN[h.name])return;seenN[h.name]=1;var s=habitStats(h.name);if(s.strength!=null&&s.strength>=85)rooted.push({name:h.name,min:h.min||''})})});
+  S.past.push({year:S.plan.year,name:S.plan.name,theme:S.plan.theme,title:S.plan.title,showed:Object.keys(S.shown).length,won:won,of:cs.length,rooted:rooted.slice(0,3),data:{plan:S.plan,ticks:S.ticks,shown:S.shown,checkins:S.checkins,wheelLog:S.wheelLog,pauses:S.pauses,habits:S.habits,objLog:S.objLog}});
+  return true;
+}
+function startPlan(plan){var hadYear=archive();var keep={theme:S.theme,fs:S.fs,past:S.past,tour:S.tour,lastBackup:S.lastBackup,persist:S.persist};S=blank();for(var k in keep)S[k]=keep[k];S.plan=plan;S.demo=false;save();return hadYear}
+function newCodeUI(box){
+  $(box).innerHTML='<label class="small soft" for="'+box+'In">Paste your new Plan Code</label><textarea id="'+box+'In" class="codebox" spellcheck="false" autocomplete="off" placeholder="Long-press here and tap Paste"></textarea><div class="err" role="alert" id="'+box+'Err"></div><button class="btn primary block" type="button" data-act="newcheck" data-key="'+box+'">Check My Code</button>';
+  $(box+'In').focus();
+}
+var pendingNew=null;
+function newCheck(box){
+  var r=readCode($(box+'In').value);if(r.error){$(box+'Err').textContent=r.error;return}
+  if(r.backup){pendingNew={backup:r.backup};$(box).innerHTML='<div class="confirm"><b>Replace this phone\'s year with the one in your Backup Code?</b><span class="small soft">Copy this phone\'s Backup Code first if you want to keep it.</span>'+btns([['Keep This One','newno'],['Yes, Restore','newyes',1]])+'</div>';return}
+  pendingNew={plan:r.plan};var had=Object.keys(S.ticks).length||Object.keys(S.checkins).length;
+  $(box).innerHTML='<div class="confirm">'+(had&&!S.demo?'<b>Start your '+r.plan.year+' plan?</b><span class="small soft">Your '+S.plan.year+' stays safe in Past Years.</span>'+btns([['Not Yet','newno'],['Start My New Year','newyes',1]]):'<b>Replace your plan with this one?</b><span class="small soft">You haven\'t started this plan yet, so nothing is lost.</span>'+btns([['Keep My Plan','newno'],['Yes, Replace','newyes',1]]))+'</div>';
+}
+function newYes(){
+  var p=pendingNew;pendingNew=null;if(!p)return;
+  if(p.backup){S=p.backup;save();applyTheme(S.theme);applyFs();markShown();closeSheet();show('today');toast('Your year is back.');return}
+  var had=startPlan(p.plan);markShown();closeSheet();show('today');toast(had?'Welcome to '+S.plan.year+', '+S.plan.name+'. Your last year is in Past Years.':'Your new plan is in. Welcome home, '+S.plan.name+'.');
+}
+
 /* Toast */
-var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},3200)}
+var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},3600)}
 
 /* Ambient stars */
 (function(){var a=$('ambient');var h='';for(var i=0;i<22;i++){h+='<span class="star" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*28).toFixed(1)+'%;animation:tw '+(3+Math.random()*4).toFixed(1)+'s ease-in-out '+(Math.random()*4).toFixed(1)+'s infinite"></span>'}a.innerHTML=h;var st=document.createElement('style');st.textContent='@media (prefers-reduced-motion:no-preference){@keyframes tw{0%,100%{opacity:.08}50%{opacity:.7}}html:not([data-theme=midnight]) .star{animation:none!important;opacity:0!important}@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}.ambient::before{animation:breathe 9s ease-in-out infinite}}';document.head.appendChild(st)})();
 
-/* Events */
+/* Actions */
+function dismiss(key){if(key){S.seen[key]=1;save()}renderToday()}
+function act(a,el){
+  var key=el.getAttribute('data-key');
+  switch(a){
+    case 'dismiss':dismiss(key);break;
+    case 'tour':tourStep(0);break;
+    case 'tournext':tourStep(+key);break;
+    case 'tourend':endTour();break;
+    case 'close':closeOver();break;
+    case 'install':if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(function(){deferredInstall=null;S.seen.install1=1;S.seen.install3=1;save();renderToday()})}break;
+    case 'cal':S.seen.cal=1;save();shareOrSave(new Blob([icsText()],{type:'text/calendar'}),'truenorth-'+S.plan.year+'.ics','Saved. Open it from your downloads to add these dates to your calendar.');renderToday();break;
+    case 'backup':copyBackup(el);S.seen[key]=1;save();setTimeout(renderToday,400);break;
+    case 'rerate':S.seen[key]=1;save();show('year');setTimeout(function(){openRerate();$('rerateBox').scrollIntoView({block:'start'})},200);break;
+    case 'lastweek':if(key)S.seen[key]=1;save();ciWeek=iso(addDays(monday(TODAY),-7));show('week');ciWeek=iso(addDays(monday(TODAY),-7));renderWeek();break;
+    case 'thisweek':ciWeek=null;renderWeek();break;
+    case 'gappause':if(S.gap){S.pauses.push({start:S.gap.from,end:S.gap.to});S.seen['gap-'+S.gap.to]=1;S.gap=null;save();toast('Marked as paused. Those days don\'t count against you.')}renderToday();break;
+    case 'yday':ydayOpen=!ydayOpen;renderYday();break;
+    case 'keep':var ph=phase(),ci=ph.ci;S.habits[ci]=habitsFor(ci).map(function(h){return {name:h.name,min:h.min||''}});save();closeOver();toast('Same three habits. Strength carries on.');break;
+    case 'reset':openReset(1);break;
+    case 'reset3':openReset(3);break;
+    case 'rsnext':readRows();if(RS.step<4){RS.step++;renderReset()}else finishReset();break;
+    case 'rsback':readRows();RS.step--;renderReset();break;
+    case 'review':copyText(reviewText(),'Review copied.',el,function(){nextAI('reviewNext','Copied.')});break;
+    case 'finalecard':var i=+el.getAttribute('data-i'),c=CH()[i],st=challengeStats(i);picture('Challenge '+(i+1)+' complete',c.name,[Math.round(st.rate*100)+'% of days',st.rate>=.8?'Challenge Won.':'Every day counted.',S.plan.theme||''],'truenorth-'+c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');break;
+    case 'wrapped':S.seen.season=1;save();openWrapped(0);break;
+    case 'wrnext':WR.n++;renderWrapped();break;
+    case 'wrback':WR.n--;renderWrapped();break;
+    case 'yearpic':var P=S.plan;picture('My '+P.year,P.theme||String(P.year),['Showed up '+plural(Object.keys(S.shown).length,'day'),P.title||''],'truenorth-'+P.year+'.png');break;
+    case 'letter':S.seen[key]=1;openLetter();break;
+    case 'earlyask':$('letterAsk').innerHTML='<span class="confirm" style="display:flex"><b>It\'s meant to be a surprise. Open it anyway?</b>'+btns([['Keep It Sealed','earlyno',1],['Open It','earlyyes']])+'</span>';break;
+    case 'earlyno':renderYear();break;
+    case 'earlyyes':S.letterOpen=true;save();renderYear();break;
+    case 'nextyear':goNextYear();break;
+    case 'newplan':newCodeUI('npBox');break;
+    case 'freshopen':newCodeUI('freshBox');break;
+    case 'newcheck':newCheck(key);break;
+    case 'newno':pendingNew=null;if(!$('sheet').hidden)renderSettings();renderToday();break;
+    case 'newyes':newYes();break;
+    case 'carry':S.seen[key]=1;save();var r=(S.past[S.past.length-1].rooted||[]).slice();habitsFor(0).forEach(function(h){if(r.length<3&&!r.some(function(x){return x.name===h.name}))r.push(h)});hPrefill=r;openSheet();setTimeout(function(){$('hEdit').scrollIntoView({block:'center'})},350);toast('Rooted habits added. Tap Save My Habits to keep them.');break;
+    case 'restoreno':$('restoreBox').innerHTML='';break;
+    case 'restoreyes':try{S=decodeBackup($('restoreIn').value.trim());save();applyTheme(S.theme);applyFs();markShown();closeSheet();show('today');toast('Your year is back.')}catch(e){toast(MSG.backup)}break;
+  }
+}
 document.addEventListener('click',function(e){
+  var hp=e.target.closest('[data-help]');if(hp){e.preventDefault();e.stopPropagation();openTip(hp.getAttribute('data-help'));return}
+  var ac=e.target.closest('[data-act]');if(ac){act(ac.getAttribute('data-act'),ac);return}
   var g=e.target.closest('[data-go]');if(g){show(g.getAttribute('data-go'));return}
-  var hb=e.target.closest('.habit');
-  if(hb){var i=+hb.getAttribute('data-i');if(e.target.closest('.minbtn'))setTick(i,'min');else if(e.target.closest('.tap'))setTick(i,'full');return}
+  var fsb=e.target.closest('[data-fs]');if(fsb){bumpFs(+fsb.getAttribute('data-fs'));return}
+  var yh=e.target.closest('[data-yi]');
+  if(yh){var yi=+yh.getAttribute('data-yi');setTickDay(yest(),yi,e.target.closest('.minbtn')?'min':'full');renderToday();return}
+  var hb=e.target.closest('.habit[data-i]');
+  if(hb){var i=+hb.getAttribute('data-i');if(e.target.closest('.minbtn'))setTick(i,'min');else if(e.target.closest('.tap'))setTick(i,heavyOn()?'min':'full');return}
   var sc=e.target.closest('[data-score]');if(sc){ciScore=+sc.getAttribute('data-score');document.querySelectorAll('[data-score]').forEach(function(b){b.setAttribute('aria-pressed',b===sc)});return}
+  var os=e.target.closest('[data-os]');if(os){var oi=+os.getAttribute('data-os');RS.scores[oi]=+os.getAttribute('data-n');os.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===os)});return}
+  var hm=e.target.closest('[data-hm]');if(hm){readRows();var ri=+hm.getAttribute('data-hm'),m=hm.getAttribute('data-m'),row=RS.rows[ri];row.mode=m;if(m==='swap'){row.name='';row.min=''}renderReset();var f=$('rn'+ri);if(f&&m!=='keep')f.focus();return}
+  var idea=e.target.closest('[data-idea]');if(idea){readRows();var ii=+idea.getAttribute('data-idea');RS.rows[ii].name=idea.getAttribute('data-name');RS.rows[ii].min=idea.getAttribute('data-min');renderReset();return}
   var ts=e.target.closest('[data-theme-set]');if(ts){S.theme=ts.getAttribute('data-theme-set');save();applyTheme(S.theme);show(current);return}
-  var pk=e.target.closest('[data-pick]');if(pk){S.theme=pk.getAttribute('data-pick');save();applyTheme(S.theme);markShown();show('today');toast('Welcome home, '+S.plan.name+'.');return}
-  if(e.target.id==='freshBtn'){$('freshBox').innerHTML='<div class="confirm"><b>Load a different plan?</b><span class="small soft">Your current progress will be replaced. Copy your Backup Code first if you want to keep it.</span><div class="row"><button class="btn ghost" type="button" id="freshNo">Keep My Plan</button><button class="btn primary" type="button" id="freshYes">Yes, Start Fresh</button></div></div>';return}
-  if(e.target.id==='freshNo'){renderSettings();return}
-  if(e.target.id==='freshYes'){var th=S.theme,fs=S.fs;S=blank();S.theme=th;S.fs=fs;save();closeSheet();show('welcome');return}
+  var pk=e.target.closest('[data-pick]');if(pk){S.theme=pk.getAttribute('data-pick');save();applyTheme(S.theme);markShown();show('today');return}
+});
+$('pasteBtn').addEventListener('click',function(){
+  var no=function(){$('planErr').textContent='Your phone blocked the paste button. Long-press the box and tap Paste.';$('planIn').focus()};
+  try{if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){if(!t){no();return}$('planIn').value=t;$('planErr').textContent='';$('loadPlan').focus()},no)}else no()}catch(e){no()}
 });
 $('loadPlan').addEventListener('click',function(){
-  var v=$('planIn').value;$('planErr').textContent='';
-  if(!v.trim()){$('planErr').textContent='Paste your Plan Code first.';return}
-  try{var o=cleanJSON(v);if(o.backup){S=decodeBackup(o.backup);save();applyTheme(S.theme);applyFs();markShown();show('today');toast('Your year is back.');return}
-    S.plan=normalize(o);S.demo=false;save();show(S.theme?'today':'pick');if(S.theme)markShown();}
-  catch(e){$('planErr').textContent='That code didn\'t quite read. Copy the whole block from your chat, from the first { to the last }, and try again. Or ask in your chat: "Please give me my Plan Code again."'}
+  var r=readCode($('planIn').value);$('planErr').textContent='';
+  if(r.error){$('planErr').textContent=r.error;return}
+  if(r.backup){S=r.backup;save();applyTheme(S.theme);applyFs();markShown();show('today');toast('Your year is back.');askPersist();return}
+  var keep={theme:S.theme,fs:S.fs,tour:S.tour,past:S.past};S=blank();for(var k in keep)S[k]=keep[k];S.plan=r.plan;save();askPersist();
+  if(S.theme){markShown();show('today')}else show('pick');
 });
-$('loadDemo').addEventListener('click',function(){S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;save();show('pick')});
+$('loadDemo').addEventListener('click',function(){var fs=S.fs;S=blank();S.fs=fs;S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;save();show('pick')});
 $('ciSave').addEventListener('click',saveCheckin);
 $('demoExit').addEventListener('click',function(){var th=S.theme,fs=S.fs;S=blank();S.theme=th;S.fs=fs;save();show('welcome')});
 $('rerate').addEventListener('click',openRerate);
 $('shotBtn').addEventListener('click',screenshotMode);
 $('openSettings').addEventListener('click',openSheet);
 $('closeSettings').addEventListener('click',closeSheet);
-$('scrim').addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('sheet').classList.contains('on'))closeSheet();var s=document.querySelector('.shot');if(s)s.remove()}});
-$('fsUp').addEventListener('click',function(){S.fs=Math.min(24,S.fs+1);applyFs();save()});
-$('fsDown').addEventListener('click',function(){S.fs=Math.max(17,S.fs-1);applyFs();save()});
-$('pauseBtn').addEventListener('click',function(){var p=activePause();if(p){p.end=iso(addDays(TODAY,-1));if(p.end<p.start)S.pauses=S.pauses.filter(function(x){return x!==p});toast('Welcome back. Pick up right where you left off.')}else{S.pauses.push({start:T,end:null});toast('Paused. Look after yourself.')}save();renderSettings();renderToday()});
+$('openHelp').addEventListener('click',openHelp);
+$('closeHelp').addEventListener('click',closeHelp);
+$('replayTour').addEventListener('click',function(){closeHelp();closeSheet();S.tour=false;save();show('today');setTimeout(function(){tourStep(0)},400)});
+$('tipOk').addEventListener('click',closeTip);
+$('scrim').addEventListener('click',function(){if($('tip').classList.contains('on'))closeTip();else if($('help').classList.contains('on'))closeHelp();else closeSheet()});
+$('updBtn').addEventListener('click',function(){location.reload()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if($('tip').classList.contains('on')){closeTip();return}if($('help').classList.contains('on')){closeHelp();return}if(!$('tour').hidden){endTour();return}if(!$('over').hidden){closeOver();return}if($('sheet').classList.contains('on'))closeSheet();var s=document.querySelector('.shot');if(s)s.remove()});
+$('fsUp').addEventListener('click',function(){bumpFs(1)});
+$('fsDown').addEventListener('click',function(){bumpFs(-1)});
+$('pauseBtn').addEventListener('click',function(){var p=activePause();var ph=phase();if(p){p.end=iso(addDays(parse(T),-1));if(p.end<p.start)S.pauses=S.pauses.filter(function(x){return x!==p});save();var c=CH()[phase().ci];toast('Welcome back. '+(c&&phase().kind==='challenge'?c.name+' now ends '+nice(c.end)+'.':'Pick up right where you left off.'))}else{S.pauses.push({start:T,end:null});save();var c2=CH()[ph.ci];toast('Paused. Nothing counts against you.'+(ph.kind==='challenge'?' Your challenge now ends '+nice(c2.end)+'.':''))}renderSettings();renderToday()});
+$('heavyBtn').addEventListener('click',function(){if(heavyOn()){S.heavy=null;toast('Heavy Week ended. Welcome back.')}else{S.heavy=T;toast('Heavy Week on. The Minimum is the whole goal.')}save();renderSettings();renderToday()});
 $('hSave').addEventListener('click',function(){var ci=currentCI(phase());var hs=[];for(var i=0;i<3;i++){var n=$('hn'+i).value.trim(),m=$('hm'+i).value.trim();if(n)hs.push({name:n,min:m})}S.habits[ci]=hs;save();renderToday();toast('Habits saved.')});
-$('copyBackup').addEventListener('click',function(){copyText(encodeBackup(),'Backup Code copied. Paste it into your notes.',$('copyBackup'))});
-$('restoreBtn').addEventListener('click',function(){var v=$('restoreIn').value.trim();try{if(!/^TNB1:/.test(v))throw 0;S=decodeBackup(v);save();applyTheme(S.theme);applyFs();closeSheet();show('today');toast('Your year is back.')}catch(e){toast('That Backup Code didn\'t read. Paste the whole code, starting with TNB1:')}});
-$('copyMonth').addEventListener('click',function(){copyText(monthText(),'Copied. Paste it into a new chat with Claude or your favorite AI.',$('copyMonth'))});
-$('copyYear').addEventListener('click',function(){copyText(yearText(),'Your year is copied. Paste it into a new AI chat for your Year Wrapped.',$('copyYear'))});
+$('calBtn').addEventListener('click',function(){S.seen.cal=1;save();shareOrSave(new Blob([icsText()],{type:'text/calendar'}),'truenorth-'+S.plan.year+'.ics','Saved. Open it from your downloads to add these dates to your calendar.')});
+$('copyBackup').addEventListener('click',function(){copyBackup($('copyBackup'))});
+$('fileBackup').addEventListener('click',function(){shareOrSave(new Blob([encodeBackup()],{type:'text/plain'}),'truenorth-backup-'+T+'.txt','Backup file saved to your downloads.');S.lastBackup=T;save();renderSettings()});
+$('restoreBtn').addEventListener('click',function(){var v=$('restoreIn').value.trim();try{if(!/^TNB1:/.test(v))throw 0;decodeBackup(v);$('restoreBox').innerHTML='<div class="confirm"><b>Replace this phone\'s year with the one in your Backup Code?</b><span class="small soft">Copy this phone\'s Backup Code first if you want to keep it.</span>'+btns([['Keep This One','restoreno'],['Yes, Restore','restoreyes',1]])+'</div>'}catch(e){toast(MSG.backup)}});
+$('copyMonth').addEventListener('click',function(){copyText(monthText(),'Your month is copied.',$('copyMonth'),function(){nextAI('reflectNext','Copied.')})});
+$('copyYear').addEventListener('click',function(){copyText(yearText(),'Your year is copied.',$('copyYear'),function(){nextAI('reflectNext','Copied.')})});
 
 function markShown(){if(!S.shown[T]){S.shown[T]=1;save()}}
+function askPersist(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(p){S.persist=true;save();return}return navigator.storage.persist().then(function(g){S.persist=!!g;save()})}).catch(function(){})}}catch(e){}}
+function noteOpen(){if(!S.plan||S.demo)return;if(S.lastOpen&&S.lastOpen<T&&diff(parse(S.lastOpen),TODAY)>=8){var g0=iso(addDays(parse(S.lastOpen),1)),c0=CH()[0].start;S.gap={from:g0<c0?c0:g0,to:yest()}}S.lastOpen=T;save()}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;if(current==='today'&&S.plan&&S.theme&&!$('s-today').hidden)renderToday()});
+window.addEventListener('appinstalled',function(){S.seen.install1=1;S.seen.install3=1;save()});
 
 /* Boot */
 (function(){var m=/[?&]demo(?:=([a-z]+))?/.exec(location.search);if(!m)return;if(S.plan&&!S.demo){history.replaceState(null,'','/app/');return}
-  var th=['daybreak','midnight','atlas'].indexOf(m[1])>=0?m[1]:(S.theme||'midnight');S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;S.theme=th;save();history.replaceState(null,'','/app/')})();
+  var th=['daybreak','midnight','atlas'].indexOf(m[1])>=0?m[1]:(S.theme||'midnight');var fs=S.fs;S=blank();S.fs=fs;S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;S.theme=th;save();history.replaceState(null,'','/app/')})();
 applyFs();applyTheme(S.theme||'midnight');
-if(!S.plan)show('welcome');else if(!S.theme)show('pick');else{markShown();show('today')}
-if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
-document.addEventListener('visibilitychange',function(){if(!document.hidden){var n=new Date();if(iso(n)!==T){TODAY=n;T=iso(n);if(S.plan&&S.theme){markShown();show(current)}}}});
+if(!S.plan)show('welcome');else if(!S.theme)show('pick');else{noteOpen();markShown();askPersist();show('today')}
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('/sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)$('update').hidden=false})})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){var n=new Date();if(iso(n)!==T){TODAY=n;T=iso(n);_ch=null;if(S.plan&&S.theme){noteOpen();markShown();show(current)}}}});
 })();
 </script>
 </body>

@@ -79,10 +79,11 @@ JS = r'''<script>
   var q=new URLSearchParams(location.search);
   var to=clean(q.get('to')), from=clean(q.get('from'));
   if(to){document.getElementById('uName').textContent=to;}
-  if(from){document.getElementById('fromLine').textContent='A Christmas Gift From '+from;}
+  if(from){document.getElementById('uSub').textContent='A little something for the year ahead, from '+from+'.';}
+  var n=new Date(),mo=n.getMonth(),dy=n.getDate();var xmas=(mo===10&&dy>=15)||mo===11||(mo===0&&dy<=6);
   var ov=document.getElementById('unwrap');
   var seen=false;try{seen=localStorage.getItem('tn.unwrapped')==='1'}catch(e){}
-  if(seen&&!to){ov.remove();return}
+  if((seen&&!to)||/[?&]returning/.test(location.search)){ov.remove();return}
   document.documentElement.style.overflow='hidden';
   var st=document.getElementById('uStars'),h='';
   for(var i=0;i<40;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></i>'}
@@ -91,7 +92,7 @@ JS = r'''<script>
   function reveal(){
     try{localStorage.setItem('tn.unwrapped','1')}catch(e){}
     ov.classList.add('gone');document.documentElement.style.overflow='';
-    if(to){var m=document.createElement('p');m.className='merry';m.textContent='Merry Christmas, '+to+'.';var h1=document.querySelector('h1');h1.parentNode.insertBefore(m,h1)}
+    if(to){var m=document.createElement('p');m.className='merry';m.textContent=(xmas?'Merry Christmas, ':'For you, ')+to+'.';var h1=document.querySelector('h1');h1.parentNode.insertBefore(m,h1)}
     setTimeout(function(){ov.remove()},800);
     var b=document.getElementById('copyTop');if(b)b.focus({preventScroll:true});
   }

@@ -6,8 +6,13 @@
 <title>TrueNorth AnnualCompass</title>
 <meta name="description" content="A Christmas gift: one cozy evening with Claude (or your favorite AI) to close 2026, design 2027, and get your own planner app. Free.">
 <meta property="og:title" content="A gift for your year ahead">
-<meta property="og:description" content="TrueNorth AnnualCompass: one cozy evening to close 2026 and design 2027. Free, no sign up.">
-<meta property="og:image" content="https://truenorthplan.pages.dev/icons/icon-512.png">
+<meta property="og:description" content="One cozy evening with your AI to look back on this year and design the next. Free, private, no sign up.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://truenorthplan.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green gift box with a gold bow on a starry night: A gift for your year ahead">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e12">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
@@ -31,7 +36,8 @@
   --accent:#e3b46a; --accent-ink:#0c0e12; --glow:rgba(227,180,106,.22); --ok:#4cc68a; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{font-size:var(--fs,17px)}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .hero{position:relative;padding-block:56px 40px}
 html,body{overflow-x:hidden}
@@ -47,23 +53,45 @@ h1 em{color:var(--accent)}
 .ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;color:var(--fg);font-weight:600;text-decoration:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .brand{display:flex;align-items:center;gap:10px;padding-block:22px 0;font-weight:700;letter-spacing:-.01em}
+.brand .fs{margin-left:auto;display:flex;gap:6px}
+.brand .fs button{min-height:44px;min-width:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:700 15px var(--sans);cursor:pointer}
+.need{font-size:16px;color:var(--soft);margin:-14px 0 22px;max-width:40ch}
+.next{margin-top:14px;background:var(--card);border:1px solid var(--accent);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;max-width:34rem}
+.next ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.next .row{display:flex;flex-wrap:wrap;gap:8px}
+.next small{font-size:15px;color:var(--soft)}
+.fold{display:none}
+@media (max-width:620px){pre#prompt,pre#promptU{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent)}.prompt-box.open pre{max-height:none;overflow:auto;-webkit-mask-image:none}.fold{display:flex;flex-direction:column;gap:4px;padding:14px 22px 20px;border-top:1px solid var(--line)}.fold p{margin:0;color:var(--soft);font-size:15.5px}.fold button{align-self:flex-start;background:none;border:0;color:var(--accent);font:600 16px var(--sans);padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:46rem}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;min-height:56px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;padding-left:12px;color:var(--accent);font-size:24px;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 18px;color:var(--soft)}
+.maker{display:flex;flex-direction:column;gap:12px;max-width:30rem}
+.maker label{font-size:15px;font-weight:600;color:var(--soft)}
+.maker input{font:500 17px/1.2 var(--sans);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.maker input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:pre-line;color:var(--fg);overflow-wrap:anywhere}
+.back{background:var(--tint);border:1px solid var(--accent);border-radius:16px;padding:16px 20px;margin:0 0 18px;max-width:46rem}
 .brand b{font-family:var(--serif);font-weight:400;font-size:24px}
 
 .phone{justify-self:center;width:300px;max-width:100%;border-radius:44px;padding:12px;background:#22252c;box-shadow:0 40px 80px rgba(12,14,18,.28)}
 .screen{border-radius:34px;background:var(--phone);color:var(--phone-fg);padding:26px 18px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .screen::before{content:"";position:absolute;top:-120px;left:50%;width:380px;height:300px;margin-left:-190px;background:radial-gradient(closest-side,rgba(227,180,106,.26),transparent)}
 .screen > *{position:relative}
-.p-eyebrow{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--phone-soft)}
+.p-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--phone-soft)}
 .p-hello{font-family:var(--serif);font-size:30px;line-height:1}
 .p-hello em{color:var(--phone-gold)}
 .p-card{border-radius:18px;padding:16px;background:linear-gradient(160deg,#1d2129,#14171c);border:1px solid #33302a;display:flex;flex-direction:column;gap:6px}
 .p-theme{font-family:var(--serif);font-size:26px;color:var(--phone-gold);line-height:1}
 .p-vision{font-size:13px;line-height:1.45;color:#e4e0d7}
-.p-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--phone-soft)}
+.p-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--phone-soft)}
 .p-bar{height:6px;border-radius:6px;background:var(--phone-line);overflow:hidden}
 .p-bar span{display:block;height:100%;width:34%;background:var(--phone-gold);border-radius:6px}
 .p-habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.p-h{font-size:11.5px;font-weight:600;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:6px;background:var(--phone-card);border:1px solid var(--phone-line);color:#c9cdd4}
+.p-h{font-size:12px;font-weight:600;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:6px;background:var(--phone-card);border:1px solid var(--phone-line);color:#c9cdd4}
 .p-h.on{background:rgba(227,180,106,.13);border-color:rgba(227,180,106,.38);color:#f4d29c}
 .p-h i{width:10px;height:10px;border-radius:50%;border:1.5px solid #5a606b;flex:none}
 .p-h.on i{border:0;background:var(--phone-gold)}
@@ -190,6 +218,7 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
   <div class="brand">
     <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 5l3.2 11L16 27l-3.2-11z" fill="var(--accent)"></path><circle cx="16" cy="16" r="1.8" fill="var(--bg)"></circle></svg>
     <span><b>TrueNorth</b> AnnualCompass</span>
+    <span class="fs" role="group" aria-label="Text size"><button type="button" id="fsDown" aria-label="Smaller text">A-</button><button type="button" id="fsUp" aria-label="Larger text">A+</button></span>
   </div>
 </div>
 
@@ -197,13 +226,15 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
   <div class="wrap hero-grid">
     <div>
       <span class="tag" id="giftTag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"></path></svg><span id="fromLine">A Christmas Gift From Dwad</span></span>
-      <h1>Close 2026. <em>Design 2027.</em></h1>
+      <h1 id="heroTitle">Close 2026. <em>Design 2027.</em></h1>
       <p class="lede">One cozy evening with Claude to look back, dream big and find your True North. At the end, you get your own beautiful planner app for the whole year.</p>
       <p class="free">Free, with nothing to buy. No sign up with us, no email, no ads. Your plan stays yours, in your own Claude chat and on your own phone.</p>
+      <p class="need">What you need: your phone or laptop, a free Claude account, and about 20 quiet minutes.</p>
       <div class="cta-row">
         <button class="btn" type="button" data-copy id="copyTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 012-2h10"></path></svg>Copy My Prompt</button>
-        <a class="ghost" href="#how">How It Works</a><a class="ghost" href="/app/">Open My Planner</a>
+        <a class="ghost" href="#how">How It Works</a><a class="ghost" href="/app/">I Have a Plan Code</a>
       </div>
+      <div class="next" id="nextTop" hidden></div>
     </div>
     <div>
       <div class="phone" role="img" aria-label="Example of a finished planner app, showing Maya's Today screen with her theme #Bloom2027">
@@ -230,7 +261,7 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
         <label for="tryWord">Try it: one word for your year</label>
         <input id="tryWord" type="text" maxlength="18" placeholder="Bloom" autocomplete="off" spellcheck="false">
       </div>
-      <p class="p-caption">An example. Yours is built around your own answers. <a href="/app/" style="color:var(--accent);font-weight:600">Peek at the planner</a></p>
+      <p class="p-caption">An example. Yours is built around your own answers. <a href="/app/?demo" style="color:var(--accent);font-weight:600">Peek at the planner</a></p>
     </div>
   </div>
 </header>
@@ -242,9 +273,10 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
       <p class="sub">Set aside 20 quiet minutes, or 45 if you want to go deep. A cup of tea helps. So does doing it with someone you love.</p>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Copy Your Prompt</h3><p>Tap Copy My Prompt. It holds the whole guided session.</p></div>
-        <div class="step"><div class="num">2</div><h3>Paste It Into Claude</h3><p>Open Claude at claude.ai or in the Claude app (a free account works), start a new chat (a regular one, not incognito, so Claude can remember your plan), paste and send, in any language you like. Claude can build your plan as a beautiful document as you go (keep file creation on in Settings). Prefer ChatGPT or Gemini? There's a version for those too.</p></div>
+        <div class="step"><div class="num">2</div><h3>Paste It Into Claude</h3><p>Open the Claude app or claude.ai. A free account works. Start a new chat, paste and send. Any language is fine.</p></div>
         <div class="step"><div class="num">3</div><h3>Talk It Through</h3><p>Answer one question at a time, typing or by voice. Your progress saves as you go. At the end, your AI hands you a Plan Code that opens your planner.</p></div>
       </div>
+      <p class="sub" style="margin-top:18px">Use a regular chat, not incognito, so Claude can remember your plan. Prefer ChatGPT or Gemini? Switch tabs on the prompt below.</p>
     </div>
   </section>
 
@@ -289,6 +321,7 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
   <section id="prompt-section">
     <div class="wrap">
       <h2>Your Magic Prompt</h2>
+      <div class="back" id="backNote" hidden><b>Welcome back for your Planning Season.</b><br>Your year from your planner is ready. Tap Copy My Prompt and it copies the prompt and your year together. Paste it all into a new chat and send.</div>
       <p class="sub">Copy all of it. Nothing here is about anyone else, so the whole session is about you.</p>
       <div class="ptabs" role="tablist" aria-label="Choose your AI">
         <button type="button" role="tab" aria-selected="true" data-p="c">Claude <span>Recommended</span></button>
@@ -304,7 +337,7 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
 The golden rule: this must stay light, kind and sustainable for a whole year. Never overwhelming. Fewer, better goals. Small habits. Everything after today is optional except one 5 minute weekly check-in. If I ever seem tired or overloaded, cut something rather than add something.
 
 How to run this:
-- First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
+- First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then: "Here's how this works: I ask one question at a time, you answer however you like, and at the end I give you a Plan Code that opens your own planner app. Say skip any time." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
 - Make this feel special by using everything this chat can do: a living plan document beside our chat, a real chart for my Life Wheel, and your memory so future chats know my plan. If something is not available, carry on gracefully and never make me troubleshoot. If this is an incognito or temporary chat, say once, kindly, that a regular chat lets you remember my plan, then carry on.
 - Ask ONE question at a time and wait for my answer. Never list several questions at once.
 - Keep each message short and warm. Reflect back what you heard in one sentence, then ask the next question.
@@ -318,6 +351,7 @@ How to run this:
 Autosave, so I never lose progress:
 - At the end of Chapter 0, create my plan as a document beside our chat, called "My TrueNorth Plan". After every chapter, add that chapter's section to the same document and note which chapter I am up to; no need to rewrite the rest. Never make a second copy. Tell me once that I can tweak it by highlighting any text, and export it to PDF, Word or Google Docs anytime. If you cannot create documents here, tell me once, in one short line, that turning on file creation in Claude's Settings (under Capabilities) gives me a beautiful plan document, then rely on the Save Points below.
 - At the end of every chapter, also give me a compact Save Point here in the chat (never only inside the document): a short block starting with "TRUENORTH SAVE POINT" that holds every answer and decision so far, in shorthand.
+- If it looks like we might run into a message limit, give me a Save Point before your next question, and tell me I can continue later in this same chat.
 - If I stop partway, that's fine. Tell me: "Your progress is saved. To pick up later, come back to this chat and type Continue. If you start a new chat, paste this prompt and then your latest Save Point."
 - If I come back and type Continue, or paste a Save Point, recap where we were in 2 lines and carry on from the next unanswered question. Never restart from the beginning.
 
@@ -326,7 +360,7 @@ CHAPTER 0: HELLO
 2.* How should I coach you: Gentle Guide, Straight Talker, or Hype Friend? Use that style for the rest of our session.
 
 CHAPTER 1: LOOK BACK
-If you remember a TrueNorth plan of mine from last year, open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, suggest I scroll my phone's photos or calendar month by month, or walk me through it season by season.
+If I paste text that starts with "Here is my TrueNorth year", use it as the facts for this chapter: celebrate what I did against my plan, kindly and specifically, then ask only what the data cannot tell you. If you remember a TrueNorth plan of mine from last year, open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, suggest I scroll my phone's photos or calendar month by month, or walk me through it season by season.
 1.* What were the biggest moments of this year, good and hard?
 2.* What are you most proud of?
 3. What was the hardest thing, and what did it teach you?
@@ -387,7 +421,7 @@ My only reminder: ask me to set a repeating Sunday alarm on my phone right now, 
 CHAPTER 7: MY PLANNER
 First, finish my plan document so it is complete and beautiful, with my Theme Card at the top, and tell me I can export it as a PDF to print or keep. If you could not create documents, give me the full plan here as one clean message I can save.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block, right here in the chat and never inside the plan document, that holds my whole plan as JSON, in exactly this shape:
+Then say: "Next comes a block of code. You don't need to read it. It's your whole plan, packed up for your planner app." Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block, right here in the chat and never inside the plan document, that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -398,11 +432,11 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. On my phone, open https://truenorthplan.pages.dev/app
-2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
-3. Come back here and tap the copy button on the code block.
-4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.
-5. Once a month, tap Copy My Backup Code in the app's Settings and paste it into my notes. It brings my whole year back on any phone.
+1. Tap the copy button on the code block.
+2. On my phone, open https://truenorthplan.pages.dev/app
+3. Tap Install when the planner offers it. On iPhone, tap Share, then Add to Home Screen, and open it from there.
+4. Paste the code into the box and tap Open My Planner.
+5. Pick my look. That's it. It works offline from now on, and the app shows me around.
 
 If the planner says the code didn't read, I will ask "Please give me my Plan Code again." Give it again, complete, in one code block.
 
@@ -422,7 +456,7 @@ This works in any AI chat (ChatGPT, Gemini, Grok, Copilot, Meta AI, Le Chat, Dee
 The golden rule: this must stay light, kind and sustainable for a whole year. Never overwhelming. Fewer, better goals. Small habits. Everything after today is optional except one 5 minute weekly check-in. If I ever seem tired or overloaded, cut something rather than add something.
 
 How to run this:
-- First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
+- First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then: "Here's how this works: I ask one question at a time, you answer however you like, and at the end I give you a Plan Code that opens your own planner app. Say skip any time." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
 - If this is an incognito or temporary chat, say once, kindly, that a regular chat lets you remember my plan, then carry on.
 - Ask ONE question at a time and wait for my answer. Never list several questions at once.
 - Keep each message short and warm. Reflect back what you heard in one sentence, then ask the next question.
@@ -436,6 +470,7 @@ How to run this:
 Autosave, so I never lose progress:
 - Keep my progress in the chat itself through Save Points. Never create separate documents or canvases.
 - At the end of every chapter, also give me a compact Save Point here in the chat (never only inside the document): a short block starting with "TRUENORTH SAVE POINT" that holds every answer and decision so far, in shorthand.
+- If it looks like we might run into a message limit, give me a Save Point before your next question, and tell me I can continue later in this same chat.
 - If I stop partway, that's fine. Tell me: "Your progress is saved. To pick up later, come back to this chat and type Continue. If you start a new chat, paste this prompt and then your latest Save Point."
 - If I come back and type Continue, or paste a Save Point, recap where we were in 2 lines and carry on from the next unanswered question. Never restart from the beginning.
 
@@ -444,7 +479,7 @@ CHAPTER 0: HELLO
 2.* How should I coach you: Gentle Guide, Straight Talker, or Hype Friend? Use that style for the rest of our session.
 
 CHAPTER 1: LOOK BACK
-If you remember a TrueNorth plan of mine from last year, ask me to confirm it, then open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, suggest I scroll my phone's photos or calendar month by month, or walk me through it season by season.
+If I paste text that starts with "Here is my TrueNorth year", use it as the facts for this chapter: celebrate what I did against my plan, kindly and specifically, then ask only what the data cannot tell you. If you remember a TrueNorth plan of mine from last year, ask me to confirm it, then open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, suggest I scroll my phone's photos or calendar month by month, or walk me through it season by season.
 1.* What were the biggest moments of this year, good and hard?
 2.* What are you most proud of?
 3. What was the hardest thing, and what did it teach you?
@@ -505,7 +540,7 @@ My only reminder: ask me to set a repeating Sunday alarm on my phone right now, 
 CHAPTER 7: MY PLANNER
 First, give me my full plan here in the chat as one clean message I can save, with my Theme Card at the top.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, right here in the chat, marked as json, that holds my whole plan as JSON, in exactly this shape:
+Then say: "Next comes a block of code. You don't need to read it. It's your whole plan, packed up for your planner app." Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, right here in the chat, marked as json, that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -516,11 +551,11 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. On my phone, open https://truenorthplan.pages.dev/app
-2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
-3. Come back here and tap the copy button on the code block.
-4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.
-5. Once a month, tap Copy My Backup Code in the app's Settings and paste it into my notes. It brings my whole year back on any phone.
+1. Tap the copy button on the code block.
+2. On my phone, open https://truenorthplan.pages.dev/app
+3. Tap Install when the planner offers it. On iPhone, tap Share, then Add to Home Screen, and open it from there.
+4. Paste the code into the box and tap Open My Planner.
+5. Pick my look. That's it. It works offline from now on, and the app shows me around.
 
 If the planner says the code didn't read, I will ask "Please give me my Plan Code again." Give it again, complete, in one code block.
 
@@ -529,10 +564,12 @@ If you have memory, save one short memory called "My TrueNorth Plan": my year, T
 Then remind me, kindly: glance at your Theme Card when you like, do your 5 minute Sunday Check-in when your alarm rings, save your Backup Code once a month, and come back next December for your Planning Season.
 
 Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
+        <div class="fold"><p>Nothing to read here. Copy it and your AI does the rest.</p><button type="button" id="peekPrompt" aria-expanded="false">Peek inside the prompt</button></div>
       </div>
+      <div class="next" id="nextBox" hidden></div>
       <div class="tips">
-        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg><span>Talk instead of typing. Rambling is welcome. Your AI picks out what matters.</span></div>
-        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Stop anytime. Your plan autosaves after every chapter. Come back to the chat and type Continue.</span></div>
+        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg><span>Talk instead of typing: tap the microphone in your AI's message box. Rambling is welcome. Your AI picks out what matters.</span></div>
+        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Stop any time. Your plan autosaves after every chapter. To pick up, find the chat in your AI's chat list and type Continue.</span></div>
         <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"></path></svg><span>Make it a tradition. Come back every December to look back and plan again.</span></div>
       </div>
     </div>
@@ -549,10 +586,32 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
         </ul>
         <p class="sub" style="margin-top:18px">If your planner ever says the code didn't read, just ask in your chat: "Please give me my Plan Code again."</p>
       </div>
-      <div class="pass">
-        <h2>Pass It On</h2>
-        <p class="sub">Know someone who'd love a fresh start? Send them this gift in one tap.</p>
-        <button class="btn" type="button" id="passOn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"></path></svg>Copy a Gift Message</button>
+      <div class="pass" id="send">
+        <h2>Send It as a Gift</h2>
+        <p class="sub">Know someone who'd love a fresh start? Make them a personal gift link. It opens with their name on the box.</p>
+        <div class="maker">
+          <label for="gTo">Their name</label><input id="gTo" type="text" maxlength="24" autocomplete="off" placeholder="Mom">
+          <label for="gFrom">Your name</label><input id="gFrom" type="text" maxlength="24" autocomplete="off" placeholder="Sam">
+          <button class="btn" type="button" id="makeLink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"></path></svg>Make My Gift Link</button>
+          <div id="madeLink" hidden>
+            <div class="msg" id="giftMsg"></div>
+            <div class="cta-row" style="margin-top:10px"><button class="btn" type="button" id="copyMsg">Copy Message</button><button class="ghost" type="button" id="copyLink" style="background:none;border:0;cursor:pointer;font:600 16px var(--sans)">Copy Link Only</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="questions">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Do I need to pay?</summary><p>No. TrueNorth is free forever, and a free Claude, ChatGPT or Gemini account works. If a long session reaches your free limit, come back later and type Continue.</p></details>
+        <details><summary>I've never used AI. Is this for me?</summary><p>Yes. It asks one question at a time, like texting a kind friend. You can talk instead of typing.</p></details>
+        <details><summary>How long does it take?</summary><p>About 20 minutes for Quick, 45 for Deep. Stop any time and pick up later.</p></details>
+        <details><summary>What's a Plan Code?</summary><p>A block of text your AI gives you at the end. It holds your whole plan. You paste it into your planner once.</p></details>
+        <details><summary>Can we do it as a couple?</summary><p>Do one session each, side by side. Two plans, one cozy evening.</p></details>
+        <details><summary>New phone, or lost my planner?</summary><p>Paste your Backup Code into the planner and your whole year comes back. You'll find it in the planner's Settings.</p></details>
       </div>
     </div>
   </section>
@@ -591,10 +650,21 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
     s.removeAllRanges();
     s.addRange(r);
   }
+  var back = null; try { back = /[?&]returning/.test(location.search) ? localStorage.getItem('tn.returning') : null; } catch (e) {}
+  if (back) { document.getElementById('backNote').hidden = false; }
+  function nextSteps(btn){
+    var box = document.getElementById(btn.id === 'copyTop' ? 'nextTop' : 'nextBox');
+    var other = document.getElementById(btn.id === 'copyTop' ? 'nextBox' : 'nextTop'); other.hidden = true;
+    var links = cur === 'u'
+      ? '<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>'
+      : '<a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>';
+    box.innerHTML = '<strong>Copied. Next:</strong><ol><li>Open ' + (cur === 'u' ? 'your AI' : 'Claude') + '.</li><li>Start a new chat.</li><li>Long-press the message box, tap Paste, then send. On a laptop, press Ctrl and V, or Command and V on a Mac.</li></ol><div class="row">' + links + '</div><small>' + (cur === 'u' ? 'Grok, Copilot and others work too.' : 'No account yet? It\'s free. Sign up with your email or Google.') + '</small>';
+    box.hidden = false;
+  }
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var text = pre.textContent;
-      var done = function(){ say(cur==='u' ? 'Copied. Now paste it into a new chat in your AI app.' : 'Copied. Now paste it into a new Claude chat.'); };
+      var text = pre.textContent + (back ? '\n\n' + back : '');
+      var done = function(){ nextSteps(btn); say(back ? 'Copied the prompt and your year together.' : 'Copied.'); };
       var fallback = function(){
         pre.scrollIntoView({ behavior: 'smooth', block: 'center' });
         selectPrompt();
@@ -619,15 +689,50 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
     pTitle.textContent = titles[w.toLowerCase()] || ('The ' + w + ' Year');
   });
 
-  // Pass It On: copy a warm gift message with this page's link.
-  var gift = 'A little Christmas gift for you: TrueNorth AnnualCompass. One cozy evening with Claude to look back on 2026 and design your 2027, and at the end you get your own planner app. Free, no sign up. Open it here: https://truenorthplan.pages.dev/';
-  document.getElementById('passOn').addEventListener('click', function(){
-    var ok = function(){ say('Gift message copied. Paste it into a chat with someone you love.'); };
-    var no = function(){ say('Copying is blocked here. Share this page link instead.'); };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(gift).then(ok, no); } else { no(); }
-    } catch (e) { no(); }
+  // Season: years and Christmas wording follow the calendar.
+  var now = new Date(), mo = now.getMonth(), yr = now.getFullYear(), day = now.getDate();
+  var xmas = (mo === 10 && day >= 15) || mo === 11 || (mo === 0 && day <= 6);
+  var ht = document.getElementById('heroTitle');
+  if (mo >= 10) ht.innerHTML = 'Close ' + yr + '. <em>Design ' + (yr + 1) + '.</em>';
+  else if (mo === 0) ht.innerHTML = 'A fresh start. <em>Design ' + yr + '.</em>';
+  else ht.innerHTML = 'Your next twelve months, <em>designed.</em>';
+  var qs = new URLSearchParams(location.search);
+  var clean = function(v){ return (v || '').replace(/[^A-Za-z\u00C0-\u024F' .-]/g, '').trim().slice(0, 24); };
+  var fromName = clean(qs.get('from')), toName = clean(qs.get('to'));
+  document.getElementById('fromLine').textContent = (xmas ? 'A Christmas Gift' : 'A Gift') + ' From ' + (fromName || 'Dwad');
+
+  // Text size, remembered on this phone.
+  var fs = 17; try { fs = Number(localStorage.getItem('tn.giftfs')) || 17; } catch (e) {}
+  function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('tn.giftfs', fs); } catch (e) {} }
+  document.getElementById('fsUp').addEventListener('click', function(){ fs = Math.min(23, fs + 1); applyFs(); });
+  document.getElementById('fsDown').addEventListener('click', function(){ fs = Math.max(17, fs - 1); applyFs(); });
+  applyFs();
+
+  // Peek inside the prompt on phones.
+  document.getElementById('peekPrompt').addEventListener('click', function(){
+    var box = document.querySelector('.prompt-box'), open = box.classList.toggle('open');
+    this.textContent = open ? 'Fold the prompt away' : 'Peek inside the prompt';
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+
+  // Send It as a Gift: a personal link and a ready message.
+  if (toName) document.getElementById('gFrom').value = toName;
+  function copy(text, okMsg){
+    var no = function(){ say('Copying is blocked here. Press and hold the text to copy it.'); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function(){ say(okMsg); }, no); } else { no(); } } catch (e) { no(); }
+  }
+  var made = { msg: '', link: '' };
+  document.getElementById('makeLink').addEventListener('click', function(){
+    var t = clean(document.getElementById('gTo').value), f = clean(document.getElementById('gFrom').value);
+    var q = []; if (t) q.push('to=' + encodeURIComponent(t)); if (f) q.push('from=' + encodeURIComponent(f));
+    made.link = location.origin + '/' + (q.length ? '?' + q.join('&') : '');
+    var open = xmas ? 'Merry Christmas' + (t ? ', ' + t : '') + '!' : 'A little gift for you' + (t ? ', ' + t : '') + '.';
+    made.msg = open + ' I made you something for the new year: one cozy evening with your AI to look back and plan ahead, and at the end you get your own planner app. Free, no sign up. Open your gift here: ' + made.link + (f ? '\nLove, ' + f : '');
+    document.getElementById('giftMsg').textContent = made.msg;
+    document.getElementById('madeLink').hidden = false;
+  });
+  document.getElementById('copyMsg').addEventListener('click', function(){ copy(made.msg, 'Copied. Paste it into Messenger, Viber or WhatsApp.'); });
+  document.getElementById('copyLink').addEventListener('click', function(){ copy(made.link, 'Link copied.'); });
 })();
 </script>
 <script>
@@ -636,10 +741,11 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
   var q=new URLSearchParams(location.search);
   var to=clean(q.get('to')), from=clean(q.get('from'));
   if(to){document.getElementById('uName').textContent=to;}
-  if(from){document.getElementById('fromLine').textContent='A Christmas Gift From '+from;}
+  if(from){document.getElementById('uSub').textContent='A little something for the year ahead, from '+from+'.';}
+  var n=new Date(),mo=n.getMonth(),dy=n.getDate();var xmas=(mo===10&&dy>=15)||mo===11||(mo===0&&dy<=6);
   var ov=document.getElementById('unwrap');
   var seen=false;try{seen=localStorage.getItem('tn.unwrapped')==='1'}catch(e){}
-  if(seen&&!to){ov.remove();return}
+  if((seen&&!to)||/[?&]returning/.test(location.search)){ov.remove();return}
   document.documentElement.style.overflow='hidden';
   var st=document.getElementById('uStars'),h='';
   for(var i=0;i<40;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></i>'}
@@ -648,7 +754,7 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
   function reveal(){
     try{localStorage.setItem('tn.unwrapped','1')}catch(e){}
     ov.classList.add('gone');document.documentElement.style.overflow='';
-    if(to){var m=document.createElement('p');m.className='merry';m.textContent='Merry Christmas, '+to+'.';var h1=document.querySelector('h1');h1.parentNode.insertBefore(m,h1)}
+    if(to){var m=document.createElement('p');m.className='merry';m.textContent=(xmas?'Merry Christmas, ':'For you, ')+to+'.';var h1=document.querySelector('h1');h1.parentNode.insertBefore(m,h1)}
     setTimeout(function(){ov.remove()},800);
     var b=document.getElementById('copyTop');if(b)b.focus({preventScroll:true});
   }
