@@ -5,6 +5,9 @@ import html, pathlib
 root = pathlib.Path(__file__).parent
 t = (root / 'src/gift-template.html').read_text()
 prompt = (root / 'prompt.md').read_text().strip()
+from universal import universal
+prompt_u = universal(prompt)
+(root / 'prompt-universal.md').write_text(prompt_u + '\n')
 
 CSS = r'''<style>
 /* Unwrap: a gift box on a starry night. Tap to lift the lid, sparkles, then the page. */
@@ -108,10 +111,11 @@ JS = r'''<script>
 </script>'''
 
 out = (t.replace('<!--PROMPT-->', html.escape(prompt, quote=False))
+        .replace('<!--PROMPT_U-->', html.escape(prompt_u, quote=False))
         .replace('<!--UNWRAP_CSS-->', CSS)
         .replace('<!--UNWRAP_HTML-->', HTML)
         .replace('<!--UNWRAP_JS-->', JS))
-for m in ['<!--PROMPT-->', '<!--UNWRAP']:
+for m in ['<!--PROMPT-->', '<!--PROMPT_U-->', '<!--UNWRAP']:
     assert m not in out, m
 (root / 'public/index.html').write_text(out)
 print('built public/index.html', len(out), 'bytes')

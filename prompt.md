@@ -76,7 +76,7 @@ CHAPTER 6: MY RHYTHM
 Set up this rhythm, and make clear that only the weekly check-in matters:
 - Daily, optional, 10 seconds: glance at my Theme Card and tick my habits if I feel like it.
 - Weekly, 5 minutes, the one that matters: a Sunday Check-in with three questions only, wins first. What is one win? How was my week, 1 to 10? What is one small tweak for next week?
-- Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy for Claude in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection.
+- Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy My Month in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection.
 - Every 100 days, 30 minutes: score the challenge, celebrate, choose the next 3 habits.
 - Every December: tap Copy My Year in my planner's Settings, paste it into Claude for my Year Wrapped, then come back to this prompt for my Planning Season.
 My only reminder: ask me to set a repeating Sunday alarm on my phone right now, named "TrueNorth Check-in", at a time that suits me. Wait until I say it's done.

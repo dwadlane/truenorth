@@ -284,7 +284,7 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
   <section class="screen welcome" id="s-welcome" hidden>
     <div class="eyebrow">Your planner is ready</div>
     <h1>Let's bring your <span class="gradtext">plan</span> home.</h1>
-    <p class="soft">At the end of your TrueNorth chat, Claude gave you a Plan Code. Copy the whole code block and paste it here.</p>
+    <p class="soft">At the end of your TrueNorth chat, Claude (or your AI) gave you a Plan Code. Copy the whole code block and paste it here.</p>
     <label class="q" for="planIn">Your Plan Code</label>
     <textarea id="planIn" class="codebox" placeholder="Paste your Plan Code here" spellcheck="false" autocomplete="off"></textarea>
     <div class="err" id="planErr" role="alert"></div>
@@ -386,7 +386,7 @@ html[data-theme="midnight"] .cel-msg{font-style:italic;color:#e3b46a}
   <div class="sec"><h3>Edit My Habits</h3><p class="small soft" style="margin:0">For a new challenge, or when a habit needs to be smaller.</p><div id="hEdit"></div><button class="btn ghost block" type="button" id="hSave">Save My Habits</button></div>
   <div class="sec"><h3>Backup Code</h3><p class="small soft" style="margin:0">Keep this code in your notes. It brings your whole year back on any phone.</p><button class="btn primary block" type="button" id="copyBackup">Copy My Backup Code</button>
     <label class="small soft" for="restoreIn">Restore from a Backup Code</label><textarea id="restoreIn" class="codebox" placeholder="Paste a Backup Code" spellcheck="false"></textarea><button class="btn ghost block" type="button" id="restoreBtn">Restore</button></div>
-  <div class="sec"><h3>Reflect With Claude</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new Claude chat.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy for Claude</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div></div>
+  <div class="sec"><h3>Reflect With Your AI</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new chat with Claude, ChatGPT or Gemini.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy My Month</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div></div>
   <div class="sec"><h3>Add to Home Screen</h3><p class="small soft" style="margin:0">Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.</p></div>
   <div class="sec"><h3>Start Fresh</h3><div id="freshBox"><button class="btn ghost block" type="button" id="freshBtn">Load a Different Plan</button></div></div>
   <button class="btn block" type="button" id="closeSettings" style="margin-top:12px">Done</button>
@@ -686,7 +686,7 @@ $('loadPlan').addEventListener('click',function(){
   if(!v.trim()){$('planErr').textContent='Paste your Plan Code first.';return}
   try{var o=cleanJSON(v);if(o.backup){S=decodeBackup(o.backup);save();applyTheme(S.theme);applyFs();markShown();show('today');toast('Your year is back.');return}
     S.plan=normalize(o);S.demo=false;save();show(S.theme?'today':'pick');if(S.theme)markShown();}
-  catch(e){$('planErr').textContent='That code didn\'t quite read. Copy the whole block from Claude, from the first { to the last }, and try again. Or ask Claude: "Please give me my Plan Code again."'}
+  catch(e){$('planErr').textContent='That code didn\'t quite read. Copy the whole block from your chat, from the first { to the last }, and try again. Or ask in your chat: "Please give me my Plan Code again."'}
 });
 $('loadDemo').addEventListener('click',function(){S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;save();show('pick')});
 $('ciSave').addEventListener('click',saveCheckin);
@@ -703,8 +703,8 @@ $('pauseBtn').addEventListener('click',function(){var p=activePause();if(p){p.en
 $('hSave').addEventListener('click',function(){var ci=currentCI(phase());var hs=[];for(var i=0;i<3;i++){var n=$('hn'+i).value.trim(),m=$('hm'+i).value.trim();if(n)hs.push({name:n,min:m})}S.habits[ci]=hs;save();renderToday();toast('Habits saved.')});
 $('copyBackup').addEventListener('click',function(){copyText(encodeBackup(),'Backup Code copied. Paste it into your notes.',$('copyBackup'))});
 $('restoreBtn').addEventListener('click',function(){var v=$('restoreIn').value.trim();try{if(!/^TNB1:/.test(v))throw 0;S=decodeBackup(v);save();applyTheme(S.theme);applyFs();closeSheet();show('today');toast('Your year is back.')}catch(e){toast('That Backup Code didn\'t read. Paste the whole code, starting with TNB1:')}});
-$('copyMonth').addEventListener('click',function(){copyText(monthText(),'Copied. Paste it into a new Claude chat.',$('copyMonth'))});
-$('copyYear').addEventListener('click',function(){copyText(yearText(),'Your year is copied. Paste it into Claude for your Year Wrapped.',$('copyYear'))});
+$('copyMonth').addEventListener('click',function(){copyText(monthText(),'Copied. Paste it into a new chat with Claude or your favorite AI.',$('copyMonth'))});
+$('copyYear').addEventListener('click',function(){copyText(yearText(),'Your year is copied. Paste it into a new AI chat for your Year Wrapped.',$('copyYear'))});
 
 function markShown(){if(!S.shown[T]){S.shown[T]=1;save()}}
 

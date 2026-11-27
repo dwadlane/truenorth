@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TrueNorth AnnualCompass</title>
-<meta name="description" content="A Christmas gift: one cozy evening with Claude to close 2026, design 2027, and get your own planner app. Free.">
+<meta name="description" content="A Christmas gift: one cozy evening with Claude (or your favorite AI) to close 2026, design 2027, and get your own planner app. Free.">
 <meta property="og:title" content="A gift for your year ahead">
 <meta property="og:description" content="TrueNorth AnnualCompass: one cozy evening to close 2026 and design 2027. Free, no sign up.">
 <meta property="og:image" content="https://truenorth-compass.pages.dev/icons/icon-512.png">
@@ -85,7 +85,12 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,48px);lin
 .prompt-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--tint)}
 .prompt-head strong{font-size:16px}
 .prompt-head span{font-size:14px;color:var(--soft)}
-pre#prompt{margin:0;padding:22px;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+pre#prompt,pre#promptU{margin:0;padding:22px;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ptabs button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 16px/1.2 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ptabs button span{font-size:13px;font-weight:700;color:var(--accent)}
+.ptabs button[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ptabs button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .tip{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--soft);min-width:0}
 .tip svg{flex:none;margin-top:3px;color:var(--accent)}
@@ -177,8 +182,8 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
       <p class="sub">Set aside 20 quiet minutes, or 45 if you want to go deep. A cup of tea helps. So does doing it with someone you love.</p>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Copy Your Prompt</h3><p>Tap Copy My Prompt. It holds the whole guided session.</p></div>
-        <div class="step"><div class="num">2</div><h3>Paste It Into Claude</h3><p>Open Claude at claude.ai or in the Claude app (a free account works), start a new chat, paste and send.</p></div>
-        <div class="step"><div class="num">3</div><h3>Talk It Through</h3><p>Answer one question at a time, typing or by voice. Your progress saves as you go. At the end, Claude hands you a Plan Code that opens your planner.</p></div>
+        <div class="step"><div class="num">2</div><h3>Paste It Into Claude</h3><p>Open Claude at claude.ai or in the Claude app (a free account works), start a new chat, paste and send. Prefer ChatGPT or Gemini? There's a version for those too.</p></div>
+        <div class="step"><div class="num">3</div><h3>Talk It Through</h3><p>Answer one question at a time, typing or by voice. Your progress saves as you go. At the end, your AI hands you a Plan Code that opens your planner.</p></div>
       </div>
     </div>
   </section>
@@ -225,12 +230,17 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
     <div class="wrap">
       <h2>Your Magic Prompt</h2>
       <p class="sub">Copy all of it. Nothing here is about anyone else, so the whole session is about you.</p>
+      <div class="ptabs" role="tablist" aria-label="Choose your AI">
+        <button type="button" role="tab" aria-selected="true" data-p="c">Claude <span>Recommended</span></button>
+        <button type="button" role="tab" aria-selected="false" data-p="u">ChatGPT, Gemini and More</button>
+      </div>
       <div class="prompt-box">
         <div class="prompt-head">
-          <div><strong>TrueNorth AnnualCompass</strong><br><span>Quick 20 min or Deep 45 min · works best in Claude</span></div>
+          <div><strong id="promptName">TrueNorth for Claude</strong><br><span id="promptSub">Quick 20 min or Deep 45 min · our favorite, works best</span></div>
           <button class="btn" type="button" data-copy id="copyBox">Copy My Prompt</button>
         </div>
 <pre id="prompt"><!--PROMPT--></pre>
+<pre id="promptU" hidden><!--PROMPT_U--></pre>
       </div>
       <div class="tips">
         <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg><span>Talk instead of typing. Rambling is welcome. Claude picks out what matters.</span></div>
@@ -247,9 +257,9 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
         <ul class="priv">
           <li>No sign up with us, no email, nothing to buy.</li>
           <li>Nothing is tracked or collected. No accounts, no database, no cookies.</li>
-          <li>Your answers stay in your own Claude chat. Your planner lives on your own phone, with a Backup Code you can keep in your notes.</li>
+          <li>Your answers stay in your own AI chat. Your planner lives on your own phone, with a Backup Code you can keep in your notes.</li>
         </ul>
-        <p class="sub" style="margin-top:18px">If your planner ever says the code didn't read, just ask Claude: "Please give me my Plan Code again."</p>
+        <p class="sub" style="margin-top:18px">If your planner ever says the code didn't read, just ask in your chat: "Please give me my Plan Code again."</p>
       </div>
       <div class="pass">
         <h2>Pass It On</h2>
@@ -268,7 +278,16 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
 
 <script>
 (function(){
-  var pre = document.getElementById('prompt');
+  var preC = document.getElementById('prompt'), preU = document.getElementById('promptU'), pre = preC, cur = 'c';
+  document.querySelectorAll('[data-p]').forEach(function(t){
+    t.addEventListener('click', function(){
+      cur = t.getAttribute('data-p'); pre = cur === 'u' ? preU : preC;
+      preC.hidden = cur === 'u'; preU.hidden = cur !== 'u';
+      document.querySelectorAll('[data-p]').forEach(function(b){ b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
+      document.getElementById('promptName').textContent = cur === 'u' ? 'TrueNorth for ChatGPT, Gemini and More' : 'TrueNorth for Claude';
+      document.getElementById('promptSub').textContent = cur === 'u' ? 'Quick 20 min or Deep 45 min · Grok, Copilot and others too' : 'Quick 20 min or Deep 45 min · our favorite, works best';
+    });
+  });
   var toast = document.getElementById('toast');
   var timer;
   function say(msg){
@@ -287,7 +306,7 @@ footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:cente
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var text = pre.textContent;
-      var done = function(){ say('Copied. Now paste it into a new Claude chat.'); };
+      var done = function(){ say(cur==='u' ? 'Copied. Now paste it into a new chat in your AI app.' : 'Copied. Now paste it into a new Claude chat.'); };
       var fallback = function(){
         pre.scrollIntoView({ behavior: 'smooth', block: 'center' });
         selectPrompt();
