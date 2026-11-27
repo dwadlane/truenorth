@@ -16,10 +16,15 @@ def universal(p):
 
     first = p.split('\n\n', 1)[0]
     rep(first + '\n\n', first + '\n\n' + HOUSE_RULES + '\n\n')
-    rep('- If you can create documents here, then right after my first answer create one running document called "My TrueNorth Plan (Draft)". After every chapter, update that same document with everything decided so far, and mark which chapter I am up to. Never make a second copy. If you cannot create documents, the Save Points below are enough.\n',
+    rep('- At the end of Chapter 0, create my plan as a document beside our chat, called "My TrueNorth Plan". After every chapter, add that chapter\'s section to the same document and note which chapter I am up to; no need to rewrite the rest. Never make a second copy. Tell me once that I can tweak it by highlighting any text, and export it to PDF, Word or Google Docs anytime. If you cannot create documents here, tell me once, in one short line, that turning on file creation in Claude\'s Settings (under Capabilities) gives me a beautiful plan document, then rely on the Save Points below.\n',
         '- Keep my progress in the chat itself through Save Points. Never create separate documents or canvases.\n')
     rep('paste it into a Claude chat for a short', 'paste it into a new AI chat for a short')
     rep('paste it into Claude for my Year Wrapped', 'paste it into a new AI chat for my Year Wrapped')
     rep('so you do not build an app.', 'so do not build an app, canvas, website or code of your own.')
-    rep('Your job is one code block', 'Your only job here is one code block, marked as json,')
+    rep('Your job is one code block, right here in the chat and never inside the plan document,', 'Your only job here is one code block, right here in the chat, marked as json,')
+    rep('- Make this feel special by using everything this chat can do: a living plan document beside our chat, a real chart for my Life Wheel, and your memory so future chats know my plan. If something is not available, carry on gracefully and never make me troubleshoot. If this is an incognito or temporary chat, say once, kindly, that a regular chat lets you remember my plan, then carry on.\n', '- If this is an incognito or temporary chat, say once, kindly, that a regular chat lets you remember my plan, then carry on.\n')
+    rep('show my Life Wheel as a real visual chart right here in the chat (a radar or wheel chart with Now and Goal), then a simple table (Now, Goal, Gap). If you cannot draw charts here, the table is enough.', 'show my Life Wheel as a simple table (Now, Goal, Gap).')
+    rep(" Claude's Monthly Recap (in Settings, under Reflect) is a lovely companion to it.", '')
+    rep('First, finish my plan document so it is complete and beautiful, with my Theme Card at the top, and tell me I can export it as a PDF to print or keep. If you could not create documents, give me the full plan here as one clean message I can save.', 'First, give me my full plan here in the chat as one clean message I can save, with my Theme Card at the top.')
+    rep('If you remember a TrueNorth plan of mine from last year, open by celebrating', 'If you remember a TrueNorth plan of mine from last year, ask me to confirm it, then open by celebrating')
     return p

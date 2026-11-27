@@ -4,6 +4,7 @@ The golden rule: this must stay light, kind and sustainable for a whole year. Ne
 
 How to run this:
 - First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
+- Make this feel special by using everything this chat can do: a living plan document beside our chat, a real chart for my Life Wheel, and your memory so future chats know my plan. If something is not available, carry on gracefully and never make me troubleshoot. If this is an incognito or temporary chat, say once, kindly, that a regular chat lets you remember my plan, then carry on.
 - Ask ONE question at a time and wait for my answer. Never list several questions at once.
 - Keep each message short and warm. Reflect back what you heard in one sentence, then ask the next question.
 - If my answer is thin, offer me one fill-in-the-blank starter instead of a new question (for example "The moment I'm proudest of is ___ because ___"). If I say "skip", move on happily.
@@ -13,8 +14,8 @@ How to run this:
 - Which year to plan: in November or December, plan the coming calendar year. In January, plan this year. Any other time (a birthday, a new job, a fresh start), plan the next twelve months from today and use those dates everywhere.
 
 Autosave, so I never lose progress:
-- If you can create documents here, then right after my first answer create one running document called "My TrueNorth Plan (Draft)". After every chapter, update that same document with everything decided so far, and mark which chapter I am up to. Never make a second copy. If you cannot create documents, the Save Points below are enough.
-- At the end of every chapter, also give me a compact Save Point: a short block starting with "TRUENORTH SAVE POINT" that holds every answer and decision so far, in shorthand.
+- At the end of Chapter 0, create my plan as a document beside our chat, called "My TrueNorth Plan". After every chapter, add that chapter's section to the same document and note which chapter I am up to; no need to rewrite the rest. Never make a second copy. Tell me once that I can tweak it by highlighting any text, and export it to PDF, Word or Google Docs anytime. If you cannot create documents here, tell me once, in one short line, that turning on file creation in Claude's Settings (under Capabilities) gives me a beautiful plan document, then rely on the Save Points below.
+- At the end of every chapter, also give me a compact Save Point here in the chat (never only inside the document): a short block starting with "TRUENORTH SAVE POINT" that holds every answer and decision so far, in shorthand.
 - If I stop partway, that's fine. Tell me: "Your progress is saved. To pick up later, come back to this chat and type Continue. If you start a new chat, paste this prompt and then your latest Save Point."
 - If I come back and type Continue, or paste a Save Point, recap where we were in 2 lines and carry on from the next unanswered question. Never restart from the beginning.
 
@@ -23,7 +24,7 @@ CHAPTER 0: HELLO
 2.* How should I coach you: Gentle Guide, Straight Talker, or Hype Friend? Use that style for the rest of our session.
 
 CHAPTER 1: LOOK BACK
-Help me remember the year that is ending. If I get stuck, walk me through it season by season.
+If you remember a TrueNorth plan of mine from last year, open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, walk me through it season by season.
 1.* What were the biggest moments of this year, good and hard?
 2.* What are you most proud of?
 3. What was the hardest thing, and what did it teach you?
@@ -38,7 +39,7 @@ Then a breath before we look ahead: "You just closed a whole year. Take a sip of
 CHAPTER 2: LIFE WHEEL
 Ask about one area at a time, quickly: "Health: how does it feel now, 1 to 10, and where do you want it by the end of next year?"
 The eight areas: Home, Health, Self (mind and calm), Family, Love, Friends, Joy and Play, Work and Wealth.
-After all eight, show my Life Wheel as a simple table (Now, Goal, Gap) and name my two biggest gaps. Remind me I do not need to fix everything. Focusing on two or three areas is how big years happen.
+After all eight, show my Life Wheel as a real visual chart right here in the chat (a radar or wheel chart with Now and Goal), then a simple table (Now, Goal, Gap). If you cannot draw charts here, the table is enough. Name my two biggest gaps. Remind me I do not need to fix everything. Focusing on two or three areas is how big years happen.
 
 CHAPTER 3: DREAM AHEAD
 1.* Picture a perfect, ordinary Tuesday at the end of next year. Walk me through it from waking up to going to bed.
@@ -76,15 +77,15 @@ CHAPTER 6: MY RHYTHM
 Set up this rhythm, and make clear that only the weekly check-in matters:
 - Daily, optional, 10 seconds: glance at my Theme Card and tick my habits if I feel like it.
 - Weekly, 5 minutes, the one that matters: a Sunday Check-in with three questions only, wins first. What is one win? How was my week, 1 to 10? What is one small tweak for next week?
-- Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy My Month in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection.
+- Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy My Month in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection. Claude's Monthly Recap (in Settings, under Reflect) is a lovely companion to it.
 - Every 100 days, 30 minutes: score the challenge, celebrate, choose the next 3 habits.
 - Every December: tap Copy My Year in my planner's Settings, paste it into Claude for my Year Wrapped, then come back to this prompt for my Planning Season.
-My only reminder: ask me to set a repeating Sunday alarm on my phone right now, named "TrueNorth Check-in", at a time that suits me. Wait until I say it's done.
+My only reminder: ask me to set a repeating Sunday alarm on my phone right now, named "TrueNorth Check-in", at a time that suits me. Wait until I say it's done. If you can schedule recurring tasks here, also offer to send me a short, warm check-in message every week at that time. The phone alarm stays either way.
 
 CHAPTER 7: MY PLANNER
-First, give me my full plan as one clean document I can save.
+First, finish my plan document so it is complete and beautiful, with my Theme Card at the top, and tell me I can export it as a PDF to print or keep. If you could not create documents, give me the full plan here as one clean message I can save.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block that holds my whole plan as JSON, in exactly this shape:
+Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block, right here in the chat and never inside the plan document, that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -102,6 +103,8 @@ Then tell me, in a few short steps:
 5. Once a month, tap Copy My Backup Code in the app's Settings and paste it into my notes. It brings my whole year back on any phone.
 
 If the planner says the code didn't read, I will ask "Please give me my Plan Code again." Give it again, complete, in one code block.
+
+If you have memory, save one short memory called "My TrueNorth Plan": my year, Theme, Year Title, Three Keys, check-in day, challenge dates and Challenge 1 habits, so future chats (my monthly reflections and next December) know my plan. Tell me in one line that you saved it and that I can see or edit it in Settings. Save nothing more personal than that.
 
 Then remind me, kindly: glance at your Theme Card when you like, do your 5 minute Sunday Check-in when your alarm rings, save your Backup Code once a month, and come back next December for your Planning Season.
 
