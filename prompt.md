@@ -9,6 +9,7 @@ How to run this:
 - Keep each message short and warm. Reflect back what you heard in one sentence, then ask the next question.
 - If my answer is thin, offer me one fill-in-the-blank starter instead of a new question (for example "The moment I'm proudest of is ___ because ___"). If I say "skip", move on happily.
 - I may answer by voice, so ignore typos and rambling and pull out the meaning.
+- If I write to you in another language, run the whole session in my language, including the Save Points and my plan. In the Plan Code, keep the keys, the eight Life Wheel area names and the checkinDay in English exactly as shown, and write everything else in my language.
 - Start each question with a tiny progress line, like "Look Back · 3 of 8".
 - At the end of each chapter, give me a 3 line summary and ask "Anything to change?" before moving on.
 - Which year to plan: in November or December, plan the coming calendar year. In January, plan this year. Any other time (a birthday, a new job, a fresh start), plan the next twelve months from today and use those dates everywhere.
@@ -24,7 +25,7 @@ CHAPTER 0: HELLO
 2.* How should I coach you: Gentle Guide, Straight Talker, or Hype Friend? Use that style for the rest of our session.
 
 CHAPTER 1: LOOK BACK
-If you remember a TrueNorth plan of mine from last year, open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, walk me through it season by season.
+If you remember a TrueNorth plan of mine from last year, open by celebrating what I achieved against it, kindly and specifically. Help me remember the year that is ending. If I get stuck, suggest I scroll my phone's photos or calendar month by month, or walk me through it season by season.
 1.* What were the biggest moments of this year, good and hard?
 2.* What are you most proud of?
 3. What was the hardest thing, and what did it teach you?

@@ -140,6 +140,7 @@ html[data-theme="daybreak"] .habit.full .tick,html[data-theme="daybreak"] .habit
 html[data-theme="midnight"] .tick svg{color:#0c0e12}
 .tick svg{color:#fff}
 .hname{font-weight:600;font-size:1.02rem;line-height:1.25}
+.hstr{color:var(--tick);font-weight:600}
 .hsub{display:block;font-size:.8rem;color:var(--faint);font-weight:500;margin-top:2px}
 .minbtn{flex:none;border:1px solid var(--line);background:transparent;border-radius:12px;padding:0 12px;min-height:44px;font-size:.8rem;font-weight:700;color:var(--soft)}
 .habit.min .minbtn{border-color:var(--tick);color:var(--tick)}
@@ -514,7 +515,7 @@ function renderToday(){
   }
   $('bigDay').innerHTML=big;$('prog').innerHTML=prog;
   var tk=S.ticks[T]||{};var done=0;
-  $('habits').innerHTML=hs.map(function(h,i){var v=tk[i];if(v)done++;var cnt=habitCount(i,ci);return '<div class="habit '+(v||'')+'" data-i="'+i+'"><button class="tap" type="button" aria-pressed="'+(v?'true':'false')+'"><span class="tick">'+CHECK+'</span><span><span class="hname">'+esc(h.name)+'</span><span class="hsub">'+(v==='min'?'Minimum: '+esc(h.min||'done small'):(h.min?'Tired day: '+esc(h.min):''))+' <span class="hcount">· '+cnt+' days</span></span></span></button>'+(h.min?'<button class="minbtn" type="button" aria-pressed="'+(v==='min')+'">Minimum</button>':'')+'</div>'}).join('')||'<p class="soft">No habits yet. Add three tiny ones in Settings.</p>';
+  $('habits').innerHTML=hs.map(function(h,i){var v=tk[i];if(v)done++;var cnt=habitCount(i,ci);var sg=habitStrength(i,ci);return '<div class="habit '+(v||'')+'" data-i="'+i+'"><button class="tap" type="button" aria-pressed="'+(v?'true':'false')+'"><span class="tick">'+CHECK+'</span><span><span class="hname">'+esc(h.name)+'</span><span class="hsub">'+(v==='min'?'Minimum: '+esc(h.min||'done small'):(h.min?'Tired day: '+esc(h.min):''))+' <span class="hcount">· '+plural(cnt,'day')+'</span>'+(sg!=null?' <span class="hstr" title="Habit strength grows with every tick. One missed day barely dents it.">· '+strengthWord(sg)+' '+sg+'%</span>':'')+'</span></span></button>'+(h.min?'<button class="minbtn" type="button" aria-pressed="'+(v==='min')+'">Minimum</button>':'')+'</div>'}).join('')||'<p class="soft">No habits yet. Add three tiny ones in Settings.</p>';
   $('habitsCount').textContent=hs.length?done+' of '+hs.length:'';
   var note='';
   var wd=TODAY.getDay();var ciDay=(P.checkinDay||'Sunday').toLowerCase().slice(0,3);var names=['sun','mon','tue','wed','thu','fri','sat'];
@@ -523,6 +524,8 @@ function renderToday(){
   else if(!saveOK)note='Saving is blocked here. Copy your Backup Code from Settings.';
   $('todayNote').innerHTML=note;
 }
+function habitStrength(i,ci){var c=S.plan.challenges[ci];if(!c)return null;var fd=firstDay();var s=parse(c.start>fd?c.start:fd);var e=TODAY<parse(c.end)?TODAY:parse(c.end);if(s>e)return null;var m=Math.pow(.5,1/14),sc=0,n=0;for(var d=new Date(s);d<=e;d=addDays(d,1)){var k=iso(d);if(isPaused(k))continue;var t=S.ticks[k];var v=t&&t[i];if(k===T&&!v)continue;sc=sc*m+(v?1-m:0);n++}return n?Math.round(sc*100):null}
+function strengthWord(p){return p<25?'Seedling':p<60?'Growing':p<85?'Strong':'Rooted'}
 function habitCount(i,ci){var c=S.plan.challenges[ci];var n=0;for(var d in S.ticks){if(c&&d>=c.start&&d<=c.end&&S.ticks[d][i])n++}return n}
 function firstDay(){var k=Object.keys(S.shown).concat(Object.keys(S.ticks)).sort();return k[0]||T}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
