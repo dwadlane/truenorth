@@ -90,7 +90,7 @@ My only reminder: ask me to set a repeating Sunday alarm on my phone right now, 
 CHAPTER 7: MY PLANNER
 First, give me my full plan as one clean document I can save.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorth-compass.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, marked as json, that holds my whole plan as JSON, in exactly this shape:
+Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, marked as json, that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -101,7 +101,7 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. On my phone, open https://truenorth-compass.pages.dev/app
+1. On my phone, open https://truenorthplan.pages.dev/app
 2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
 3. Come back here and tap the copy button on the code block.
 4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.

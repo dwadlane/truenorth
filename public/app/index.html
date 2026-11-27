@@ -13,9 +13,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* One phone column: header, one main thing per screen, floating nav. Three Themes share one token set. */
 :root{
@@ -119,13 +117,13 @@ html[data-theme="atlas"] .tc-keys span:first-child{border-left:0;padding-left:0}
 
 /* Progress */
 .prog{display:flex;flex-direction:column;gap:8px;text-align:left}
-.prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prog-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
 .prog-row b{font-weight:700}
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--grad);transition:width .6s ease}
 html[data-theme="atlas"] .bar{border-radius:2px}html[data-theme="atlas"] .bar i{border-radius:2px;background:var(--teal)}
 .nw{white-space:nowrap}
-.pace{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--soft)}
+.pace{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--soft)}
 .pace .dot{width:9px;height:9px;border-radius:50%;background:var(--tick)}
 .pace.catch .dot{background:var(--faint)}
 .chip-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:600;color:var(--soft);min-height:40px}
@@ -709,6 +707,8 @@ $('copyYear').addEventListener('click',function(){copyText(yearText(),'Your year
 function markShown(){if(!S.shown[T]){S.shown[T]=1;save()}}
 
 /* Boot */
+(function(){var m=/[?&]demo(?:=([a-z]+))?/.exec(location.search);if(!m)return;if(S.plan&&!S.demo){history.replaceState(null,'','/app/');return}
+  var th=['daybreak','midnight','atlas'].indexOf(m[1])>=0?m[1]:(S.theme||'midnight');S.plan=normalize(JSON.parse(JSON.stringify(DEMO)));S.demo=true;S.theme=th;save();history.replaceState(null,'','/app/')})();
 applyFs();applyTheme(S.theme||'midnight');
 if(!S.plan)show('welcome');else if(!S.theme)show('pick');else{markShown();show('today')}
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}

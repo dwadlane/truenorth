@@ -7,12 +7,12 @@
 <meta name="description" content="A Christmas gift: one cozy evening with Claude (or your favorite AI) to close 2026, design 2027, and get your own planner app. Free.">
 <meta property="og:title" content="A gift for your year ahead">
 <meta property="og:description" content="TrueNorth AnnualCompass: one cozy evening to close 2026 and design 2027. Free, no sign up.">
-<meta property="og:image" content="https://truenorth-compass.pages.dev/icons/icon-512.png">
+<meta property="og:image" content="https://truenorthplan.pages.dev/icons/icon-512.png">
 <meta name="theme-color" content="#0c0e12">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Layout: one calm column, a gift hero, a phone preview, three steps, then the prompt itself. */
 :root{
@@ -385,7 +385,7 @@ My only reminder: ask me to set a repeating Sunday alarm on my phone right now, 
 CHAPTER 7: MY PLANNER
 First, give me my full plan as one clean document I can save.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorth-compass.pages.dev/app, so you do not build an app. Your job is one code block that holds my whole plan as JSON, in exactly this shape:
+Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -396,7 +396,7 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. On my phone, open https://truenorth-compass.pages.dev/app
+1. On my phone, open https://truenorthplan.pages.dev/app
 2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
 3. Come back here and tap the copy button on the code block.
 4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.
@@ -499,7 +499,7 @@ My only reminder: ask me to set a repeating Sunday alarm on my phone right now, 
 CHAPTER 7: MY PLANNER
 First, give me my full plan as one clean document I can save.
 
-Then give me my Plan Code. My planner app is already built and waiting at https://truenorth-compass.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, marked as json, that holds my whole plan as JSON, in exactly this shape:
+Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so do not build an app, canvas, website or code of your own. Your only job here is one code block, marked as json, that holds my whole plan as JSON, in exactly this shape:
 
 {"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
 
@@ -510,7 +510,7 @@ Rules for the Plan Code:
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
-1. On my phone, open https://truenorth-compass.pages.dev/app
+1. On my phone, open https://truenorthplan.pages.dev/app
 2. Add it to my home screen first. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen.
 3. Come back here and tap the copy button on the code block.
 4. Open TrueNorth from my home screen, paste the code into the box, tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas. It works offline from then on.
@@ -536,7 +536,7 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
         <h2>Private by Design</h2>
         <ul class="priv">
           <li>No sign up with us, no email, nothing to buy.</li>
-          <li>Nothing is tracked or collected. No accounts, no database, no cookies.</li>
+          <li>Nothing is tracked or collected. No accounts, no analytics, no cookies.</li>
           <li>Your answers stay in your own AI chat. Your planner lives on your own phone, with a Backup Code you can keep in your notes.</li>
         </ul>
         <p class="sub" style="margin-top:18px">If your planner ever says the code didn't read, just ask in your chat: "Please give me my Plan Code again."</p>
@@ -551,7 +551,7 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
 </main>
 
 <footer>
-  <div class="wrap">Made with love by Dwad, for your best year yet. Merry Christmas.</div>
+  <div class="wrap">Made with love by Dwad, for your best year yet. Merry Christmas. <a href="https://github.com/dwadlane/truenorth" style="color:inherit">Open source</a>.</div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -612,7 +612,7 @@ Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
   });
 
   // Pass It On: copy a warm gift message with this page's link.
-  var gift = 'A little Christmas gift for you: TrueNorth AnnualCompass. One cozy evening with Claude to look back on 2026 and design your 2027, and at the end you get your own planner app. Free, no sign up. Open it here: https://truenorth-compass.pages.dev/';
+  var gift = 'A little Christmas gift for you: TrueNorth AnnualCompass. One cozy evening with Claude to look back on 2026 and design your 2027, and at the end you get your own planner app. Free, no sign up. Open it here: https://truenorthplan.pages.dev/';
   document.getElementById('passOn').addEventListener('click', function(){
     var ok = function(){ say('Gift message copied. Paste it into a chat with someone you love.'); };
     var no = function(){ say('Copying is blocked here. Share this page link instead.'); };
