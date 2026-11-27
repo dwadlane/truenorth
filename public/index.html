@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TrueNorth AnnualCompass</title>
+<meta name="description" content="A Christmas gift: one cozy evening with Claude to close 2026, design 2027, and get your own planner app. Free.">
+<meta property="og:title" content="A gift for your year ahead">
+<meta property="og:description" content="TrueNorth AnnualCompass: one cozy evening to close 2026 and design 2027. Free, no sign up.">
+<meta property="og:image" content="https://truenorth-compass.pages.dev/icons/icon-512.png">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<style>
+/* Layout: one calm column, a gift hero, a phone preview, three steps, then the prompt itself. */
+:root{
+  --bg:#fbf8f2; --fg:#16181d; --soft:#555c68; --card:#ffffff; --line:#e9e3d8; --tint:#f4efe5;
+  --accent:#b57a24; --accent-ink:#ffffff; --glow:rgba(226,170,90,.28); --ok:#0e7343;
+  --phone:#0c0e12; --phone-fg:#f3efe6; --phone-gold:#e3b46a; --phone-soft:#9aa0aa; --phone-card:#171a20; --phone-line:#262a32;
+  --serif:'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0e12; --fg:#f3efe6; --soft:#a3a9b3; --card:#15181e; --line:#262a32; --tint:#12151a;
+  --accent:#e3b46a; --accent-ink:#0c0e12; --glow:rgba(227,180,106,.22); --ok:#4cc68a; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c0e12; --fg:#f3efe6; --soft:#a3a9b3; --card:#15181e; --line:#262a32; --tint:#12151a;
+  --accent:#e3b46a; --accent-ink:#0c0e12; --glow:rgba(227,180,106,.22); --ok:#4cc68a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.hero{position:relative;padding-block:56px 40px}
+html,body{overflow-x:hidden}
+.hero::before{content:"";position:absolute;top:-120px;left:50%;width:760px;height:560px;margin-left:-380px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,78px);line-height:1;letter-spacing:-.01em;margin:20px 0 18px;text-wrap:balance}
+h1 em{color:var(--accent)}
+.lede{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 16px/1 var(--sans);cursor:pointer;text-decoration:none;box-shadow:0 14px 30px var(--glow)}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;color:var(--fg);font-weight:600;text-decoration:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;padding-block:22px 0;font-weight:700;letter-spacing:-.01em}
+.brand b{font-family:var(--serif);font-weight:400;font-size:24px}
+
+.phone{justify-self:center;width:300px;max-width:100%;border-radius:44px;padding:12px;background:#22252c;box-shadow:0 40px 80px rgba(12,14,18,.28)}
+.screen{border-radius:34px;background:var(--phone);color:var(--phone-fg);padding:26px 18px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;top:-120px;left:50%;width:380px;height:300px;margin-left:-190px;background:radial-gradient(closest-side,rgba(227,180,106,.26),transparent)}
+.screen > *{position:relative}
+.p-eyebrow{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--phone-soft)}
+.p-hello{font-family:var(--serif);font-size:30px;line-height:1}
+.p-hello em{color:var(--phone-gold)}
+.p-card{border-radius:18px;padding:16px;background:linear-gradient(160deg,#1d2129,#14171c);border:1px solid #33302a;display:flex;flex-direction:column;gap:6px}
+.p-theme{font-family:var(--serif);font-size:26px;color:var(--phone-gold);line-height:1}
+.p-vision{font-size:13px;line-height:1.45;color:#e4e0d7}
+.p-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--phone-soft)}
+.p-bar{height:6px;border-radius:6px;background:var(--phone-line);overflow:hidden}
+.p-bar span{display:block;height:100%;width:34%;background:var(--phone-gold);border-radius:6px}
+.p-habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.p-h{font-size:11.5px;font-weight:600;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:6px;background:var(--phone-card);border:1px solid var(--phone-line);color:#c9cdd4}
+.p-h.on{background:rgba(227,180,106,.13);border-color:rgba(227,180,106,.38);color:#f4d29c}
+.p-h i{width:10px;height:10px;border-radius:50%;border:1.5px solid #5a606b;flex:none}
+.p-h.on i{border:0;background:var(--phone-gold)}
+.p-caption{text-align:center;font-size:13px;color:var(--soft);margin-top:12px}
+
+section{padding-block:48px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
+.step h3,.feat h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.step p,.feat p{margin:0;color:var(--soft);font-size:15.5px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.th{border:1px solid;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:4px}.th-name{font-size:28px;line-height:1.1}.th-sub{font-size:14px;opacity:.85}@media (max-width:620px){.themes{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feat{border-top:2px solid var(--accent);padding-top:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+
+.prompt-box{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.prompt-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--tint)}
+.prompt-head strong{font-size:16px}
+.prompt-head span{font-size:14px;color:var(--soft)}
+pre#prompt{margin:0;padding:22px;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.tip{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--soft);min-width:0}
+.tip svg{flex:none;margin-top:3px;color:var(--accent)}
+.rhythm{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.r-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.r-row:last-child{border-bottom:0}
+.r-when{font-weight:700}
+.r-what{color:var(--soft);font-size:15.5px;min-width:0}
+.r-time{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
+.r-row.key{background:var(--tint)}
+.r-row.key .r-time,.r-row.key .r-when{color:var(--accent)}
+@media (max-width:620px){.r-row{grid-template-columns:1fr auto;gap:4px 12px}.r-what{grid-column:1 / -1;grid-row:2}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:opacity .25s, transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{padding-block:40px 56px;color:var(--soft);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .steps,.tips{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.free{font-size:16px;font-weight:600;color:var(--fg);margin:-12px 0 24px;max-width:40ch}
+.try{display:flex;flex-direction:column;gap:6px;width:300px;max-width:100%;margin:18px auto 0}
+.try label{font-size:14px;font-weight:600;color:var(--soft)}
+.try input{font:500 17px/1.2 var(--sans);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.try input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.priv{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;color:var(--soft)}
+.priv li{padding-left:28px;position:relative}
+.priv li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@media (max-width:820px){.two{grid-template-columns:1fr;gap:36px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<style>
+/* Unwrap: a gift box on a starry night. Tap to lift the lid, sparkles, then the page. */
+.unwrap{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 30%,#1a1f28 0%,#0c0e12 60%);color:#f3efe6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));text-align:center;transition:opacity .7s ease,visibility .7s}
+.unwrap.gone{opacity:0;visibility:hidden}
+.u-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.u-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3efe6;opacity:.5}
+.u-for{font-family:var(--serif);font-size:clamp(40px,11vw,64px);line-height:1;position:relative}
+.u-for em{color:#e3b46a}
+.u-sub{font-size:18px;color:#b3ada1;max-width:24ch;margin:0;position:relative}
+.u-box{position:relative;width:min(230px,62vw);aspect-ratio:1/1.02;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.u-box:focus-visible{outline:3px solid #e3b46a;outline-offset:10px;border-radius:12px}
+.u-box svg{width:100%;height:100%;overflow:visible;display:block}
+.u-lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.9,.25,1),opacity .9s}
+.u-glow{position:absolute;left:50%;top:44%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(closest-side,rgba(246,220,168,.95),rgba(227,180,106,.4),transparent);opacity:0;transition:transform 1.1s ease-out,opacity 1.1s}
+.u-hint{font-size:15px;font-weight:600;color:#e3b46a;letter-spacing:.04em;position:relative;min-height:48px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(227,180,106,.45);border-radius:999px;padding:0 22px;cursor:pointer}
+.u-skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:none;border:0;color:#9d9a92;font-size:15px;min-height:48px;padding:0 12px;cursor:pointer}
+.spark{position:absolute;left:50%;top:44%;width:7px;height:7px;border-radius:50%;background:#f6dca8;pointer-events:none;opacity:0}
+.opened .u-lid{transform:translateY(-120%) rotate(-16deg);opacity:0}
+.opened .u-glow{transform:scale(60);opacity:1}
+.opened .u-hint,.opened .u-sub{opacity:0;transition:opacity .3s}
+@media (prefers-reduced-motion:no-preference){
+  .u-box{animation:wiggle 3.2s ease-in-out 1.2s infinite}
+  .u-stars i{animation:utw 4s ease-in-out infinite}
+  .opened .u-box{animation:none}
+  .spark{animation:fly 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+}
+@keyframes wiggle{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
+@keyframes utw{0%,100%{opacity:.1}50%{opacity:.75}}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.u-lid,.u-glow,.unwrap{transition:opacity .4s}.opened .u-lid{transform:none}}
+.merry{font-family:var(--serif);font-size:22px;color:var(--accent);margin:14px 0 0}
+</style>
+
+</head>
+<body>
+<div class="unwrap" id="unwrap" role="dialog" aria-modal="true" aria-labelledby="uFor">
+  <div class="u-stars" id="uStars" aria-hidden="true"></div>
+  <button class="u-skip" type="button" id="uSkip">Skip</button>
+  <div class="u-for" id="uFor">For <em id="uName">You</em></div>
+  <button class="u-box" type="button" id="uBox" aria-label="Unwrap your gift">
+    <svg viewBox="0 0 200 204" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14705f"/><stop offset="1" stop-color="#0b4a41"/></linearGradient>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a8571"/><stop offset="1" stop-color="#0f5c52"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9963f"/><stop offset=".5" stop-color="#f6dca8"/><stop offset="1" stop-color="#c9963f"/></linearGradient>
+      </defs>
+      <rect x="22" y="86" width="156" height="114" rx="8" fill="url(#gb)"/>
+      <rect x="88" y="86" width="24" height="114" fill="url(#gr)"/>
+      <rect x="22" y="86" width="156" height="10" fill="#000" opacity=".18"/>
+      <g class="u-lid">
+        <rect x="12" y="58" width="176" height="34" rx="7" fill="url(#gl)"/>
+        <rect x="88" y="58" width="24" height="34" fill="url(#gr)"/>
+        <path d="M100 58c-8-22-40-34-46-16-5 15 26 18 46 16z" fill="none" stroke="url(#gr)" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M100 58c8-22 40-34 46-16 5 15-26 18-46 16z" fill="none" stroke="url(#gr)" stroke-width="9" stroke-linejoin="round"/>
+        <circle cx="100" cy="57" r="8" fill="#f6dca8"/>
+      </g>
+    </svg>
+    <span class="u-glow" id="uGlow"></span>
+  </button>
+  <p class="u-sub" id="uSub">A little something for the year ahead.</p>
+  <button class="u-hint" type="button" id="uHint">Tap to Unwrap</button>
+</div>
+
+<div class="wrap">
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M16 5l3.2 11L16 27l-3.2-11z" fill="var(--accent)"></path><circle cx="16" cy="16" r="1.8" fill="var(--bg)"></circle></svg>
+    <span><b>TrueNorth</b> AnnualCompass</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag" id="giftTag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"></path></svg><span id="fromLine">A Christmas Gift From Dwad</span></span>
+      <h1>Close 2026. <em>Design 2027.</em></h1>
+      <p class="lede">One cozy evening with Claude to look back, dream big and find your True North. At the end, you get your own beautiful planner app for the whole year.</p>
+      <p class="free">Free, with nothing to buy. No sign up with us, no email, no ads. Your plan stays yours, in your own Claude chat and on your own phone.</p>
+      <div class="cta-row">
+        <button class="btn" type="button" data-copy id="copyTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 012-2h10"></path></svg>Copy My Prompt</button>
+        <a class="ghost" href="#how">How It Works</a><a class="ghost" href="/app/">Open My Planner</a>
+      </div>
+    </div>
+    <div>
+      <div class="phone" role="img" aria-label="Example of a finished planner app, showing Maya's Today screen with her theme #Bloom2027">
+        <div class="screen">
+          <div class="p-eyebrow">Tuesday, 12 January</div>
+          <div class="p-hello">Good morning, <em>Maya.</em></div>
+          <div class="p-card">
+            <div class="p-eyebrow" style="color:var(--phone-gold)">Theme Card · <span id="pTitle">The Steady Gardener</span></div>
+            <div class="p-theme" id="pTheme">#Bloom2027</div>
+            <div class="p-vision">Grow slowly, rest deeply, say yes to the people I love.</div>
+          </div>
+          <div class="p-row"><span>Challenge 1: Roots</span><span style="color:var(--phone-gold);font-weight:700">Day 34 / 100</span></div>
+          <div class="p-bar"><span></span></div>
+          <div class="p-row"><span>Showed up 31 days</span><span style="color:var(--phone-gold)">On Pace</span></div>
+          <div class="p-row"><span style="font-family:var(--serif);font-size:20px;color:var(--phone-fg)">Today's Habits</span><span>2 of 3</span></div>
+          <div class="p-habits">
+            <span class="p-h on"><i></i>Morning Walk</span>
+            <span class="p-h on"><i></i>Read 10 Pages</span>
+            <span class="p-h"><i></i>Phone Off 10 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="try">
+        <label for="tryWord">Try it: one word for your year</label>
+        <input id="tryWord" type="text" maxlength="18" placeholder="Bloom" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="p-caption">An example. Yours is built around your own answers. <a href="/app/" style="color:var(--accent);font-weight:600">Peek at the planner</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <h2>Three Steps, One Evening</h2>
+      <p class="sub">Set aside 20 quiet minutes, or 45 if you want to go deep. A cup of tea helps. So does doing it with someone you love.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Copy Your Prompt</h3><p>Tap Copy My Prompt. It holds the whole guided session.</p></div>
+        <div class="step"><div class="num">2</div><h3>Paste It Into Claude</h3><p>Open Claude at claude.ai or in the Claude app (a free account works), start a new chat, paste and send.</p></div>
+        <div class="step"><div class="num">3</div><h3>Talk It Through</h3><p>Answer one question at a time, typing or by voice. Your progress saves as you go. At the end, Claude hands you a Plan Code that opens your planner.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What You Walk Away With</h2>
+      <p class="sub">Inspired by the best annual planning rituals, rolled into one conversation.</p>
+      <div class="feats">
+        <div class="feat"><h3>Theme Card</h3><p>Your theme and vision on one card you can read in 10 seconds.</p></div>
+        <div class="feat"><h3>Life Wheel</h3><p>Eight areas of life, where they are now and where you want them.</p></div>
+        <div class="feat"><h3>100 Day Challenges</h3><p>Your year in three acts, with three tiny habits and kind rules for bad days.</p></div>
+        <div class="feat"><h3>Sunday Check-in</h3><p>Five minutes, three questions. The only thing you commit to.</p></div>
+        <div class="feat"><h3>Letter From Future You</h3><p>A short letter from you on 31 December, telling you how the year went.</p></div>
+        <div class="feat"><h3>Your Year Title</h3><p>A name for who you're becoming, signed by you on your Theme Card.</p></div>
+        <div class="feat"><h3>Kind Habits</h3><p>Three tiny habits, a Minimum tap for tired days, and showing up always counts.</p></div>
+        <div class="feat"><h3>Year Wrapped</h3><p>Every December, one tap turns your year into a warm recap from Claude.</p></div>
+      </div>
+      <div class="themes" aria-label="Three Themes to choose from">
+        <div class="th" style="background:#fbfaf7;color:#16181d;border-color:#e8e4dc"><span class="th-name" style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800;background:linear-gradient(90deg,#ef6c2f,#f2a03a,#159a5b);-webkit-background-clip:text;background-clip:text;color:transparent">Daybreak</span><span class="th-sub">Warm, light, sunrise glow</span></div>
+        <div class="th" style="background:#0c0e12;color:#f3efe6;border-color:#262a32"><span class="th-name" style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;color:#e3b46a">Midnight</span><span class="th-sub" style="color:#b7bcc6">Dark, gold, elegant serif</span></div>
+        <div class="th" style="background:#0f5c52;color:#fff;border-color:#0f5c52"><span class="th-name" style="font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800">Atlas <span style="color:#ff6b4a">●</span></span><span class="th-sub" style="color:#d5ebe6">Bold, teal, big numbers</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px">Three Themes built in. Pick your favorite, switch any time.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built to Last a Whole Year</h2>
+      <p class="sub">Most plans die by February because they ask too much. This one asks for five minutes a week. Everything else is a bonus.</p>
+      <div class="rhythm">
+        <div class="r-row"><span class="r-when">Daily</span><span class="r-what">Glance at your Theme Card, tick three tiny habits</span><span class="r-time">10 sec · optional</span></div>
+        <div class="r-row key"><span class="r-when">Weekly</span><span class="r-what">Sunday Check-in when your alarm rings: one win, your week, one tweak</span><span class="r-time">5 min</span></div>
+        <div class="r-row"><span class="r-when">Monthly</span><span class="r-what">Re-rate your Life Wheel, save your Backup Code, ask Claude for a kind reflection</span><span class="r-time">10 min · optional</span></div>
+        <div class="r-row"><span class="r-when">Every 100 Days</span><span class="r-what">Celebrate, reset, choose your next three habits</span><span class="r-time">30 min</span></div>
+        <div class="r-row"><span class="r-when">Every December</span><span class="r-what">Your Year Wrapped, then your Planning Season for the next year</span><span class="r-time">1 evening</span></div>
+      </div>
+      <p class="sub" style="margin-top:18px">Bad week? Tap Minimum, or hit Pause. No guilt, no streak to break, no starting over.</p>
+    </div>
+  </section>
+
+  <section id="prompt-section">
+    <div class="wrap">
+      <h2>Your Magic Prompt</h2>
+      <p class="sub">Copy all of it. Nothing here is about anyone else, so the whole session is about you.</p>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <div><strong>TrueNorth AnnualCompass</strong><br><span>Quick 20 min or Deep 45 min · works best in Claude</span></div>
+          <button class="btn" type="button" data-copy id="copyBox">Copy My Prompt</button>
+        </div>
+<pre id="prompt">You are my TrueNorth AnnualCompass guide. Help me design my year, then hand me a Plan Code that opens my own personal planner app.
+
+The golden rule: this must stay light, kind and sustainable for a whole year. Never overwhelming. Fewer, better goals. Small habits. Everything after today is optional except one 5 minute weekly check-in. If I ever seem tired or overloaded, cut something rather than add something.
+
+How to run this:
+- First, one warm line: "Get comfortable. Put your phone on silent, grab a tea, take three slow breaths. This evening is just for you." Then ask: "Quick (about 20 minutes) or Deep (about 45 minutes)?" For Quick, ask only the questions marked with a star (*) and skip the rest.
+- Ask ONE question at a time and wait for my answer. Never list several questions at once.
+- Keep each message short and warm. Reflect back what you heard in one sentence, then ask the next question.
+- If my answer is thin, offer me one fill-in-the-blank starter instead of a new question (for example "The moment I'm proudest of is ___ because ___"). If I say "skip", move on happily.
+- I may answer by voice, so ignore typos and rambling and pull out the meaning.
+- Start each question with a tiny progress line, like "Look Back · 3 of 8".
+- At the end of each chapter, give me a 3 line summary and ask "Anything to change?" before moving on.
+- Which year to plan: in November or December, plan the coming calendar year. In January, plan this year. Any other time (a birthday, a new job, a fresh start), plan the next twelve months from today and use those dates everywhere.
+
+Autosave, so I never lose progress:
+- If you can create documents here, then right after my first answer create one running document called "My TrueNorth Plan (Draft)". After every chapter, update that same document with everything decided so far, and mark which chapter I am up to. Never make a second copy. If you cannot create documents, the Save Points below are enough.
+- At the end of every chapter, also give me a compact Save Point: a short block starting with "TRUENORTH SAVE POINT" that holds every answer and decision so far, in shorthand.
+- If I stop partway, that's fine. Tell me: "Your progress is saved. To pick up later, come back to this chat and type Continue. If you start a new chat, paste this prompt and then your latest Save Point."
+- If I come back and type Continue, or paste a Save Point, recap where we were in 2 lines and carry on from the next unanswered question. Never restart from the beginning.
+
+CHAPTER 0: HELLO
+1.* What should I call you, and who are the most important people (and pets) in your life right now?
+2.* How should I coach you: Gentle Guide, Straight Talker, or Hype Friend? Use that style for the rest of our session.
+
+CHAPTER 1: LOOK BACK
+Help me remember the year that is ending. If I get stuck, walk me through it season by season.
+1.* What were the biggest moments of this year, good and hard?
+2.* What are you most proud of?
+3. What was the hardest thing, and what did it teach you?
+4. Who mattered most to you this year?
+5.* What drained your energy that you want less of?
+6.* What gave you the most energy and joy?
+7. What did you start that you want to keep?
+8. If this year were a book, what would its title be?
+Then help me write a 3 sentence goodbye to this year.
+Then a breath before we look ahead: "You just closed a whole year. Take a sip of tea, roll your shoulders." In Deep, wait for me to say I'm ready. In Quick, just carry on.
+
+CHAPTER 2: LIFE WHEEL
+Ask about one area at a time, quickly: "Health: how does it feel now, 1 to 10, and where do you want it by the end of next year?"
+The eight areas: Home, Health, Self (mind and calm), Family, Love, Friends, Joy and Play, Work and Wealth.
+After all eight, show my Life Wheel as a simple table (Now, Goal, Gap) and name my two biggest gaps. Remind me I do not need to fix everything. Focusing on two or three areas is how big years happen.
+
+CHAPTER 3: DREAM AHEAD
+1.* Picture a perfect, ordinary Tuesday at the end of next year. Walk me through it from waking up to going to bed.
+2.* What one thing, if it happened, would make next year your best year yet?
+3. Finish this sentence: "Next year, I will be bravest when I..."
+4.* What will you say no to?
+5. What three words do you want people to use about you next year?
+6. What do you want to learn or get better at?
+
+CHAPTER 4: THEME CARD
+This is the one card I can glance at each morning. Keep it short enough to read in 10 seconds. Using everything so far, propose:
+- A Theme for the year as a hashtag. Offer 3 options (for example #Bloom2027) and let me pick one or write my own.
+- A Year Title: a warm archetype name for the person I am becoming (for example "The Steady Gardener" or "The Brave Beginner"). In Deep, offer 3 and let me pick. In Quick, suggest just one I can accept or change.
+- A one line Vision
+- A Morning Creed of 1 to 2 short lines
+- Three Keys to Success
+Let me edit until I love it.
+Then two small ceremonies:
+- Letter From Future Me: write a 5 line letter from me on 31 December of the year we are planning, in the past tense, as if it all happened. Warm, specific, using my own dream answers and the names of my people. Let me tweak it.
+- Signing: ask me to type my name to sign my Theme Card. Record the name and today's date with it.
+
+CHAPTER 5: GOALS AND CHALLENGES
+1. Propose 3 Key Objectives (5 at most, only if I insist), drawn from my biggest gaps and my dream answers. Simple and measurable. Tell me why three: more than that is how years fizzle out. Let me edit.
+2. Split my year into three 100 Day Challenges, each followed by a Reset Week, with a Planning Season at the end (about mid November to 31 December, or the last six weeks of my twelve months) for celebrating and writing the next plan. Give each challenge a name, exact dates and a one line focus.
+3. For Challenge 1, help me pick 3 Daily Habits. Make each one so small it takes under 10 minutes and I could do it on a bad day. For each, also write a Minimum Version for tired days (for example "walk 30 minutes" becomes "put shoes on and step outside").
+4. The kind rules, which go in my plan word for word:
+   - Showing up counts. Opening my planner is already a win.
+   - Win Rule: hit 80% of days and the challenge counts.
+   - Miss a day, never miss two.
+   - A Minimum Version still counts as a win.
+   - Life happens: I can pause a challenge for sickness, travel or a hard week, then pick up where I left off. No guilt, no starting over.
+5. Pre-mortem: "It is December and the year fizzled out. Why?" Turn my top 2 answers into simple safeguards.
+
+CHAPTER 6: MY RHYTHM
+Set up this rhythm, and make clear that only the weekly check-in matters:
+- Daily, optional, 10 seconds: glance at my Theme Card and tick my habits if I feel like it.
+- Weekly, 5 minutes, the one that matters: a Sunday Check-in with three questions only, wins first. What is one win? How was my week, 1 to 10? What is one small tweak for next week?
+- Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy for Claude in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection.
+- Every 100 days, 30 minutes: score the challenge, celebrate, choose the next 3 habits.
+- Every December: tap Copy My Year in my planner's Settings, paste it into Claude for my Year Wrapped, then come back to this prompt for my Planning Season.
+My only reminder: ask me to set a repeating Sunday alarm on my phone right now, named "TrueNorth Check-in", at a time that suits me. Wait until I say it's done.
+
+CHAPTER 7: MY PLANNER
+First, give me my full plan as one clean document I can save.
+
+Then give me my Plan Code. My planner app is already built and waiting at https://truenorth-compass.pages.dev/app, so you do not build an app. Your job is one code block that holds my whole plan as JSON, in exactly this shape:
+
+{"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
+
+Rules for the Plan Code:
+- Use my real answers everywhere, never placeholder text. All eight Life Wheel areas, in order, with my Now and Goal numbers.
+- Three challenges with exact dates. Challenge 1 has my 3 habits, each with its Minimum Version in "min". Leave "habits" empty for Challenges 2 and 3; I choose those later in the app.
+- "letter" is my Letter From Future Me, with \n between lines. "rules" holds the kind rules word for word. "checkinDay" is the day of my alarm.
+- Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
+
+Then tell me, in a few short steps:
+1. Tap the copy button on the code block.
+2. On my phone, open https://truenorth-compass.pages.dev/app
+3. Paste the code into the box and tap Open My Planner, then pick my look: Daybreak, Midnight or Atlas.
+4. Add it to my home screen. Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.
+5. Once a month, tap Copy My Backup Code in the app's Settings and paste it into my notes. It brings my whole year back on any phone.
+
+If the planner says the code didn't read, I will ask "Please give me my Plan Code again." Give it again, complete, in one code block.
+
+Then remind me, kindly: glance at your Theme Card when you like, do your 5 minute Sunday Check-in when your alarm rings, save your Backup Code once a month, and come back next December for your Planning Season.
+
+Ready? Start with the warm welcome line, then the Quick or Deep question.</pre>
+      </div>
+      <div class="tips">
+        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg><span>Talk instead of typing. Rambling is welcome. Claude picks out what matters.</span></div>
+        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Stop anytime. Your plan autosaves after every chapter. Come back to the chat and type Continue.</span></div>
+        <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"></path></svg><span>Make it a tradition. Come back every December to look back and plan again.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>Private by Design</h2>
+        <ul class="priv">
+          <li>No sign up with us, no email, nothing to buy.</li>
+          <li>Nothing is tracked or collected. No accounts, no database, no cookies.</li>
+          <li>Your answers stay in your own Claude chat. Your planner lives on your own phone, with a Backup Code you can keep in your notes.</li>
+        </ul>
+        <p class="sub" style="margin-top:18px">If your planner ever says the code didn't read, just ask Claude: "Please give me my Plan Code again."</p>
+      </div>
+      <div class="pass">
+        <h2>Pass It On</h2>
+        <p class="sub">Know someone who'd love a fresh start? Send them this gift in one tap.</p>
+        <button class="btn" type="button" id="passOn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"></path></svg>Copy a Gift Message</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Made with love by Dwad, for your best year yet. Merry Christmas.</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var pre = document.getElementById('prompt');
+  var toast = document.getElementById('toast');
+  var timer;
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function selectPrompt(){
+    var r = document.createRange();
+    r.selectNodeContents(pre);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = pre.textContent;
+      var done = function(){ say('Copied. Now paste it into a new Claude chat.'); };
+      var fallback = function(){
+        pre.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        selectPrompt();
+        say('Prompt selected. Tap Copy from your menu.');
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+
+  // Try it: one word becomes the theme hashtag in the phone preview.
+  var titles = { bloom:'The Steady Gardener', brave:'The Brave Beginner', calm:'The Quiet Lighthouse', rise:'The Early Riser', home:'The Heart of the House', grow:'The Patient Builder', joy:'The Sunlit Wanderer', strong:'The Gentle Giant', free:'The Open Road', love:'The Warm Hearth' };
+  var word = document.getElementById('tryWord'), pTheme = document.getElementById('pTheme'), pTitle = document.getElementById('pTitle');
+  word.addEventListener('input', function(){
+    var w = word.value.replace(/[^A-Za-z]/g,'');
+    if (!w) { pTheme.textContent = '#Bloom2027'; pTitle.textContent = 'The Steady Gardener'; return; }
+    w = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    pTheme.textContent = '#' + w + '2027';
+    pTitle.textContent = titles[w.toLowerCase()] || ('The ' + w + ' Year');
+  });
+
+  // Pass It On: copy a warm gift message with this page's link.
+  var gift = 'A little Christmas gift for you: TrueNorth AnnualCompass. One cozy evening with Claude to look back on 2026 and design your 2027, and at the end you get your own planner app. Free, no sign up. Open it here: https://truenorth-compass.pages.dev/';
+  document.getElementById('passOn').addEventListener('click', function(){
+    var ok = function(){ say('Gift message copied. Paste it into a chat with someone you love.'); };
+    var no = function(){ say('Copying is blocked here. Share this page link instead.'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(gift).then(ok, no); } else { no(); }
+    } catch (e) { no(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var clean=function(v){return (v||'').replace(/[^A-Za-zÀ-ɏ' .-]/g,'').trim().slice(0,24)};
+  var q=new URLSearchParams(location.search);
+  var to=clean(q.get('to')), from=clean(q.get('from'));
+  if(to){document.getElementById('uName').textContent=to;}
+  if(from){document.getElementById('fromLine').textContent='A Christmas Gift From '+from;}
+  var ov=document.getElementById('unwrap');
+  var seen=false;try{seen=localStorage.getItem('tn.unwrapped')==='1'}catch(e){}
+  if(seen&&!to){ov.remove();return}
+  document.documentElement.style.overflow='hidden';
+  var st=document.getElementById('uStars'),h='';
+  for(var i=0;i<40;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></i>'}
+  st.innerHTML=h;
+  var done=false;
+  function reveal(){
+    try{localStorage.setItem('tn.unwrapped','1')}catch(e){}
+    ov.classList.add('gone');document.documentElement.style.overflow='';
+    if(to){var m=document.createElement('p');m.className='merry';m.textContent='Merry Christmas, '+to+'.';var h1=document.querySelector('h1');h1.parentNode.insertBefore(m,h1)}
+    setTimeout(function(){ov.remove()},800);
+    var b=document.getElementById('copyTop');if(b)b.focus({preventScroll:true});
+  }
+  function open(){
+    if(done)return;done=true;
+    ov.classList.add('opened');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce){var box=document.getElementById('uBox');for(var i=0;i<26;i++){var s=document.createElement('span');s.className='spark';var a=Math.random()*Math.PI*2,d=90+Math.random()*160;s.style.setProperty('--x',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--y',(Math.sin(a)*d-60).toFixed(0)+'px');s.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';if(i%3===0)s.style.background='#ffffff';box.appendChild(s)}}
+    setTimeout(reveal,reduce?500:1500);
+  }
+  document.getElementById('uBox').addEventListener('click',open);
+  document.getElementById('uHint').addEventListener('click',open);
+  document.getElementById('uSkip').addEventListener('click',function(){done=true;reveal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!done){done=true;reveal()}});
+  document.getElementById('uHint').focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>
