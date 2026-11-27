@@ -42,7 +42,7 @@ It's built as a gift: send someone a link and they unwrap it.
 
 1. **Copy the prompt** at [truenorthplan.pages.dev](https://truenorthplan.pages.dev).
 2. **Paste it into your AI.** Claude is recommended. A universal version works in ChatGPT, Gemini, Grok, Copilot and others.
-3. **Talk it through**, one question at a time, by typing or by voice. Quick takes about 20 minutes, Deep about 45. Progress saves as you go.
+3. **Talk it through**, one question at a time, by typing or by voice. Quick takes about 40 minutes, Deep about an hour and a half. Progress saves as you go.
 4. **Get your Plan Code.** At the end, your AI hands you a short code. Paste it into [the planner](https://truenorthplan.pages.dev/app/), pick a look, and add it to your home screen.
 
 ## The Planner
