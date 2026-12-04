@@ -294,9 +294,9 @@ html[data-look] .screen::before{background:radial-gradient(closest-side,var(--gl
     <div>
       <span class="tag" id="giftTag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1z"></path></svg><span id="fromLine">A Christmas Gift From Dwad</span></span>
       <h1 id="heroTitle">Close 2026. <em>Design 2027.</em></h1>
-      <p class="lede">A free, guided chat with Claude, an AI assistant, that helps you look back on this year and plan the next one, one easy question at a time. At the end, your plan turns into your own planner app for the whole year.</p>
+      <p class="lede">A free, guided chat with Claude, an AI assistant, that helps you look back on this year and plan the next one, one easy question at a time. You walk away with your Annual Plan, a business plan for your life with a page for every part of it, plus your own planner app to keep it alive all year.</p>
       <p class="free">Free, with nothing to buy. No sign up with us, no email, no ads. Your planner lives on your own phone, and TrueNorth never sees your answers.</p>
-      <p class="need">What you need: a phone or laptop, a free account with Claude, ChatGPT or Gemini, and about 40 quiet minutes. You can stop and finish another day.</p>
+      <p class="need">What you need: a phone or laptop, a free account with Claude, ChatGPT or Gemini, and about an hour of quiet time. You can stop and finish another day.</p>
       <div class="aipick" role="group" aria-label="Which AI do you use?"><span>Which AI do you use?</span><button type="button" data-ai="claude" aria-pressed="true">Claude</button><button type="button" data-ai="chatgpt" aria-pressed="false">ChatGPT</button><button type="button" data-ai="gemini" aria-pressed="false">Gemini</button><button type="button" data-ai="none" aria-pressed="false">None yet</button></div>
       <p class="need" id="aiHint" style="margin-top:6px">Great choice. It works best with Claude.</p>
       <div class="cta-row">
@@ -476,7 +476,7 @@ html[data-look] .screen::before{background:radial-gradient(closest-side,var(--gl
       </div>
       <div class="prompt-box">
         <div class="prompt-head">
-          <div><strong id="promptName">TrueNorth for Claude</strong><br><span id="promptSub">Quick 40 min or Deep 90 min · our favorite, works best</span></div>
+          <div><strong id="promptName">TrueNorth for Claude</strong><br><span id="promptSub">Quick 1 hour or Deep 2 hours · our favorite, works best</span></div>
           <button class="btn" type="button" data-copy id="copyBox">Copy My Prompt</button>
         </div>
 <pre id="prompt"><!--PROMPT--></pre>
@@ -527,11 +527,12 @@ html[data-look] .screen::before{background:radial-gradient(closest-side,var(--gl
         <details><summary>What is TrueNorth, exactly?</summary><p>A free guided chat that helps you look back on your year and plan the next one. You copy a starting message, paste it into Claude (or ChatGPT or Gemini), and answer one question at a time. At the end, your answers become a simple planner app on your phone.</p></details>
         <details><summary>What is Claude?</summary><p>Claude is an AI assistant you chat with, like texting. It's made by a company called Anthropic and has a free plan. Open the Claude app or go to claude.ai to start. ChatGPT and Gemini are similar assistants, and TrueNorth works with them too.</p></details>
         <details><summary>What's a prompt?</summary><p>The starting message you paste into the chat. Ours tells the AI how to guide you: which questions to ask, in what order, and how to build your plan at the end. You never have to write one yourself.</p></details>
+        <details><summary>I use Claude a lot. Is there a Skill?</summary><p>Yes. <a href="/truenorth-skill.zip" download style="color:var(--accent);font-weight:600">Download the TrueNorth Skill</a>, then add it in Claude under Settings, then Capabilities, then Skills. After that, just say "Let's do my TrueNorth" in any chat. It runs the same evening, and quietly checks your Plan Code before handing it over.</p></details>
         <details><summary>Do I need to download anything?</summary><p>No. The planner opens in your phone's web browser. You can add it to your home screen so it opens like any other app.</p></details>
         <details><summary>Why not just ask an AI to plan my year?</summary><p>You could, but you'd start from a blank page and get a plan that lives in an old chat. TrueNorth gives the AI a carefully built set of questions, then turns your answers into a planner you'll actually open every week.</p></details>
         <details><summary>Do I need to pay?</summary><p>No. TrueNorth is free forever, and a free Claude, ChatGPT or Gemini account works. If a long session reaches your free limit, come back later and type Continue.</p></details>
         <details><summary>I've never used AI. Is this for me?</summary><p>Yes. It asks one question at a time, like texting a kind friend. You can talk instead of typing.</p></details>
-        <details><summary>How long does it take?</summary><p>About 45 minutes for Quick, an hour and a half for Deep. You can also split it over two evenings. Stop any time, then come back to the same chat and type Continue.</p></details>
+        <details><summary>How long does it take?</summary><p>About an hour for Quick, or two hours for Deep, which you can split over two evenings. You can stop any time and pick up where you left off.</p></details>
         <details><summary>What's a Plan Code?</summary><p>A block of text your AI gives you at the end. It holds your whole plan. You paste it into your planner once.</p></details>
         <details><summary>Can we do it as a couple?</summary><p>Yes. Each of you does your own chat, on your own phone or in your own account, side by side. Then each of you opens the planner on your own phone. One planner holds one person's plan, so don't paste both codes into the same phone.</p></details>
         <details><summary>Plan Code or Backup Code: what's the difference?</summary><p>Your Plan Code comes from the chat and sets up your planner the first time. Your Backup Code comes from the planner later and includes everything since, like the habits you ticked. To move to a new phone, use the Backup Code.</p></details>
@@ -548,7 +549,7 @@ html[data-look] .screen::before{background:radial-gradient(closest-side,var(--gl
     <div class="wrap">
       <p class="kicker">Your Turn</p>
       <h2>Ready to design your year?</h2>
-      <p class="sub" style="margin-left:auto;margin-right:auto">Free, private and about 40 quiet minutes. Copy the prompt, paste it into your AI, and start answering.</p>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Free, private and about an hour of quiet time. Copy the prompt, paste it into your AI, and start answering.</p>
       <div class="cta-row"><button class="btn" type="button" data-copy id="copyEnd" data-next="nextEnd">Copy My Prompt</button><a class="ghost" href="/app/?demo">See an Example Planner</a></div>
       <div class="next" id="nextEnd" hidden></div>
     </div>
@@ -570,7 +571,7 @@ html[data-look] .screen::before{background:radial-gradient(closest-side,var(--gl
       preC.hidden = cur === 'u'; preU.hidden = cur !== 'u';
       document.querySelectorAll('[data-p]').forEach(function(b){ b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
       document.getElementById('promptName').textContent = cur === 'u' ? 'TrueNorth for ChatGPT, Gemini and More' : 'TrueNorth for Claude';
-      document.getElementById('promptSub').textContent = cur === 'u' ? 'Quick 40 min or Deep 90 min · Grok, Copilot and others too' : 'Quick 40 min or Deep 90 min · our favorite, works best';
+      document.getElementById('promptSub').textContent = cur === 'u' ? 'Quick 1 hour or Deep 2 hours · Grok, Copilot and others too' : 'Quick 1 hour or Deep 2 hours · our favorite, works best';
     });
   });
   var ai = 'claude';

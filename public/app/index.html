@@ -446,6 +446,8 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
     <div id="bigCard"></div>
     <button class="btn primary block" type="button" id="shotBtn">Screenshot Mode</button>
     <p class="small soft" style="margin:0;text-align:center">Shows your card alone, ready to screenshot as a lock screen.</p>
+    <button class="btn ghost block" type="button" id="hearBtn" data-act="hear">Hear My Morning Creed</button>
+    <a class="btn ghost block" href="plan.html" style="text-align:center;text-decoration:none">Open My Annual Plan</a>
   </section>
 </div>
 
@@ -454,6 +456,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
   <button type="button" data-go="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg>Week</button>
   <button type="button" data-go="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Year</button>
   <button type="button" data-go="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 5l2 7-2 7-2-7z"/></svg>Card</button>
+  <button type="button" data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M9 8h6M9 11.5h4"/></svg>Plan</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -476,6 +479,8 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
     <button class="btn ghost block" type="button" id="fileBackup">Save Backup File</button>
     <label class="small soft" for="restoreIn">Restore from a Backup Code</label><textarea id="restoreIn" class="codebox" placeholder="Paste a Backup Code" spellcheck="false"></textarea><button class="btn ghost block" type="button" id="restoreBtn">Restore</button><div id="restoreBox"></div></div>
   <div class="sec"><h3>Reflect With Your AI</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new chat with Claude, ChatGPT or Gemini.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy My Month</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div><div id="reflectNext"></div></div>
+  <div class="sec"><h3>Your Year, Everywhere</h3><p class="small soft" style="margin:0">Put your challenges and a weekly Check-in reminder in your phone's calendar, or print your Annual Plan as a poster for the fridge.</p><div class="row"><button class="btn ghost" type="button" data-act="ics">Add to My Calendar</button><a class="btn ghost" href="plan.html#poster" style="text-decoration:none;text-align:center">Print My Poster</a></div></div>
+  <div class="sec"><h3>Plan Together</h3><p class="small soft" style="margin:0">Planning the year with your partner? Paste their Plan Code here and your Annual Plan gets an Our Year page with both of you side by side. Your own plan doesn't change.</p><textarea id="partnerIn" class="codebox" placeholder="Paste your partner's Plan Code" spellcheck="false"></textarea><div class="row"><button class="btn ghost" type="button" data-act="partner">Add Partner's Plan</button><button class="btn ghost" type="button" data-act="unpartner" id="unpartnerBtn">Remove</button></div><div class="small soft" id="partnerMsg" role="status"></div></div>
   <div class="sec"><h3>Add to Home Screen</h3><p class="small soft" style="margin:0">Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.</p></div>
   <div class="sec"><h3>Start Fresh</h3><p class="small soft" style="margin:0">Load a new Plan Code. If you've started this year, it moves to Past Years, so nothing is lost.</p><div id="freshBox"></div></div>
   <button class="btn block" type="button" id="closeSettings" style="margin-top:12px">Done</button>
@@ -514,6 +519,23 @@ var KEY='truenorth.v1';
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var DEMO={v:1,name:"Maya",year:2027,people:"Leo, Ava and Biscuit",theme:"#Bloom2027",title:"The Steady Gardener",vision:"Grow slowly, rest deeply, say yes to the people I love.",creed:"Small steps, warm heart. Today is enough.",keys:["Rest First","Move Daily","Show Up for Ava"],letter:"Dear Maya,\nYou did it gently. You walked most mornings and your back stopped aching.\nAva learned to ride her bike with you running beside her.\nLeo says you laugh more. You said no to the extra project and yes to Sunday pancakes.\nLove, December you.",signed:{name:"Maya",date:"2026-11-27"},wheel:[{area:"Home",now:6,goal:8},{area:"Health",now:4,goal:7},{area:"Self",now:5,goal:8},{area:"Family",now:7,goal:9},{area:"Love",now:6,goal:8},{area:"Friends",now:4,goal:7},{area:"Joy and Play",now:3,goal:7},{area:"Work and Wealth",now:6,goal:7}],objectives:[{text:"Walk 150 mornings in 2027",level:"Hard",why:"So my back stops aching and I can keep up with Ava",feel:"Strong and light"},{text:"One device-free family evening every week",level:"Hard",why:"Leo and Ava get the real me, not the tired one",feel:"Close and present"},{text:"Read 12 books",level:"Hard",why:"Quiet time that is mine",feel:"Calm and curious"}],challenges:[{name:"Roots",start:"2027-01-01",end:"2027-04-10",focus:"Build the morning walk",habits:[{name:"Morning Walk",min:"Shoes on, step outside"},{name:"Read 10 Pages",min:"Read one page"},{name:"Phone Off 10 PM",min:"Phone in the kitchen by 10:30"}]},{name:"Branches",start:"2027-04-18",end:"2027-07-26",focus:"Friends and play",habits:[]},{name:"Bloom",start:"2027-08-03",end:"2027-11-10",focus:"Rest and reading",habits:[]}],planning:{start:"2027-11-18",end:"2027-12-31"},rules:["Showing up counts. Opening my planner is already a win.","Win Rule: hit 80% of days and the challenge counts.","Miss a day, never miss two.","A Minimum Version still counts as a win.","Life happens: I can pause, then pick up where I left off."],safeguards:["If I skip two walks, then I walk 5 minutes with Biscuit.","If work runs late, then I read one page in bed.","If my phone pulls me in, then it charges in the kitchen."],checkinDay:"Sunday"};
+Object.assign(DEMO,{v:2,word:"Gentle",themeMeaning:"Bloom means I stop forcing growth. I water what matters, I rest when I'm tired, and I let good things open in their own time.",mission:"To live slowly and warmly, putting rest, my body and my people before everything that can wait.",exec:"2027 was the year Maya stopped running on empty. She walked most mornings, and by winter her back no longer ached. Thursday nights became the family's favourite, screens off and pancakes on. She read twelve books, said no to the extra project, and found time for friends again. She ended the year rested, proud and properly present.",
+behind:{words:["Busy","Tender","Stretched"],book:"The Year I Ran on Empty",proud:"Getting Ava through her first year of school",lesson:"Saying yes to everything means saying no to me",grateful:"Leo, who carried more than his share",letgo:"Guilt about resting"},
+areas:[{area:"Home",hash:"SoftLanding",vision:"A calm, uncluttered home that feels like a deep breath",will:["I will clear one drawer every Sunday","I will keep the kitchen bench clear at night"],goal:"Declutter every room by June",steps:["Kitchen and hallway first","Donate a box a month"],habit:"Ten minute evening reset",q:"Did I do my evening reset five times?"},
+{area:"Health",hash:"StrongBack",vision:"Strong, pain free and full of energy for Ava",will:["I will walk every morning I can","I will stretch before bed"],goal:"Walk 150 mornings",steps:["Shoes by the door","Walk with Biscuit"],habit:"Morning walk",q:"Did I walk at least five mornings?"},
+{area:"Self",hash:"QuietHour",vision:"Calm, curious and kind to myself",will:["I will protect one quiet hour a week","I will read before bed"],goal:"Read 12 books",steps:["Library card back","Book on the pillow"],habit:"Read 10 pages",q:"Did I have my quiet hour?"},
+{area:"Family",hash:"PancakeThursday",vision:"Ava and Leo get the real me, not the tired one",will:["I will keep Thursday nights screen free","I will say yes to more silly games"],goal:"One device-free family evening every week",steps:["Phones in the basket","Ava picks the game"],habit:"Ten minutes of floor play",q:"Did we have our Thursday night?"},
+{area:"Love",hash:"DateNight",vision:"Leo and I still laughing like we did at 25",will:["I will plan a date night every month","I will say thank you out loud"],goal:"Twelve date nights",steps:["Book the sitter on the first","Take turns choosing"],habit:"One kind message a day",q:"Did I tell Leo something I love about him?"},
+{area:"Friends",hash:"TableForSix",vision:"A table full of friends once a month",will:["I will message one friend a week","I will host a monthly dinner"],goal:"Host 10 dinners",steps:["Pick the second Saturday","Keep it simple, soup and bread"],habit:"One friend message a week",q:"Did I reach out to a friend?"},
+{area:"Joy and Play",hash:"PlayAgain",vision:"Painting again, laughing every day",will:["I will paint on Sunday mornings","I will dance in the kitchen"],goal:"Finish 6 paintings",steps:["Set up the corner","Join the Saturday class"],habit:"Sketch for five minutes",q:"Did I make something just for fun?"},
+{area:"Work and Wealth",hash:"EnoughIsEnough",vision:"Good work in fewer hours, and a buffer in the bank",will:["I will finish work by 5:30","I will move money to savings on payday"],goal:"Three months of savings",steps:["Automatic transfer on payday","One no-spend week a month"],habit:"Close the laptop at 5:30",q:"Did I finish on time four days?"}],
+board:[{area:"Health",text:"Walking the beach at sunrise, no back pain"},{area:"Family",text:"Ava on her bike, me running beside her"},{area:"Love",text:"Dinner for two by the water"},{area:"Joy and Play",text:"A finished painting on the wall"},{area:"Home",text:"A calm, clear kitchen at night"},{area:"Friends",text:"A long table full of friends"},{area:"Self",text:"A stack of twelve read books"},{area:"Work and Wealth",text:"Laptop closed at 5:30, sun still up"}],
+offTable:["The extra project at work","Renovating the bathroom","Saying yes on the spot"],
+mirror:{truth:"You look after everyone so well that you leave yourself until last, and then wonder why you're tired.",contra:[{said:"rest is your top priority",but:"you also said yes to three new commitments last month"}],fears:["Letting people down if I say no"],beliefs:["Rest is productive","My needs count too"],stop:["Answering work messages after 7","Saying yes before checking my calendar","Scrolling in bed"]},
+swot:{S:["Warm and loyal","Great planner","Calm in a crisis"],W:["Over-commits","Skips rest","Puts herself last"],O:["Flexible hours","Leo's support","A walking group nearby"],T:["Work creep","Winter colds","Saying yes too fast"]},
+skills:["Painting","Sourdough","Gentle yoga","Gardening"],
+triplets:[{label:"Three things I love about myself",items:["My warmth","My patience with Ava","How I keep going"]},{label:"Three things I'm letting go of",items:["Guilt","Late nights","Doing it all alone"]},{label:"Three places to visit",items:["Byron Bay","The Blue Mountains","Grandma's old town"]},{label:"Three ways I'll reward my wins",items:["A massage","New paints","A night away with Leo"]}],
+secret:"Take the family to Japan for the cherry blossoms."});
 
 var S=load();
 function blank(){return {ver:2,plan:null,theme:null,fs:18,ticks:{},shown:{},checkins:{},wheelLog:[],pauses:[],habits:{},celebrated:{},seen:{},objLog:[],past:[],heavy:null,lastOpen:null,lastBackup:null,letterOpen:false,tour:false,persist:null}}
@@ -899,6 +921,7 @@ function saveCheckin(){
   if(!win&&!ciScore&&!tw){$('ciSaved').textContent='Add a win, a score or a tweak first.';return}
   S.checkins[wk]={win:win,score:ciScore,tweak:tw,saved:new Date().toISOString()};save();var was=ciWeek;ciWeek=null;renderWeek();
   $('ciSaved').textContent=saveOK?(was?'Last week saved. Thank you for coming back to it.':'Saved. See you next '+ciDayName()+'.'):'Could not save here. Copy your Backup Code.';
+  if(saveOK&&win){var sb=document.createElement('button');sb.type='button';sb.className='quiet-link';sb.setAttribute('data-act','shareWin');sb.setAttribute('data-win',win);sb.textContent='Share this win with your TrueNorth buddy';$('ciSaved').appendChild(document.createElement('br'));$('ciSaved').appendChild(sb)}
 }
 
 /* Year */
@@ -1012,7 +1035,7 @@ function openSheet(){var sh=$('sheet');sh.hidden=false;renderSettings();requestA
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');setTimeout(function(){$('sheet').hidden=true},320)}
 function openHelp(){var h=$('help');h.hidden=false;$('gloss').innerHTML=['plancode','backupcode','themecard','minimum','showed','pace','catch','strength','challenge','win','reset','checkin','wheel','season','pause','heavy'].map(function(k){return '<div><dt>'+HELP[k][0]+'</dt><dd>'+HELP[k][1]+'</dd></div>'}).join('');$('scrim').classList.add('on');requestAnimationFrame(function(){h.classList.add('on')});h.scrollTop=0;$('closeHelp').focus({preventScroll:true})}
 function closeHelp(){$('help').classList.remove('on');if(!$('sheet').classList.contains('on'))$('scrim').classList.remove('on');setTimeout(function(){$('help').hidden=true},320)}
-function renderSettings(){
+function renderSettings(){if($('unpartnerBtn'))$('unpartnerBtn').hidden=!S.partner;
   var ph=phase(),ci=currentCI(ph),p=activePause(),cs=CH();
   var endTxt=ph.kind==='challenge'?' Your challenge ends '+nice(cs[ph.ci].end)+'.':'';
   $('pauseText').textContent=p?'Paused since '+nice(p.start)+'.'+endTxt+' Resume whenever you are ready, right where you left off.':'Sick, travelling, or just a hard week? Pause your challenge. Paused days don\'t count, and your finish line moves out to match.';
@@ -1096,6 +1119,22 @@ function newYes(){
 }
 
 /* Toast */
+
+/* ---- Your Year, Everywhere ---- */
+function hearCreed(btn){if(!('speechSynthesis' in window)){toast('Your phone can\'t read aloud here.');return}var sy=window.speechSynthesis;if(sy.speaking){sy.cancel();btn.textContent='Hear My Morning Creed';return}var P=S.plan,t=[];t.push('Good morning, '+P.name+'.');t.push('Your theme for '+P.year+' is '+String(P.theme||'').replace(/^#/,'').replace(/([a-z])([A-Z0-9])/g,'$1 $2')+'.');if(P.word)t.push('Your word for the year is '+P.word+'.');if(P.creed)t.push(String(P.creed).replace(/\n/g,' '));if(P.keys&&P.keys.length)t.push('Your keys to success: '+P.keys.join(', ')+'.');if(P.vision)t.push(P.vision);t.push('You\'ve got this.');var u=new SpeechSynthesisUtterance(t.join(' '));u.rate=.92;u.pitch=1;var vs=sy.getVoices().filter(function(v){return /^en/i.test(v.lang)});var pick=vs.filter(function(v){return /natural|neural|google uk english female|samantha|serena|libby/i.test(v.name)})[0]||vs[0];if(pick)u.voice=pick;u.onend=function(){btn.textContent='Hear My Morning Creed'};btn.textContent='Stop';sy.speak(u)}
+function icsDate(d){return d.replace(/-/g,'')}
+function icsEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+function makeICS(){var P=S.plan,L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TrueNorth//AnnualCompass//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:TrueNorth '+P.year],n=0;
+ function ev(sum,start,endIncl,desc,alarmDay){var e=addDays(parse(endIncl),1);L.push('BEGIN:VEVENT','UID:tn-'+P.year+'-'+(n++)+'@truenorthplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+icsDate(start),'DTEND;VALUE=DATE:'+icsDate(iso(e)),'SUMMARY:'+icsEsc(sum),'DESCRIPTION:'+icsEsc(desc),'TRANSP:TRANSPARENT');if(alarmDay)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:PT9H','END:VALARM');L.push('END:VEVENT')}
+ P.challenges.forEach(function(c,i){ev(c.name+' ('+(i+1)+' of '+P.challenges.length+')',c.start,c.end,(c.focus||'')+'\nHabits: '+(c.habits||[]).map(function(h){return h.name}).join(', ')+'\nOpen your planner: https://truenorthplan.pages.dev/app',true);var nx=P.challenges[i+1];if(nx){var rs=addDays(parse(c.end),1),re=addDays(parse(nx.start),-1);if(re>=rs)ev('Reset Week',iso(rs),iso(re),'Rest, celebrate, score the challenge and choose your next 3 habits.',true)}});
+ if(P.planning)ev('Planning Season',P.planning.start,P.planning.end,'Celebrate your year. Copy My Year in your planner, then come back to TrueNorth to write your next plan.',true);
+ var day=(P.checkinDay||'Sunday'),BY={Sunday:'SU',Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA'}[day]||'SU',first=parse(P.challenges[0].start),k=0;while(DAYS[first.getDay()]!==day&&k<8){first=addDays(first,1);k++}
+ var until=P.planning?P.planning.end:P.challenges[P.challenges.length-1].end;
+ L.push('BEGIN:VEVENT','UID:tn-'+P.year+'-checkin@truenorthplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+icsDate(iso(first))+'T190000','DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY='+BY+';UNTIL='+icsDate(until)+'T235959','SUMMARY:TrueNorth Check-in','DESCRIPTION:'+icsEsc('Five minutes, wins first. One win, a score out of 10, one small tweak.\nhttps://truenorthplan.pages.dev/app'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:TrueNorth Check-in','TRIGGER:PT0M','END:VALARM','END:VEVENT');
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+function downloadICS(){try{var b=new Blob([makeICS()],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='TrueNorth-'+S.plan.year+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);toast('Open the file to add your year and a weekly Check-in reminder to your calendar.')}catch(e){toast('Could not make the calendar file here.')}}
+function addPartner(){var r=readCode($('partnerIn').value);if(r.error){$('partnerMsg').textContent=r.error.replace('your AI','their AI');return}if(!r.plan){$('partnerMsg').textContent='That\'s a Backup Code. Paste their Plan Code instead.';return}var q=r.plan;S.partner={name:q.name,year:q.year,theme:q.theme,title:q.title,word:q.word||'',vision:q.vision||'',creed:q.creed||'',keys:q.keys||[],objectives:q.objectives||[],areas:(q.areas||[]).filter(function(a){return /family|love/i.test(a.area)}),wheel:q.wheel||[]};save();$('partnerIn').value='';$('partnerMsg').textContent=q.name+'\'s plan is added. Open your Annual Plan to see Our Year.';$('unpartnerBtn').hidden=false}
+function shareWin(w){var t='My TrueNorth win this week: '+w+' '+(S.plan.theme||'');if(navigator.share){navigator.share({text:t}).catch(function(){})}else copyText(t,'Copied. Paste it to your buddy.')}
 var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},3600)}
 
 /* Ambient stars */
@@ -1103,7 +1142,8 @@ var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');
 
 /* Actions */
 function dismiss(key){if(key){S.seen[key]=1;save()}renderToday()}
-function act(a,el){
+function act(a,el){if(a==='hear'){hearCreed(el);return}if(a==='ics'){downloadICS();return}if(a==='partner'){addPartner();return}if(a==='unpartner'){delete S.partner;save();$('partnerMsg').textContent='Removed.';$('unpartnerBtn').hidden=true;return}if(a==='shareWin'){shareWin(el.getAttribute('data-win'));return}return act0(a,el)}
+function act0(a,el){
   var key=el.getAttribute('data-key');
   switch(a){
     case 'dismiss':dismiss(key);break;
@@ -1148,7 +1188,7 @@ function act(a,el){
 document.addEventListener('click',function(e){
   var hp=e.target.closest('[data-help]');if(hp){e.preventDefault();e.stopPropagation();openTip(hp.getAttribute('data-help'));return}
   var ac=e.target.closest('[data-act]');if(ac){act(ac.getAttribute('data-act'),ac);return}
-  var g=e.target.closest('[data-go]');if(g){show(g.getAttribute('data-go'));return}
+  var g=e.target.closest('[data-go]');if(g){if(g.getAttribute('data-go')==='plan'){location.href='plan.html';return}show(g.getAttribute('data-go'));return}
   var fsb=e.target.closest('[data-fs]');if(fsb){bumpFs(+fsb.getAttribute('data-fs'));return}
   var yh=e.target.closest('[data-yi]');
   if(yh){var yi=+yh.getAttribute('data-yi');setTickDay(yest(),yi,e.target.closest('.minbtn')?'min':'full');renderToday();return}
