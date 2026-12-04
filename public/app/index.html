@@ -407,6 +407,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
       <div class="q" id="ciScoreLabel">How was your week, 1 to 10?</div>
       <div class="scores" id="ciScore" role="group" aria-labelledby="ciScoreLabel"></div>
       <div class="anchors small soft" aria-hidden="true"><span>1 Rough</span><span>10 Wonderful</span></div>
+      <div id="ciMissed" class="small" role="note"></div>
       <label class="q" for="ciTweak">One small tweak for next week?</label>
       <input type="text" id="ciTweak" placeholder="Something gentle">
       <button class="btn primary block" type="button" id="ciSave">Save My Check-in</button>
@@ -429,6 +430,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
       <button class="btn ghost block" type="button" id="rerate">Re-rate This Month</button>
       <div id="rerateBox" hidden></div>
     </div>
+    <div class="panel" id="sgPanel" hidden><h2>Your If-Then Rules</h2><ul class="objs" id="sgs"></ul></div>
     <div class="panel" id="rulesPanel"><h2>Your Kind Rules</h2><ul class="objs" id="rules"></ul></div>
     <div class="panel" id="pastPanel" hidden><h2>Past Years</h2><div class="past" id="past"></div></div>
   </section>
@@ -506,7 +508,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
 var KEY='truenorth.v1';
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var DEMO={v:1,name:"Maya",year:2027,people:"Leo, Ava and Biscuit",theme:"#Bloom2027",title:"The Steady Gardener",vision:"Grow slowly, rest deeply, say yes to the people I love.",creed:"Small steps, warm heart. Today is enough.",keys:["Rest First","Move Daily","Show Up for Ava"],letter:"Dear Maya,\nYou did it gently. You walked most mornings and your back stopped aching.\nAva learned to ride her bike with you running beside her.\nLeo says you laugh more. You said no to the extra project and yes to Sunday pancakes.\nLove, December you.",signed:{name:"Maya",date:"2026-11-27"},wheel:[{area:"Home",now:6,goal:8},{area:"Health",now:4,goal:7},{area:"Self",now:5,goal:8},{area:"Family",now:7,goal:9},{area:"Love",now:6,goal:8},{area:"Friends",now:4,goal:7},{area:"Joy and Play",now:3,goal:7},{area:"Work and Wealth",now:6,goal:7}],objectives:["Walk 150 mornings in 2027","One device-free family evening every week","Read 12 books"],challenges:[{name:"Roots",start:"2027-01-01",end:"2027-04-10",focus:"Build the morning walk",habits:[{name:"Morning Walk",min:"Shoes on, step outside"},{name:"Read 10 Pages",min:"Read one page"},{name:"Phone Off 10 PM",min:"Phone in the kitchen by 10:30"}]},{name:"Branches",start:"2027-04-18",end:"2027-07-26",focus:"Friends and play",habits:[]},{name:"Bloom",start:"2027-08-03",end:"2027-11-10",focus:"Rest and reading",habits:[]}],planning:{start:"2027-11-18",end:"2027-12-31"},rules:["Showing up counts. Opening my planner is already a win.","Win Rule: hit 80% of days and the challenge counts.","Miss a day, never miss two.","A Minimum Version still counts as a win.","Life happens: I can pause, then pick up where I left off."],safeguards:["If I skip two walks, walk 5 minutes with Biscuit.","Sunday alarm at 7 PM."],checkinDay:"Sunday"};
+var DEMO={v:1,name:"Maya",year:2027,people:"Leo, Ava and Biscuit",theme:"#Bloom2027",title:"The Steady Gardener",vision:"Grow slowly, rest deeply, say yes to the people I love.",creed:"Small steps, warm heart. Today is enough.",keys:["Rest First","Move Daily","Show Up for Ava"],letter:"Dear Maya,\nYou did it gently. You walked most mornings and your back stopped aching.\nAva learned to ride her bike with you running beside her.\nLeo says you laugh more. You said no to the extra project and yes to Sunday pancakes.\nLove, December you.",signed:{name:"Maya",date:"2026-11-27"},wheel:[{area:"Home",now:6,goal:8},{area:"Health",now:4,goal:7},{area:"Self",now:5,goal:8},{area:"Family",now:7,goal:9},{area:"Love",now:6,goal:8},{area:"Friends",now:4,goal:7},{area:"Joy and Play",now:3,goal:7},{area:"Work and Wealth",now:6,goal:7}],objectives:[{text:"Walk 150 mornings in 2027",level:"Hard",why:"So my back stops aching and I can keep up with Ava",feel:"Strong and light"},{text:"One device-free family evening every week",level:"Hard",why:"Leo and Ava get the real me, not the tired one",feel:"Close and present"},{text:"Read 12 books",level:"Hard",why:"Quiet time that is mine",feel:"Calm and curious"}],challenges:[{name:"Roots",start:"2027-01-01",end:"2027-04-10",focus:"Build the morning walk",habits:[{name:"Morning Walk",min:"Shoes on, step outside"},{name:"Read 10 Pages",min:"Read one page"},{name:"Phone Off 10 PM",min:"Phone in the kitchen by 10:30"}]},{name:"Branches",start:"2027-04-18",end:"2027-07-26",focus:"Friends and play",habits:[]},{name:"Bloom",start:"2027-08-03",end:"2027-11-10",focus:"Rest and reading",habits:[]}],planning:{start:"2027-11-18",end:"2027-12-31"},rules:["Showing up counts. Opening my planner is already a win.","Win Rule: hit 80% of days and the challenge counts.","Miss a day, never miss two.","A Minimum Version still counts as a win.","Life happens: I can pause, then pick up where I left off."],safeguards:["If I skip two walks, then I walk 5 minutes with Biscuit.","If work runs late, then I read one page in bed.","If my phone pulls me in, then it charges in the kitchen."],checkinDay:"Sunday"};
 
 var S=load();
 function blank(){return {ver:2,plan:null,theme:null,fs:18,ticks:{},shown:{},checkins:{},wheelLog:[],pauses:[],habits:{},celebrated:{},seen:{},objLog:[],past:[],heavy:null,lastOpen:null,lastBackup:null,letterOpen:false,tour:false,persist:null}}
@@ -543,7 +545,7 @@ function cleanJSON(txt){
 function normalize(p){
   if(!p||typeof p!=='object')throw new Error('bad');
   if(!p.name||!p.challenges||!p.challenges.length)throw new Error('missing');
-  p.keys=(p.keys||[]).slice(0,5);p.objectives=p.objectives||[];p.wheel=p.wheel||[];p.rules=p.rules||[];p.safeguards=p.safeguards||[];
+  p.keys=(p.keys||[]).slice(0,5);p.objMeta=[];p.objectives=(p.objectives||[]).filter(function(o){return o}).map(function(o){if(typeof o==='string'){p.objMeta.push({});return o}var lv=String(o.level||o.difficulty||'');lv=lv?lv.charAt(0).toUpperCase()+lv.slice(1).toLowerCase():'';p.objMeta.push({level:lv,why:o.why||'',feel:o.feel||o.feeling||''});return String(o.text||o.goal||o.name||'')}).filter(function(o){return o});p.wheel=p.wheel||[];p.rules=p.rules||[];p.safeguards=p.safeguards||[];
   var okDate=function(d){var x=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(d||''));if(!x){var n=new Date(d);if(isNaN(n))throw new Error('date');return iso(n)}return iso(new Date(+x[1],+x[2]-1,+x[3]))};
   p.challenges=p.challenges.slice(0,4).map(function(c,i){c.name=c.name||('Challenge '+(i+1));c.start=okDate(c.start);c.end=okDate(c.end);c.habits=(c.habits||[]).filter(function(h){return h&&(h.name||typeof h==='string')}).map(function(h){return typeof h==='string'?{name:h,min:''}:{name:h.name,min:h.min||h.minimum||''}}).slice(0,3);return c});
   if(p.planning&&p.planning.start){try{p.planning={start:okDate(p.planning.start),end:okDate(p.planning.end||p.planning.start)}}catch(e){p.planning=null}}
@@ -699,11 +701,12 @@ function setTickDay(day,i,mode){var tk=S.ticks[day]||(S.ticks[day]={});tk[i]=tk[
 function setTick(i,mode){
   var was=(S.ticks[T]||{})[i];setTickDay(T,i,mode);var now=(S.ticks[T]||{})[i];renderToday();
   var hs=habitsFor(currentCI(phase()));var done=hs.filter(function(_,j){return (S.ticks[T]||{})[j]}).length;
+  var y=yest();if(now&&!was&&done===1&&!S.seen['back-'+T]&&y>=firstDay()&&inCh(y)&&!isPaused(y)&&!anyTick(y)){S.seen['back-'+T]=1;if(done===hs.length)S.celebrated[T]=1;save();celebrate('Welcome Back');toast('You came back. That is the habit.');return}
   if(done===hs.length&&hs.length&&!S.celebrated[T]){S.celebrated[T]=1;save();celebrate();return}
   if(now&&now!==was){if(now==='min'&&!S.seen.min1){S.seen.min1=1;save();toast('Minimum Version done. It counts as a win.')}else if(now==='full'&&!S.seen.tick1){S.seen.tick1=1;save();toast('Ticked for today. Tap again to undo.')}}
 }
-function celebrate(){
-  var fx=$('fx');fx.innerHTML='<div class="celebrate"><div class="cel-ring"></div><div class="cel-msg">Perfect Day</div></div>';
+function celebrate(msg){
+  var fx=$('fx');fx.innerHTML='<div class="celebrate"><div class="cel-ring"></div><div class="cel-msg">'+(msg||'Perfect Day')+'</div></div>';
   var nd=document.querySelector('.logo .needle');if(nd){nd.classList.remove('spin');void nd.offsetWidth;nd.classList.add('spin')}
   setTimeout(function(){fx.innerHTML=''},2300);
 }
@@ -807,17 +810,19 @@ function renderReset(){
       RS.rows.map(function(r,i){return '<div class="hrow"><div class="chips" role="group" aria-label="Habit '+(i+1)+'">'+[['keep','Keep'],['small','Make Smaller'],['swap','Swap']].map(function(m){return '<button type="button" data-hm="'+i+'" data-m="'+m[0]+'" aria-pressed="'+(r.mode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div>'+
         '<input type="text" id="rn'+i+'" value="'+esc(r.name)+'" placeholder="Habit '+(i+1)+', under 10 minutes" aria-label="Habit '+(i+1)+'"'+(r.mode==='keep'&&r.name?' readonly':'')+'><input type="text" id="rm'+i+'" value="'+esc(r.min)+'" placeholder="Minimum Version for tired days" aria-label="Minimum Version for habit '+(i+1)+'"'+(r.mode==='keep'&&r.name?' readonly':'')+'>'+
         (r.mode==='small'?'<p class="small soft" style="margin:0">Make it so small you could do it on your worst day.</p>':'')+
-        (r.mode==='swap'?'<div class="small soft">Ideas from your biggest Life Wheel gaps:</div><div class="ideas">'+G.map(function(g){return (IDEAS[g.area]||[]).map(function(d){return '<button type="button" data-idea="'+i+'" data-name="'+esc(d[0])+'" data-min="'+esc(d[1])+'">'+esc(d[0])+'</button>'}).join('')}).join('')+'</div>':'')+'</div>'}).join('');}
+        (r.mode==='swap'?'<div class="small soft">Ideas from your biggest Life Wheel gaps:</div><div class="ideas">'+G.map(function(g){return (IDEAS[g.area]||[]).map(function(d){return '<button type="button" data-idea="'+i+'" data-name="'+esc(d[0])+'" data-min="'+esc(d[1])+'">'+esc(d[0])+'</button>'}).join('')}).join('')+'</div>':'')+'</div>'}).join('')+
+      '<div class="hrow"><b>Quick pre-mortem</b><p class="small soft" style="margin:0">Imagine '+esc(cs[RS.next].name)+' fizzled out. What most likely got in the way, and what will you do about it?</p><input type="text" id="rIf" value="'+esc(RS.ifthen||'')+'" placeholder="If ___ happens, then I will ___" aria-label="Your If-Then rule"></div>';}
   }else{
     h+='<h1 class="cere-h">Want a second opinion?</h1><p class="soft" style="margin:0">Copy your review and paste it into a new chat with your AI for a short, kind reflection.</p>'+btns([['Copy My Review','review']])+'<div id="reviewNext"></div>';
   }
   h+='<div class="dots" aria-hidden="true">'+[1,2,3,4].map(function(n){return '<i class="'+(n<=st?'on':'')+'"></i>'}).join('')+'</div>'+btns([st>1?['Back','rsback']:null,[st<4?'Next':'Done','rsnext',1]]);
   openOver(h,st===3||st===2?'left':'');
 }
-function readRows(){if(!RS||RS.step!==3||RS.next==null)return;RS.rows.forEach(function(r,i){var n=$('rn'+i),m=$('rm'+i);if(n){r.name=n.value.trim();r.min=m.value.trim()}})}
+function readRows(){if(!RS||RS.step!==3||RS.next==null)return;var f=$('rIf');if(f)RS.ifthen=f.value.trim();RS.rows.forEach(function(r,i){var n=$('rn'+i),m=$('rm'+i);if(n){r.name=n.value.trim();r.min=m.value.trim()}})}
 function finishReset(){
   var P=S.plan;
   if(RS.scores.some(function(x){return x}))S.objLog.push({date:T,ci:RS.ended,scores:RS.scores.slice()});
+  if(RS.ifthen){P.safeguards=(P.safeguards||[]).concat([RS.ifthen]).slice(-6)}
   if(RS.next!=null){var hs=RS.rows.filter(function(r){return r.name}).map(function(r){return {name:r.name,min:r.min}}).slice(0,3);if(hs.length)S.habits[RS.next]=hs}
   if(RS.ended>=0)S.seen['reset-'+RS.ended]=1;
   save();closeOver();toast(RS.next!=null?'Your habits for '+P.challenges[RS.next].name+' are set.':'Reset Week done. Rest well.');RS=null;
@@ -827,6 +832,7 @@ function reviewText(){
   if(e>=0){var s=challengeStats(e);lines.push('Challenge '+(e+1)+' '+cs[e].name+': '+s.wins+' of '+s.elapsed+' days ('+Math.round(s.rate*100)+'%).','Habits: '+habitsFor(e).map(function(h){var x=habitStats(h.name);return h.name+' ('+x.total+' days'+(x.strength!=null?', '+strengthWord(x.strength):'')+')'}).join(', '))}
   (P.objectives||[]).forEach(function(o,i){lines.push('Objective: '+o+(RS.scores[i]?': '+RS.scores[i]+'/10':''))});
   if(RS.next!=null){lines.push('','Next: '+cs[RS.next].name+(cs[RS.next].focus?', focus '+cs[RS.next].focus:'')+'.','Habits I chose: '+RS.rows.filter(function(r){return r.name}).map(function(r){return r.name+(r.min?' (Minimum: '+r.min+')':'')}).join(', '))}
+  if(RS.ifthen)lines.push('My If-Then rule for it: '+RS.ifthen);
   lines.push('Biggest Life Wheel gaps: '+gaps().map(function(g){return g.area}).join(', '));
   return lines.join('\n');
 }
@@ -870,11 +876,18 @@ function renderWeek(){
   var c=S.checkins[wk]||{};$('ciWin').value=c.win||'';$('ciTweak').value=c.tweak||'';ciScore=c.score||null;
   $('ciScore').innerHTML=[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" aria-pressed="'+(ciScore===n)+'" data-score="'+n+'" aria-label="'+n+' out of 10">'+n+'</button>'}).join('');
   $('ciSaved').textContent=c.saved?'Saved':'';
+  var mt=missedTwice(wk);$('ciMissed').innerHTML=mt.length?'<b>Missed two days in a row:</b> '+mt.map(esc).join(', ')+'. No guilt. What would make '+(mt.length>1?'them':'it')+' easier?':'';$('ciTweak').placeholder=mt.length?'Smaller, earlier, or a different time?':'Something gentle';
   var keys=Object.keys(S.checkins).sort().reverse();
   if(!keys.length){$('histWrap').innerHTML='<p class="soft small" style="text-align:center">Your past weeks will gather here, one quiet line at a time.</p>';return}
   var pts=keys.slice(0,12).reverse().map(function(k){return S.checkins[k].score||0});
   var spark='';if(pts.length>1){var w=300,h=56;var step=w/(pts.length-1);var d=pts.map(function(v,i){return (i?'L':'M')+(i*step).toFixed(1)+' '+(h-4-(v/10)*(h-10)).toFixed(1)}).join(' ');spark='<svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
   $('histWrap').innerHTML='<div class="panel"><h2>Past Weeks</h2>'+spark+'<div class="hist">'+keys.map(function(k){var c=S.checkins[k];return '<div class="hist-item"><div class="hist-score">'+(c.score||'·')+'</div><div><div class="small soft">Week of '+nice(k)+'</div>'+(c.win?'<p><b>Win:</b> '+esc(c.win)+'</p>':'')+(c.tweak?'<p class="soft"><b>Tweak:</b> '+esc(c.tweak)+'</p>':'')+'</div></div>'}).join('')+'</div></div>';
+}
+function missedTwice(wk){
+  if(!S.plan)return [];var fd=firstDay(),out=[],ws=parse(wk),we=addDays(ws,6),lim=parse(yest());if(we<lim)lim=we;
+  function miss(k,name){if(k<fd||isPaused(k)||!inCh(k))return false;var j=idxOn(k,name);if(j<0)return false;var t=S.ticks[k];return !(t&&t[j])}
+  for(var d=ws;d<lim;d=addDays(d,1)){var a=iso(d),b=iso(addDays(d,1));habitsFor(ciForDate(a)).forEach(function(h){if(out.indexOf(h.name)<0&&miss(a,h.name)&&miss(b,h.name))out.push(h.name)})}
+  return out;
 }
 function saveCheckin(){
   var cur=iso(monday(TODAY)),wk=ciWeek||cur;var win=$('ciWin').value.trim(),tw=$('ciTweak').value.trim();
@@ -897,11 +910,11 @@ function renderYear(){
   h+='<div class="tl-item '+(ph.kind==='planning'?'now':'')+'"><div class="tl-dates">'+nice(pl.start,{day:'numeric',month:'short'})+' to '+nice(pl.end,{day:'numeric',month:'short'})+'</div><div class="tl-name">Planning Season</div><div class="soft small">Celebrate, get your Year Wrapped, design the next year.</div></div>';
   $('timeline').innerHTML=h;
   var L=S.objLog,first=L.length?L[0].scores:[],last=L.length?L[L.length-1].scores:[];
-  $('objs').innerHTML=(P.objectives||[]).map(function(o,i){var v=last[i],f=first[i];return '<li><span>'+esc(o)+(v?'<span class="small soft" style="display:block">'+v+' of 10'+(L.length>1&&f&&v>f?', up from '+f:'')+'</span>':'')+'</span></li>'}).join('')+((P.objectives||[]).length?'<li style="display:block"><span class="small soft">You rate these in each Reset Week.</span></li>':'<li><span class="soft">No objectives saved.</span></li>');
+  $('objs').innerHTML=(P.objectives||[]).map(function(o,i){var v=last[i],f=first[i],m=(P.objMeta||[])[i]||{};var card=(m.why?'<span class="small" style="display:block"><b>Why:</b> '+esc(m.why)+'</span>':'')+(m.feel?'<span class="small soft" style="display:block"><b>Feeling:</b> '+esc(m.feel)+'</span>':'');return '<li><span>'+esc(o)+card+(v?'<span class="small soft" style="display:block">'+v+' of 10'+(L.length>1&&f&&v>f?', up from '+f:'')+'</span>':'')+'</span></li>'}).join('')+((P.objectives||[]).length?'<li style="display:block"><span class="small soft">You rate these in each Reset Week.</span></li>':'<li><span class="soft">No objectives saved.</span></li>');
   $('letterPanel').hidden=!P.letter;
   if(S.letterOpen||ph.kind==='after')$('letter').innerHTML='<div class="letter">'+esc(P.letter||'')+'</div>';
   else $('letter').innerHTML='<div class="sealed"><svg viewBox="0 0 64 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="58" height="44" rx="5"/><path d="M3 8l29 21L61 8"/><circle cx="32" cy="29" r="6" fill="currentColor"/></svg><b>Sealed until '+nice(pl.start)+'.</b><span class="soft small">Future you wrote this for later.</span><span id="letterAsk"><button type="button" class="quiet-link" data-act="earlyask">Open It Early</button></span></div>';
-  $('rulesPanel').hidden=!(P.rules&&P.rules.length);$('rules').innerHTML=(P.rules||[]).map(function(r){return '<li><span>'+esc(r)+'</span></li>'}).join('');
+  $('sgPanel').hidden=!(P.safeguards&&P.safeguards.length);$('sgs').innerHTML=(P.safeguards||[]).map(function(r){return '<li><span>'+esc(r)+'</span></li>'}).join('');$('rulesPanel').hidden=!(P.rules&&P.rules.length);$('rules').innerHTML=(P.rules||[]).map(function(r){return '<li><span>'+esc(r)+'</span></li>'}).join('');
   $('pastPanel').hidden=!S.past.length;$('past').innerHTML=S.past.slice().reverse().map(function(p){return '<div class="pcard"><span class="small soft">'+p.year+(p.title?' · '+esc(p.title):'')+'</span><b>'+esc(p.theme||p.year)+'</b><span class="small soft">Showed up '+plural(p.showed,'day')+' · '+p.won+' of '+p.of+' challenges won</span></div>'}).join('');
   renderWheel();
 }
@@ -1027,7 +1040,7 @@ function monthText(){
 function yearText(){
   var P=S.plan,cs=CH(),lines=[];
   lines.push('Here is my TrueNorth year. Write my Year Wrapped: my Year Title, my top 3 moments, my best week, the habit I showed up for most, how my Life Wheel moved, and a short toast to me. Then ask if I\'m ready for my Planning Season.','');
-  lines.push('Me: '+P.name+' · '+P.year+' · Theme '+P.theme+(P.title?' · Year Title: '+P.title:''),'Vision: '+(P.vision||''),'Key Objectives: '+(P.objectives||[]).map(function(o,i){var L=S.objLog.length?S.objLog[S.objLog.length-1].scores:[];return o+(L[i]?' ('+L[i]+'/10)':'')}).join('; '),'Days showed up: '+Object.keys(S.shown).length,'');
+  lines.push('Me: '+P.name+' · '+P.year+' · Theme '+P.theme+(P.title?' · Year Title: '+P.title:''),'Vision: '+(P.vision||''),'Key Objectives: '+(P.objectives||[]).map(function(o,i){var L=S.objLog.length?S.objLog[S.objLog.length-1].scores:[];var m=(P.objMeta||[])[i]||{};return o+(m.why?' [why: '+m.why+']':'')+(L[i]?' ('+L[i]+'/10)':'')}).join('; '),'Days showed up: '+Object.keys(S.shown).length,'');
   cs.forEach(function(c,i){var st=T>=c.start?challengeStats(i):{wins:0,elapsed:0,rate:0};lines.push('Challenge '+(i+1)+' '+c.name+' ('+c.start+' to '+c.end+'): '+st.wins+' of '+st.elapsed+' days. Habits: '+habitsFor(i).map(function(h){return h.name+' ('+habitStats(h.name).total+' days in all)'}).join(', '))});
   lines.push('','Life Wheel at the start: '+(P.wheel||[]).map(function(w){return w.area+' '+w.now+' (goal '+w.goal+')'}).join(', '));
   S.wheelLog.forEach(function(x){lines.push('Life Wheel '+x.date+': '+Object.keys(x.scores).map(function(k){return k+' '+x.scores[k]}).join(', '))});

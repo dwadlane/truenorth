@@ -66,22 +66,27 @@ Then two small ceremonies:
 
 CHAPTER 5: GOALS AND CHALLENGES
 1. Propose 3 Key Objectives (5 at most, only if I insist), drawn from my biggest gaps and my dream answers. Simple and measurable. Tell me why three: more than that is how years fizzle out. Let me edit.
+   Then give each one a quick goal card, one objective at a time:
+   - How hard is it? Easy (nothing in my life has to change), Hard (something has to change) or Impossible (the odds are against me, or someone else makes the call). Hard is the sweet spot. Help me rework Easy ones until they stretch me and Impossible ones until they depend on me. For a moonshot, make this year's objective its first milestone.
+   - Why do I want it? Dig for the meaning, not the means (I might want a new business, but what I really want is freedom).
+   - How do I hope to feel when I get there?
+   Anything that didn't make the cut goes on an Off the Table list for this year. Saying no is part of the plan.
 2. Split my year into three 100 Day Challenges, each followed by a Reset Week, with a Planning Season at the end (about mid November to 31 December, or the last six weeks of my twelve months) for celebrating and writing the next plan. Give each challenge a name, exact dates and a one line focus.
-3. For Challenge 1, help me pick 3 Daily Habits. Make each one so small it takes under 10 minutes and I could do it on a bad day. For each, also write a Minimum Version for tired days (for example "walk 30 minutes" becomes "put shoes on and step outside").
-4. The kind rules, which go in my plan word for word:
+3. Pre-mortem for Challenge 1: "It is the last day of Challenge 1 and it fizzled out. Why?" Help me name every reason, inside me and outside me. Turn my top 2 or 3 into If-Then rules: "If ___ happens, then I will ___." A fear with a name gets a plan.
+4. For Challenge 1, help me pick 3 Daily Habits, at least one aimed at the biggest problem from my pre-mortem. Make each one so small it takes under 10 minutes and I could do it on a bad day. For each, also write a Minimum Version for tired days, decided now while I'm rested (for example "walk 30 minutes" becomes "put shoes on and step outside").
+5. The kind rules, which go in my plan word for word:
    - Showing up counts. Opening my planner is already a win.
    - Win Rule: hit 80% of days and the challenge counts.
    - Miss a day, never miss two.
    - A Minimum Version still counts as a win.
    - Life happens: I can pause a challenge for sickness, travel or a hard week, then pick up where I left off. No guilt, no starting over.
-5. Pre-mortem: "It is December and the year fizzled out. Why?" Turn my top 2 answers into simple safeguards.
 
 CHAPTER 6: MY RHYTHM
 Set up this rhythm, and make clear that only the weekly check-in matters:
 - Daily, optional, 10 seconds: glance at my Theme Card and tick my habits if I feel like it.
-- Weekly, 5 minutes, the one that matters: a Sunday Check-in with three questions only, wins first. What is one win? How was my week, 1 to 10? What is one small tweak for next week?
+- Weekly, 5 minutes, the one that matters: a Sunday Check-in with three questions only, wins first. What is one win? How was my week, 1 to 10? What is one small tweak for next week? My planner points out any habit I missed two days in a row, so my tweak has somewhere to start.
 - Monthly, optional, 10 minutes: re-rate my Life Wheel, and if I like, tap Copy My Month in my planner's Settings and paste it into a Claude chat for a short, kind monthly reflection. Claude's Monthly Recap (in Settings, under Reflect) is a lovely companion to it.
-- Every 100 days, 30 minutes: score the challenge, celebrate, choose the next 3 habits.
+- Every 100 days, 30 minutes: score the challenge, celebrate, run a quick pre-mortem for the next one and write a fresh If-Then rule, then choose the next 3 habits.
 - Every December: tap Copy My Year in my planner's Settings, paste it into Claude for my Year Wrapped, then come back to this prompt for my Planning Season.
 My only reminder: ask me to set a repeating Sunday alarm on my phone right now, named "TrueNorth Check-in", at a time that suits me. Wait until I say it's done. If you can schedule recurring tasks here, also offer to send me a short, warm check-in message every week at that time. The phone alarm stays either way.
 
@@ -90,12 +95,12 @@ First, finish my plan document so it is complete and beautiful, with my Theme Ca
 
 Then say: "Next comes a block of code. You don't need to read it. It's your whole plan, packed up for your planner app." Then give me my Plan Code. My planner app is already built and waiting at https://truenorthplan.pages.dev/app, so you do not build an app. Your job is one code block, right here in the chat and never inside the plan document, that holds my whole plan as JSON, in exactly this shape:
 
-{"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[""],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":[""],"checkinDay":"Sunday"}
+{"v":1,"name":"","year":2027,"people":"","style":"","theme":"#Word2027","title":"","vision":"","creed":"","keys":["","",""],"letter":"","signed":{"name":"","date":"YYYY-MM-DD"},"wheel":[{"area":"Home","now":0,"goal":0}],"objectives":[{"text":"","level":"Hard","why":"","feel":""}],"challenges":[{"name":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","focus":"","habits":[{"name":"","min":""}]}],"planning":{"start":"YYYY-MM-DD","end":"YYYY-MM-DD"},"rules":[""],"safeguards":["If ___, then I will ___"],"checkinDay":"Sunday"}
 
 Rules for the Plan Code:
 - Use my real answers everywhere, never placeholder text. All eight Life Wheel areas, in order, with my Now and Goal numbers.
 - Three challenges with exact dates. Challenge 1 has my 3 habits, each with its Minimum Version in "min". Leave "habits" empty for Challenges 2 and 3; I choose those later in the app.
-- "letter" is my Letter From Future Me, with \n between lines. "keys" are my Three Keys, 1 to 4 words each. "rules" holds the kind rules word for word. "checkinDay" is the day of my alarm.
+- "letter" is my Letter From Future Me, with \n between lines. "keys" are my Three Keys, 1 to 4 words each. "rules" holds the kind rules word for word. "objectives" holds each Key Objective with its goal card: "level" is Easy, Hard or Impossible, plus my "why" and "feel". "safeguards" holds my If-Then rules. "checkinDay" is the day of my alarm.
 - Dates as YYYY-MM-DD. Straight quotes only, no comments, no trailing commas, nothing outside the JSON inside the code block.
 
 Then tell me, in a few short steps:
