@@ -447,7 +447,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
     <button class="btn primary block" type="button" id="shotBtn">Screenshot Mode</button>
     <p class="small soft" style="margin:0;text-align:center">Shows your card alone, ready to screenshot as a lock screen.</p>
     <button class="btn ghost block" type="button" id="hearBtn" data-act="hear">Hear My Morning Creed</button>
-    <a class="btn ghost block" href="plan.html" style="text-align:center;text-decoration:none">Open My Annual Plan</a>
+    <a class="btn ghost block" href="/app/plan" style="text-align:center;text-decoration:none">Open My Annual Plan</a>
   </section>
 </div>
 
@@ -479,7 +479,7 @@ dl.gl dd{margin:0;color:var(--soft);font-size:.92rem}
     <button class="btn ghost block" type="button" id="fileBackup">Save Backup File</button>
     <label class="small soft" for="restoreIn">Restore from a Backup Code</label><textarea id="restoreIn" class="codebox" placeholder="Paste a Backup Code" spellcheck="false"></textarea><button class="btn ghost block" type="button" id="restoreBtn">Restore</button><div id="restoreBox"></div></div>
   <div class="sec"><h3>Reflect With Your AI</h3><p class="small soft" style="margin:0">Copies your check-ins with a ready prompt. Paste it into a new chat with Claude, ChatGPT or Gemini.</p><div class="row"><button class="btn ghost" type="button" id="copyMonth">Copy My Month</button><button class="btn ghost" type="button" id="copyYear">Copy My Year</button></div><div id="reflectNext"></div></div>
-  <div class="sec"><h3>Your Year, Everywhere</h3><p class="small soft" style="margin:0">Put your challenges and a weekly Check-in reminder in your phone's calendar, or print your Annual Plan as a poster for the fridge.</p><div class="row"><button class="btn ghost" type="button" data-act="ics">Add to My Calendar</button><a class="btn ghost" href="plan.html#poster" style="text-decoration:none;text-align:center">Print My Poster</a></div></div>
+  <div class="sec"><h3>Your Year, Everywhere</h3><p class="small soft" style="margin:0">Put your challenges and a weekly Check-in reminder in your phone's calendar, or print your Annual Plan as a poster for the fridge.</p><div class="row"><button class="btn ghost" type="button" data-act="ics">Add to My Calendar</button><a class="btn ghost" href="/app/plan#poster" style="text-decoration:none;text-align:center">Print My Poster</a></div></div>
   <div class="sec"><h3>Plan Together</h3><p class="small soft" style="margin:0">Planning the year with your partner? Paste their Plan Code here and your Annual Plan gets an Our Year page with both of you side by side. Your own plan doesn't change.</p><textarea id="partnerIn" class="codebox" placeholder="Paste your partner's Plan Code" spellcheck="false"></textarea><div class="row"><button class="btn ghost" type="button" data-act="partner">Add Partner's Plan</button><button class="btn ghost" type="button" data-act="unpartner" id="unpartnerBtn">Remove</button></div><div class="small soft" id="partnerMsg" role="status"></div></div>
   <div class="sec"><h3>Add to Home Screen</h3><p class="small soft" style="margin:0">Android Chrome: tap the three dots, then Add to Home Screen or Install App. iPhone Safari: tap Share, then Add to Home Screen. It opens like a real app and works offline.</p></div>
   <div class="sec"><h3>Start Fresh</h3><p class="small soft" style="margin:0">Load a new Plan Code. If you've started this year, it moves to Past Years, so nothing is lost.</p><div id="freshBox"></div></div>
@@ -1188,7 +1188,7 @@ function act0(a,el){
 document.addEventListener('click',function(e){
   var hp=e.target.closest('[data-help]');if(hp){e.preventDefault();e.stopPropagation();openTip(hp.getAttribute('data-help'));return}
   var ac=e.target.closest('[data-act]');if(ac){act(ac.getAttribute('data-act'),ac);return}
-  var g=e.target.closest('[data-go]');if(g){if(g.getAttribute('data-go')==='plan'){location.href='plan.html';return}show(g.getAttribute('data-go'));return}
+  var g=e.target.closest('[data-go]');if(g){if(g.getAttribute('data-go')==='plan'){location.href="/app/plan";return}show(g.getAttribute('data-go'));return}
   var fsb=e.target.closest('[data-fs]');if(fsb){bumpFs(+fsb.getAttribute('data-fs'));return}
   var yh=e.target.closest('[data-yi]');
   if(yh){var yi=+yh.getAttribute('data-yi');setTickDay(yest(),yi,e.target.closest('.minbtn')?'min':'full');renderToday();return}

@@ -1,5 +1,5 @@
-const CACHE='truenorth-v12';
-const CORE=['/app/','/app/plan.html','/fonts/fjalla-one-latin.woff2','/manifest.webmanifest','/icons/icon.svg','/icons/icon-192.png','/icons/icon-512.png','/fonts/fonts.css','/fonts/inter-normal-1ab1ad.woff2','/fonts/inter-tight-normal-6c70c7.woff2','/fonts/instrument-serif-normal-a20ac7.woff2','/fonts/instrument-serif-italic-99cc6e.woff2','/fonts/bricolage-grotesque-normal-4efd1a.woff2'];
+const CACHE='truenorth-v13';
+const CORE=['/app/','/app/plan','/fonts/fjalla-one-latin.woff2','/manifest.webmanifest','/icons/icon.svg','/icons/icon-192.png','/icons/icon-512.png','/fonts/fonts.css','/fonts/inter-normal-1ab1ad.woff2','/fonts/inter-tight-normal-6c70c7.woff2','/fonts/instrument-serif-normal-a20ac7.woff2','/fonts/instrument-serif-italic-99cc6e.woff2','/fonts/bricolage-grotesque-normal-4efd1a.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
