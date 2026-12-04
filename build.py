@@ -120,3 +120,13 @@ for m in ['<!--PROMPT-->', '<!--PROMPT_U-->', '<!--UNWRAP']:
     assert m not in out, m
 (root / 'public/index.html').write_text(out)
 print('built public/index.html', len(out), 'bytes')
+
+# Claude Skill: same prompt, plus a Plan Code validator, zipped for download.
+import zipfile
+sk = root / 'skill/truenorth'
+(sk / 'references/prompt.md').write_text(prompt)
+with zipfile.ZipFile(root / 'public/truenorth-skill.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(sk.rglob('*')):
+        if f.is_file() and '__pycache__' not in f.parts:
+            z.write(f, f.relative_to(sk.parent))
+print('built public/truenorth-skill.zip')
