@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dwad's 2027 Annual Plan #Heaven2027</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: a private, proud life plan, like a beautifully bound business plan for a life
+   IDEA: the Annual Plan as a living document you scroll through, tap into and come back to
+   PICTURE: the Wheel of Life itself, drawn live, plus a year timeline with today on it
+   COLOUR and TYPE: TrueNorth Midnight by default (Daybreak, Atlas switchable), Instrument Serif and Inter
+   LAYOUT: cover, sticky chapter bar, then chapters in Dwad's own doc order, one column on phones */
+html[data-theme="midnight"]{--bg:#0c0e12;--ink:#f3efe6;--soft:#b3ada1;--faint:#7c7a74;--card:#14171c;--card2:#191d23;--line:#262a32;--accent:#e3b46a;--accent2:#8fc9a8;--grad:linear-gradient(90deg,#e3b46a,#f6dca8,#e3b46a);--hfont:"Instrument Serif",Georgia,serif;--hw:400;--hls:0;--glow:rgba(227,180,106,.22);--now:#6f8fb8;color-scheme:dark}
+html[data-theme="daybreak"]{--bg:#fbfaf7;--ink:#16181d;--soft:#4f5664;--faint:#8a909b;--card:#ffffff;--card2:#f6f3ec;--line:#ebe6dc;--accent:#ef6c2f;--accent2:#159a5b;--grad:linear-gradient(90deg,#ef6c2f,#f2a03a,#159a5b);--hfont:"Inter Tight",Inter,sans-serif;--hw:800;--hls:-.025em;--glow:rgba(242,160,58,.25);--now:#9aa3b2;color-scheme:light}
+html[data-theme="g2"]{--bg:#ffffff;--ink:#1d2a35;--soft:#4d5a66;--faint:#5f6b75;--card:#f6f8fa;--card2:#ffffff;--line:#e3e8ed;--accent:#0a8fd1;--accent2:#0e7343;--grad:linear-gradient(90deg,#102B3D,#0a8fd1 60%,#35BFFF);--hfont:"Fjalla One",Impact,"Arial Narrow",sans-serif;--glow:rgba(53,191,255,.16);--navy:#102B3D;--cta:#FFA41B;color-scheme:light}
+html[data-theme="g2"] h1,html[data-theme="g2"] h2,html[data-theme="g2"] h3,html[data-theme="g2"] .ttl{font-family:"Fjalla One",Impact,sans-serif;font-weight:400;letter-spacing:.3px;text-transform:uppercase;color:var(--navy)}
+html[data-theme="g2"] .grad{color:transparent}
+html[data-theme="g2"] .word,html[data-theme="g2"] .bar a.on,html[data-theme="g2"] .seg button[aria-pressed=true],html[data-theme="g2"] .feel button[aria-pressed=true],html[data-theme="g2"] .habit .chk[aria-pressed=true]{background:var(--cta);color:var(--navy);border:2.5px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+html[data-theme="g2"] .area.open,html[data-theme="g2"] .secret,html[data-theme="g2"] .vb .tile{border:2.5px solid var(--navy);box-shadow:5px 5px 0 var(--navy)}
+html[data-theme="g2"] .eyebrow,html[data-theme="g2"] .sub,html[data-theme="g2"] .hash{color:var(--accent)}
+html[data-theme="atlas"]{--bg:#eef1f0;--ink:#0b1412;--soft:#4a5955;--faint:#7f8c88;--card:#ffffff;--card2:#f5f8f7;--line:#d5ddda;--accent:#ff6b4a;--accent2:#0f5c52;--grad:linear-gradient(90deg,#0f5c52,#ff6b4a);--hfont:"Bricolage Grotesque",Inter,sans-serif;--hw:800;--hls:-.02em;--glow:rgba(255,107,74,.2);--now:#8fa29d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;font-size:var(--fs,17px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--hfont);font-weight:var(--hw);letter-spacing:var(--hls);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,6vw,3.2rem)}
+h3{font-size:1.45rem}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,18px)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:.45em 0 .45em 1.5em;position:relative;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li::before{content:"";position:absolute;left:.2em;top:1.05em;width:.5em;height:.5em;border-radius:50%;background:var(--accent)}
+ol.num{margin:0;padding-left:1.4em}
+ol.num>li{padding:.35em 0}
+ol.num ol{margin:.3em 0;padding-left:1.2em;color:var(--soft);list-style:lower-alpha}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);background:var(--card2)}
+/* motion kit from the Gaps2Gains video system: Rise, stagger, Mark, Tick, Sweep */
+:root{--settle:cubic-bezier(.16,1,.3,1);--sweep:cubic-bezier(.65,0,.35,1);--reward:cubic-bezier(.34,1.56,.64,1)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity .5s var(--settle),transform .7s var(--settle),filter .5s var(--settle)}
+.rv.in{opacity:1;transform:none;filter:none}
+.stg.rv{opacity:1;transform:none;filter:none}
+.stg>*{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity .5s var(--settle) var(--d,0ms),transform .7s var(--settle) var(--d,0ms),filter .5s var(--settle) var(--d,0ms)}
+.stg.in>*{opacity:1;transform:none;filter:none}
+.uw{background:linear-gradient(var(--accent),var(--accent)) 0 92%/0 .14em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s var(--sweep) .35s}
+.in .uw{background-size:100% .14em}
+html[data-theme="g2"] .uw{background-image:linear-gradient(var(--cta),var(--cta))}
+html[data-theme="g2"] .in .uw{background-size:100% .22em}
+.sweep{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--accent);transform:scaleX(0)}
+.sweep.go{animation:sweep .9s var(--sweep) forwards}
+@keyframes sweep{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@media(prefers-reduced-motion:reduce){.rv,.stg>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.grad{animation:none}html{scroll-behavior:auto}.uw{transition:none;background-size:100% .14em}.sweep{display:none}}
+/* top tools */
+.tools{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;opacity:.72;transition:opacity .3s}
+.tools:hover,.tools:focus-within{opacity:1}
+.bar .in{padding-right:max(5vw,18px)}
+.tools button{min-width:36px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);font-weight:700;font-size:.72rem;padding:0 10px;color:var(--soft)}
+/* Codrops-inspired set */
+.tag .lt{display:inline-block;background:var(--grad);background-size:calc(var(--n)*100%) 100%;background-position:calc(var(--i)/max(1,var(--n) - 1)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(.45em) rotate(9deg);filter:blur(8px);animation:lt .9s var(--settle) forwards;animation-delay:calc(250ms + var(--i)*55ms)}
+@keyframes lt{to{opacity:1;transform:none;filter:none}}
+#exec .w{display:inline-block;opacity:.14;filter:blur(5px);transform:translateY(.18em);transition:opacity .6s var(--settle),filter .6s var(--settle),transform .7s var(--settle)}
+#exec .w.lit{opacity:1;filter:none;transform:none}
+.vb .tile{outline:7px solid transparent;outline-offset:-1px;transition:transform .5s var(--settle),outline-color .6s ease}
+.vb .tile.pola{outline-color:#fff}
+.area{scroll-margin-top:64px;transition:box-shadow .5s var(--settle)}
+.area.open{box-shadow:0 30px 60px -32px rgba(0,0,0,.4)}
+.area .ic{transition:transform .5s var(--reward),background .3s,color .3s}
+.area.open .ic{transform:scale(1.1) rotate(-5deg);background:var(--accent);color:var(--bg)}
+.area .inner>*{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .45s var(--settle),transform .6s var(--settle),filter .45s var(--settle);transition-delay:0ms}
+.area.open .inner>*{opacity:1;transform:none;filter:none;transition-delay:calc(120ms + var(--d,0ms))}
+.secret .wishbox{position:relative}
+.secret .bars{position:absolute;inset:-4px -6px;display:grid;grid-template-rows:repeat(6,1fr);pointer-events:none}
+.secret .bars i{background:var(--card);border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);transform-origin:left;transition:transform .75s var(--sweep);transition-delay:var(--d)}
+.secret .bars i:nth-child(even){transform-origin:right}
+.secret.show .bars i{transform:scaleX(0)}
+.secret .bars i{transform:scaleX(1)}
+.gc .face{overflow:hidden}
+.gc canvas.px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){.tag .lt{animation:none;opacity:1;transform:none;filter:none}#exec .w{filter:none;transform:none;transition:none}.area .inner>*{opacity:1;transform:none;filter:none;transition:none}.secret .bars i{transition:none}}
+/* cover */
+.cover{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 0 60px}
+.rings{position:absolute;inset:50% auto auto 50%;width:min(140vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
+.rings circle{fill:none;stroke:var(--line)}
+.rings .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.rings .spin2{transform-origin:50% 50%;animation:spin 140s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rings .spin,.rings .spin2{animation:none}}
+.cover .glow{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(10px)}
+.cover h1{font-size:clamp(2.4rem,8vw,5rem)}
+.cover .tag{font-family:var(--hfont);font-weight:var(--hw);font-size:clamp(3.2rem,14vw,8.5rem);line-height:1;margin:.15em 0 .2em;letter-spacing:var(--hls)}
+.cover .meaning{max-width:44ch;margin:0 auto 1.4em;color:var(--soft);font-size:1.05rem}
+.word{display:inline-flex;gap:10px;align-items:center;padding:10px 20px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:700}
+.sign{margin-top:2.2em;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--soft)}
+.sign b{display:block;font-style:normal;font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--ink);font-size:2rem;margin-top:.1em}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--faint);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+/* chapter bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,18px)}
+.bar .in::-webkit-scrollbar{display:none}
+.bar a{flex:none;text-decoration:none;color:var(--soft);font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.bar a{border:2.5px solid transparent}
+.bar a.on{background:var(--accent);color:var(--bg)}
+html[data-theme="g2"] .bar a.on{box-shadow:2px 2px 0 var(--navy)}
+.prog{height:2px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+section.ch{padding:clamp(64px,10vw,110px) 0 0;scroll-margin-top:60px}
+.chhead{margin-bottom:28px}
+.chhead .n{font-family:var(--hfont);color:var(--faint);font-size:1rem;margin-bottom:6px}
+/* exec summary */
+.exec{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.35}
+/* creed */
+.creed{display:grid;gap:10px}
+.creed div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.creed b{font-family:var(--hfont);font-weight:var(--hw);font-size:1.25rem}
+.creed span{color:var(--accent);font-weight:700}
+/* wheel */
+.wheelbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+@media(max-width:820px){.wheelbox{grid-template-columns:minmax(0,1fr)}}
+#wsvg{width:100%;max-width:520px;margin:0 auto;display:block;overflow:visible}
+#wsvg .axis{stroke:var(--line)}
+#wsvg .ring{fill:none;stroke:var(--line)}
+#wsvg .goal{fill:var(--glow);stroke:var(--accent);stroke-width:2}
+#wsvg .now{fill:color-mix(in srgb,var(--now) 30%,transparent);stroke:var(--now);stroke-width:2}
+#wsvg .lbl{fill:var(--soft);font:600 17px Inter,sans-serif;cursor:pointer}
+#wsvg .lbl.on{fill:var(--accent)}
+#wsvg .dot{fill:var(--accent);cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.85rem;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.gaps li::before{display:none}
+.gaps li{padding-left:0!important;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gaps .track{grid-column:1/-1;height:8px;border-radius:9px;background:var(--card2);position:relative;overflow:hidden}
+.gaps .track i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.gaps .track .g{background:var(--glow);border-right:2px solid var(--accent)}
+.gaps .track .n{background:var(--now)}
+/* goal cards */
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gc{perspective:1000px;min-height:230px}
+.gc .flip{position:relative;height:100%;min-height:230px;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.gc.f .flip{transform:rotateY(180deg)}
+.gc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px}
+.gc .back{transform:rotateY(180deg);background:var(--card2)}
+.gc button.face{text-align:left;width:100%}
+.gc .num{font-family:var(--hfont);font-size:2.4rem;line-height:1;color:var(--accent)}
+.gc .t{font-weight:700;font-size:1.05rem}
+.gc .k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lv-Hard{color:var(--accent);border-color:var(--accent)}
+.lv-Impossible{color:#c98bd6;border-color:#c98bd6}
+.lv-Easy{color:var(--accent2);border-color:var(--accent2)}
+.tap{margin-top:auto;font-size:.75rem;color:var(--faint)}
+/* areas */
+.area{border:1px solid var(--line);border-radius:22px;background:var(--card);margin-bottom:14px;overflow:hidden}
+.area>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;background:none;border:0;text-align:left}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.area .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--card2);color:var(--accent);border:1px solid var(--line)}
+.area .ic .ico{width:26px;height:26px}
+.sci{color:var(--accent);flex:none}
+.area .ttl{font-family:var(--hfont);font-weight:var(--hw);font-size:1.5rem;line-height:1.1}
+.area .hash{color:var(--accent);font-weight:700;font-size:.9rem}
+.area .sc{text-align:right;font-size:.8rem;color:var(--faint)}
+.area .sc b{display:block;font-family:var(--hfont);font-size:1.5rem;color:var(--ink);font-weight:var(--hw)}
+.area .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.area.open .body{grid-template-rows:1fr}
+.area .body>div{overflow:hidden}
+.area .inner{padding:0 20px 22px;display:grid;gap:16px}
+.lv10{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem;line-height:1.35;padding:16px 18px;border-left:3px solid var(--accent);background:var(--card2);border-radius:0 14px 14px 0}
+.lv10 small{display:block;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.sub{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.score{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px dashed var(--accent)}
+.score b{color:var(--accent)}
+.habit{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card2);margin-bottom:6px}
+.habit .chk{width:30px;height:30px;border-radius:9px;border:2px solid var(--accent);flex:none;display:grid;place-items:center;background:none;padding:0;color:var(--bg)}
+.habit .chk svg{width:18px;height:18px}
+.habit .chk path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s var(--sweep)}
+.habit .chk[aria-pressed=true]{background:var(--accent);animation:tick .35s var(--reward)}
+.habit .chk[aria-pressed=true] path{stroke-dashoffset:0}
+@keyframes tick{from{transform:scale(.6)}to{transform:scale(1)}}
+/* vision board */
+.vb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
+@media(max-width:720px){.vb{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}}
+.vb .tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--card);display:block;width:100%;padding:0;text-align:left;font:inherit;transition:transform .5s var(--settle)}
+.vb .tile:hover{transform:translateY(-4px) rotate(-.4deg)}
+.vb .tile.w2{grid-column:span 2}.vb .tile.h2{grid-row:span 2}
+.vb .bgx{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 6s ease}
+.vb .tile:hover .bgx{transform:scale(1.06)}
+.vb .em{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vb .em .ico{width:20px;height:20px}
+.vb .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-weight:700;line-height:1.25;font-size:.95rem}
+.vb .cap small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.vb .add{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;opacity:0;transition:opacity .3s}
+.vb .tile:hover .add,.vb .tile:focus-visible .add{opacity:1}
+@media(hover:none){.vb .add{opacity:1}}
+/* be cloud */
+.cloud{display:flex;flex-wrap:wrap;gap:10px}
+.cloud span{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-family:var(--hfont);font-weight:var(--hw);font-size:1.15rem;transition:transform .3s,border-color .3s}
+.cloud span:hover{transform:translateY(-3px);border-color:var(--accent)}
+.trip{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.trip .card h3{font-size:1.05rem;font-family:Inter,sans-serif;font-weight:700;color:var(--soft);margin-bottom:8px}
+.trip ol{margin:0;padding-left:1.2em}
+.secret{position:relative;cursor:pointer}
+.secret p{filter:blur(9px);transition:filter .6s;user-select:none}
+.secret.show p{filter:none;user-select:auto}
+.secret .hint{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--accent);transition:opacity .4s}
+.secret.show .hint{opacity:0;pointer-events:none}
+/* mirror */
+.truth{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.35;border:1px solid var(--accent);background:linear-gradient(160deg,var(--card),var(--card2))}
+.contra{display:grid;gap:10px}
+.contra div{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.contra em{color:var(--accent);font-style:normal;font-weight:700}
+/* swot */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swot .card h3{font-size:1.25rem;margin-bottom:8px}
+@media(max-width:560px){.swot{grid-template-columns:1fr}}
+/* timeline */
+.tl{position:relative;padding:34px 0 10px}
+.tl .rail{height:14px;border-radius:9px;background:var(--card2);display:flex;overflow:hidden;border:1px solid var(--line)}
+.tl .rail i{display:block;height:100%}
+.tl .today{position:absolute;top:18px;width:2px;height:46px;background:var(--ink)}
+.tl .today::after{content:attr(data-l);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:700;white-space:nowrap}
+.tl .today.lft::after{left:0;transform:none}.tl .today.rgt::after{left:auto;right:0;transform:none}
+.tl .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}
+.tl .legend div{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.tl .legend b{display:block}
+.tl .legend small{color:var(--faint)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.ifthen li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ifthen b{color:var(--accent)}
+/* rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.rhythm .card b{font-family:var(--hfont);font-weight:var(--hw);font-size:1.5rem;display:block}
+.feel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.feel button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:.9rem}
+.feel button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;padding:12px}
+.pct{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:.75rem;font-weight:700;margin:10px 0 4px}
+.pct i{display:grid;place-items:center;font-style:normal}
+footer{padding:90px 0 120px;text-align:center}
+footer .sign b{font-size:2.6rem}
+</style>
+</head>
+<body>
+<div class="tools" role="toolbar" aria-label="Display options">
+  <button id="thBtn" aria-label="Change look">Look</button>
+  <button id="fsDown" aria-label="Smaller text">A-</button>
+  <button id="fsUp" aria-label="Larger text">A+</button>
+</div>
+<main id="app"></main>
+<script>
+/* Plan Code v2 sample. Everything below is what the TrueNorth chat would produce. */
+var PLAN={
+v:2,name:"Dwad",year:2027,theme:"Heaven2027",word:"Present",
+themeMeaning:"Heaven is not somewhere we get to later. It is home, right now. Elle laughing. Kai on my shoulders. Ninja at my feet. 2027 is the year I stop chasing heaven and start living in it, on purpose, every day.",
+signature:"I believe anything is possible this year.",
+behind:{year:2026,words:["Fatherhood","Rebuild","Breakthrough"],book:"The Year Kai Arrived",
+ sentences:[["The wisest decision I made","Saying yes to building Gaps2Gains on my own terms."],["The biggest lesson I learned","Rest is not a reward. It is the work."],["The biggest risk I took","Walking away from safe income to back myself."],["The biggest surprise of the year","How much a tiny human could rearrange my whole heart."],["The most important thing I did for others","Built systems that gave a whole team their evenings back."],["The biggest thing I completed","The first 100 Day Challenge, start to finish."]],
+ proud:"Becoming a dad and still showing up for Elle.",grateful:"Elle, Kai, Ninja and a body that keeps coming back.",
+ wins:[["Kai's safe arrival","Elle did the hard part. I held the fort and the night feeds."],["Gaps2Gains launched","First paying clients and proof that my systems work for others."],["Back to lifting","Rebuilt from zero after the newborn months."]],
+ challenges:[["Sleep in the newborn months","Elle and I took shifts. Learned I can run on less, but I should not try to live there."],["Money stress","Calm rules beat panic. Risk first."],["Saying no","Learned my yes is worth more when I give it less often."]],
+ letgo:"Guilt about not doing everything at once. The old idea that busy means good."},
+exec:"2027 marks the year Dwad built heaven on earth at home. He showed up as a present father for Kai's first full year of adventures, kept the fire burning with Elle, and trained his body back to strong, lean and rested. Gaps2Gains became a real recurring business that pays for the life without taking it. He ran three 100 Day Challenges, finished all three, and celebrated #WAMI the whole way.",
+vision:"Living heaven on earth with my family. Strong body, calm mind, full heart. A life full of love, play, adventure and abundance that I never need a vacation from.",
+mission:"Do less, but better. Protect what matters most. Show up 1% better every day as a husband, a father and a man, and let Elle, Kai and Ninja feel it.",
+creed:[["Discipline","my edge"],["Equanimity","my calm"],["Rest","my power"],["Joy","my fuel"],["Love","my essence"],["Simplicity","my strength"]],
+creedLine:"I rise 1% better, as a husband, as a father, as a man.",
+keys:["Read the Heaven Card every morning","Done with work by 8 PM, screens off by 9 PM","80/20: the vital few actions only","Whole body yes before any big decision","Pros and Cons on every key decision","Minimal spaces, minimal noise","Equanimity in wins and losses","Remember it is a marathon, not a sprint","Remain unapologetically true to myself","Regular self check against this plan"],
+objectives:[
+ {text:"Be fully present with Elle and Kai. Phone down, heart open.",level:"Hard",why:"Kai is only small once. Presence is the whole point.",feel:"Full, calm, proud"},
+ {text:"Keep the fire burning with my Soul Mate.",level:"Hard",why:"We are partners first, parents second.",feel:"In love, playful"},
+ {text:"Complete three 100 Day Challenges.",level:"Hard",why:"Proof that I keep my word to myself.",feel:"Strong, trustworthy"},
+ {text:"Lift 4x a week and stay injury free.",level:"Hard",why:"Energy to chase Kai for decades, not just this year.",feel:"Powerful, light"},
+ {text:"Grow Gaps2Gains to A$10K a month recurring.",level:"Impossible",why:"Freedom, not money. Time at home without worry.",feel:"Calm, free",milestone:"This year's first milestone: A$5K a month by 14 March."},
+ {text:"Trade from abundance with a calm, rules-based system.",level:"Hard",why:"Money working for us so I do not have to.",feel:"Steady, untouchable"},
+ {text:"Make Villa Halcyon feel like heaven.",level:"Hard",why:"Home sets the tone for every single day.",feel:"Peaceful, at ease"}],
+offTable:["New side projects before A$5K a month","Late night work after 8 PM","Coins I have not studied","Saying yes to every call"],
+wheel:[["Home",7,9],["Health & Fitness",6,9],["Self",6,9],["Fatherhood",8,10],["True Romance",7,10],["Relationships",5,8],["Joy & Play",5,9],["Business",5,9],["Wealth",6,9],["Contribution",4,7]],
+areas:[
+ {area:"Home",icon:"home",hash:"HeavenOnEarth",lv10:"A calm, beautiful, clutter free Villa Halcyon that feels like a sanctuary the second we walk in.",
+  will:["I will create a stress free environment with Elle","I will keep our spaces clear and minimal","I will create corners for rest, play and Elle's Sanctuary","I will make home a place Kai can safely explore","I will establish a home that I truly love","I will grow a garden we love"],
+  obj:[["Upgrade one room each 100 Day Challenge",["Challenge 1: Kai's play corner","Challenge 2: the Man Cave","Challenge 3: the garden"]],["Declutter one hour every month",[]],["Make the house Kai safe before he walks",["Gates, corners, cables"]]],
+  habits:["10 minute evening reset","Monthly declutter hour"],q:"Does home feel calm right now?"},
+ {area:"Health & Fitness",icon:"health",hash:"BeWater",lv10:"Strong, lean, rested and full of energy to chase Kai all day.",
+  will:["I will lift 4x a week with strict form and steady progression","I will protect my sleep unapologetically","I will eat clean 80% of the time and enjoy the other 20%","I will stay within 5 lbs of shredded","I will prioritise safety and stay injury free","I will listen to my body and always ensure self care","I will train endurance through fun activities"],
+  obj:[["Sleep health",["Prioritise sleep habits unapologetically","Keep a regular sleep routine, in bed by 10 PM","Experiment with supplements to aid sleep"]],["Stay injury free",["Avoid exercises that hurt my spine","Stretch regularly","Keep strict form","Prioritise the posterior chain"]],["Increase endurance",["Fun endurance 1 to 2x a week: swim, skip, stairs"]],["Get stronger",["Strength training 4x a week","Progressive overload, especially squats"]],["Eat clean and healthy",["Clean 80% of the time","Schedule controlled, fun treat meals","Avoid overindulging"]]],
+  habits:["Lift 4x a week","In bed by 10 PM","Stretch 5 minutes"],q:"How are my energy, sleep and strength this week?"},
+ {area:"Self",icon:"self",hash:"Equanimity",lv10:"Calm and steady under pressure, at peace with what is.",
+  will:["I will meditate daily, even 10 minutes","I will write 3 lines of gratitude daily","I will journal regularly","I will do frequent random acts of kindness","I will be at peace with what is, and let go of what I cannot","I will embody #Equanimity","I will be more joyful"],
+  obj:[["Prioritise being stress free",[]],["Focus on what brings joy, ruthlessly cut what does not",[]],["Practice being present",["Enjoy the Now, be aware","Notice the subtle details in the present moment"]],["Refrain from overthinking the past or future",["Only when absolutely necessary"]],["Accept it, change it, or leave it",["If I can change it, change it","If I cannot change it, accept it","If I cannot accept it, leave it"]],["Love myself more, be compassionate",[]]],
+  habits:["Meditate 10 minutes","3 lines of gratitude"],q:"How calm did I feel this week, 1 to 10?"},
+ {area:"Fatherhood",icon:"father",hash:"KaiTime",lv10:"Kai growing up with a dad who is strong, playful, patient and present.",
+  will:["I will give Kai phone down time every day","I will lead by example, because he learns from what I do","I will capture the little moments","I will be patient, even when tired","I will make Kai laugh every day"],
+  obj:[["Celebrate Kai's first birthday in January",[]],["A weekly Dad and Kai adventure",["Beach, park, garden, water"]],["A monthly photo and note for Kai's book",[]]],
+  habits:["30 minutes phone down Kai time"],q:"Was I truly present with Kai this week?"},
+ {area:"True Romance",icon:"heart",hash:"WAMI",lv10:"Elle's heart overflowing, still falling in love with each other as parents.",
+  will:["#TwinFlameDuties","I will keep the fire burning with Elle","I will remember where we came from","I will regularly give Elle Sanctuary and Gulai time","I will review my Vows","I will treat Elle right, always","I will back Elle's Coaching business like it is my own","I will always remember our language of love"],
+  obj:[["Weekly date night, even at home",[]],["One trip for just us two",[]],["Monthly pulse check",["What is working, what do you need, what do we try next"]],["Remember the little things that make her happy",[]]],
+  habits:["One loving gesture a day"],q:"Does Elle feel loved and supported this week?"},
+ {area:"Relationships",icon:"people",hash:"LikeABoss",lv10:"Close people who feel seen by me, without draining me.",
+  will:["I will initiate contact with the people I love","I will be present when we hang out","I will always be authentic and give people space to open up","I will protect my energy with kind boundaries","I will call my Nephews more often"],
+  obj:[["One call a week with family or a friend",[]],["Quality family time every month",[]],["Show up for the big moments",[]]],
+  habits:["Sunday call"],q:"Who did I connect with this week?"},
+ {area:"Joy & Play",icon:"wave",hash:"StressFree",lv10:"Laughing every day and letting my inner child out.",
+  will:["I will play every day: Ninja, Kai, games, water","I will plan adventures, not just work","I will not take it all so seriously","I will nurture my inner child and let him thrive","I will freely laugh and play"],
+  obj:[["One adventure a month",["Kayak, dive, beach, road trip"]],["Guilt free gaming time",[]],["One big family trip",[]]],
+  habits:["Joyful play every day"],q:"What made me laugh this week?"},
+ {area:"Business",icon:"trend",hash:"Gaps2Gains",lv10:"A recurring business that runs on systems, pays for the life and never takes it.",
+  will:["I will build recurring revenue, done by 8 PM","I will sell outcomes, not hours","I will let proof do the selling","I will hire help once we hit A$5K a month","I will protect deep work mornings"],
+  obj:[["A$3K a month recurring by 31 January",[]],["A$5K a month by 14 March",[]],["A$10K a month by 31 May",["Full detail in the Gaps2Gains 2027 Plan"]],["Hire part time help at A$5K a month",[]]],
+  habits:["5 outreach touches a weekday","Work done by 8 PM"],q:"Did the business move forward without stealing family time?"},
+ {area:"Wealth",icon:"gem",hash:"Abundance",lv10:"Money working for us, time freedom, and calm in every market.",
+  will:["I will manage my risk first","I will adapt and #BeWater, responding to the markets","I will remove emotions from financial decisions","I will earn far more than we spend","I will enjoy our wealth responsibly","I will be ruthless with time: maximum profit, minimum effort"],
+  obj:[["Risk management first",[]],["Compound and rotate profits with the Phoenix system",["35% trading bag, 65% longer term"]],["Trade from abundance and contentment #Equanimity",[]],["Pay the credit cards in full every month",[]]],
+  habits:["Weekly money check, 15 minutes"],q:"Did money move us closer to freedom this week?"},
+ {area:"Contribution",icon:"sprout",hash:"ABetterTomorrow",lv10:"Leaving the world a little better through the people and causes I back.",
+  will:["I will contribute to advocacies","I will share what I know freely","I will do frequent random acts of kindness"],
+  obj:[["Pick one advocacy and give monthly",[]],["Mentor one person this year",[]]],
+  habits:["One kind act a week"],q:"Who did I help this week?"}],
+board:[
+ {t:"Kai on my shoulders at the beach",a:"Fatherhood",e:"father",g:"linear-gradient(135deg,#f9cb9c,#e69138 55%,#3d85c6)",s:"w2 h2"},
+ {t:"Date night under the stars",a:"True Romance",e:"heart",g:"linear-gradient(135deg,#20124d,#674ea7 60%,#e06666)",s:""},
+ {t:"Strong, lean, rested",a:"Health & Fitness",e:"health",g:"linear-gradient(135deg,#0c343d,#45818e 60%,#a2c4c9)",s:""},
+ {t:"A$10K a month, done by 8 PM",a:"Business",e:"trend",g:"linear-gradient(135deg,#102b3d,#0a8fd1 60%,#ffa41b)",s:"w2"},
+ {t:"Villa Halcyon, calm and green",a:"Home",e:"home",g:"linear-gradient(135deg,#274e13,#6aa84f 60%,#d9ead3)",s:"h2"},
+ {t:"Diving with turtles in Siargao",a:"Joy & Play",e:"wave",g:"linear-gradient(135deg,#073763,#0b5394 50%,#76a5af)",s:""},
+ {t:"Ten quiet minutes every morning",a:"Self",e:"self",g:"linear-gradient(135deg,#f4cccc,#ead1dc 50%,#d9d2e9)",s:""},
+ {t:"Family table, full and loud",a:"Relationships",e:"people",g:"linear-gradient(135deg,#7f6000,#bf9000 55%,#ffe599)",s:"w2"}],
+be:["Present","Equanimity","Stress Free","Rested","Strong","Playful","Patient","Romantically in love","Grateful","Generous","Joyful","Untethered","Compassionate","Just BE"],
+triplets:[["I will love these three things about myself",["My calm","My heart for my family","How I keep coming back"]],["I am ready to let go of",["Guilt","Late nights","Doing it all alone"]],["I want to achieve these three things most",["Present dad","A$10K recurring","Three challenges done"]],["My pillars during rough times",["Elle","Mum","My Forum"]],["I will dare to discover",["Diving with Kai one day","Teaching what I build","Slow mornings"]],["I will say no to",["Work after 8 PM","Shiny new projects","Drama"]],["I will do these every morning",["Read the Heaven Card","Ninja walk","Meditate"]],["I will visit these places",["Siargao","Bohol","Japan"]],["I will reward my wins with",["A dive trip","New gear","A night away with Elle"]]],
+ahead:[["This year I will not procrastinate over","Hiring help."],["This year I will draw the most energy from","Mornings with Kai and lifting."],["This year I will be bravest when","I ask for the sale."],["This year I will say yes when","It is a whole body yes."],["This year I advise myself to","Slow down. Heaven is already here."],["This year will be special because","It is Kai's first full year and I am all in."]],
+secret:"Take Elle and Kai on a month long trip, fully off work, by the end of the year.",
+mirror:{truth:"You plan beautifully and then try to carry every part of it yourself. The plan is not the bottleneck. Your reluctance to hand things off is. Heaven2027 only works if you let other people hold some of the weight.",
+ contra:[["You said family comes first","you also said you would answer client messages at night. Which one is true?"],["You said rest is your power","you also planned four big goals for Challenge 1. Which one wins in week three?"]],
+ fears:["That slowing down means falling behind","That nobody else will do it as well"],
+ beliefs:["I am worth hiring help for","Calm is a competitive edge","Enough is a number, and I can name it"],
+ stop:["Checking charts in bed","Rebuilding things that already work","Saying yes before checking the plan"]},
+swot:{S:["Attention to detail","Resilience","Fast learner","Great instincts","Great with people","I know what I want"],W:["Impatience","Low tolerance for glitches","Doing it all myself"],O:["AI systems for trades and services","Proof from LMS and VGL","Elle's coaching growing alongside"],T:["Burnout","Injury","Market drawdowns"]},
+skills:["Lifting","Swimming and diving","Kayaking","Gardening","Video games","Trading systems","Design and building","Audiobooks","Playing with Kai","Loving my woman"],
+seasons:[["Challenge 1: Foundations","2027-01-01","2027-04-10","Habits locked in, body rebuilt, first Gaps2Gains clients","c"],["Reset Week","2027-04-11","2027-04-17","Rest, review, choose the next 100 days","r"],["Challenge 2: Momentum","2027-04-18","2027-07-26","Business to A$10K a month, strength peak, family trip","c"],["Reset Week","2027-07-27","2027-08-02","Rest, review, choose the next 100 days","r"],["Challenge 3: Harvest","2027-08-03","2027-11-10","Systems run without me, more time at home","c"],["Reset Week","2027-11-11","2027-11-17","Rest and review the whole year","r"],["Heaven Season","2027-11-18","2027-12-31","Celebrate, holidays, write the 2028 plan","h"]],
+habits:["Lift 4x a week","Morning Ninja walk","Work done by 8 PM, screens off by 9 PM","Meditate 10 minutes","3 lines of gratitude","30 minutes phone down Kai time","Joyful play","Alcohol 0 to 2x a week"],
+winRule:"Hit 80% of days and the challenge counts. Miss a day, never miss two.",
+premortem:"It is 10 April and Challenge 1 failed. Why? Late nights crept back, client work ate the mornings, and I skipped lifting when Kai was sick.",
+safeguards:[["If a client asks for something after 8 PM","I reply at 9 AM, every time."],["If Kai has a bad night","I do the Minimum: 10 push ups and one meditation."],["If I miss a habit one day","I do it first thing the next morning. Never miss two."],["If the business stalls two weeks","I add 10 outreach touches a day, not more hours."]],
+rhythm:[["Daily","2 minutes","Read the Heaven Card, tick the habits"],["Sunday","10 minutes","Answer the ten scoreboard questions"],["Month end","30 minutes","5% Reflection: feelings, why it matters, Keep, Adjust or Replace each habit"],["Every 100 days","1 hour","Score it, celebrate it, pre-mortem the next one"],["Year end","3 hours","YearCompass look back, then write the 2028 plan"]]
+};
+
+/* ---------- render ---------- */
+var P=PLAN,$=function(s,r){return (r||document).querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var CH=[["cover","Cover"],["behind","Year Behind"],["summary","Summary"],["compass","Vision"],["board","Vision Board"],["wheel","Wheel of Life"],["objectives","Objectives"],["areas","Life Areas"],["ahead","Year Ahead"],["mirror","The Mirror"],["swot","SWOT"],["seasons","100 Day Challenges"],["rhythm","Review"]];
+var ICONS={
+home:'<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/>',
+health:'<path d="M2.5 12h4l2.2-5.5 4.6 11 2.2-5.5h6"/>',
+self:'<circle cx="12" cy="6" r="2.6"/><path d="M12 10.5v4.5"/><path d="M4.5 19.5c2.2-2.6 4.7-3.9 7.5-3.9s5.3 1.3 7.5 3.9"/><path d="M7 12.5c1.5 1 3.2 1.5 5 1.5s3.5-.5 5-1.5"/>',
+father:'<circle cx="8.5" cy="5" r="2.3"/><path d="M5 21v-6.5L4 9.8h9l-1 4.7V21"/><circle cx="17.5" cy="10" r="1.8"/><path d="M15.4 21v-4l-.9-3.4h6l-.9 3.4v4"/>',
+heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/>',
+people:'<circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M2.5 20c.8-3.6 3-5.5 6-5.5s5.2 1.9 6 5.5"/><path d="M15 14.6c3 .1 5.1 1.9 6 5.4"/>',
+wave:'<path d="M2.5 9.5c2.4-2.6 4.8-2.6 7.2 0s4.8 2.6 7.2 0 3.6-2 4.6-1"/><path d="M2.5 15.5c2.4-2.6 4.8-2.6 7.2 0s4.8 2.6 7.2 0 3.6-2 4.6-1"/>',
+trend:'<path d="M3 17.5l6-6 4 4 8-8"/><path d="M15 7.5h6v6"/>',
+gem:'<path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18"/><path d="M9.5 4 8 9l4 11 4-11-1.5-5"/>',
+sprout:'<path d="M12 21v-9"/><path d="M12 12C12 7.6 9.2 5 4.5 5c0 4.6 2.8 7 7.5 7z"/><path d="M12 12c0-3.6 2.4-6.2 7-6.2 0 4-2.4 6.2-7 6.2z"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.5 13.5l-5.1 2.1 2.1-5.1z"/>'};
+function ic(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>'}
+var CHN=0;function head(n,eb,t,sub){CHN++;var ws=String(t).split(' '),lw=ws.pop();return '<div class="chhead rv"><div class="n">'+(CHN<10?'0':'')+CHN+'</div><div class="eyebrow">'+eb+'</div><h2>'+(ws.length?ws.join(' ')+' ':'')+'<span class="uw">'+lw+'</span></h2>'+(sub?'<p class="soft" style="margin-top:10px;max-width:60ch">'+sub+'</p>':'')+'</div>'}
+function li(a){return '<ul class="clean">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+var h='';
+/* cover */
+h+='<header class="cover" id="cover"><svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><g class="spin"><circle cx="500" cy="500" r="480" stroke-dasharray="2 10"/><circle cx="500" cy="500" r="380"/></g><g class="spin2"><circle cx="500" cy="500" r="300" stroke-dasharray="60 18"/><circle cx="500" cy="500" r="210"/></g></svg><div class="glow" aria-hidden="true"></div><div class="wrap" style="position:relative">'
+ +'<div class="eyebrow rv">'+esc(P.name)+'’s '+P.year+' Annual Plan</div>'
+ +'<div class="tag grad rv">#'+esc(P.theme)+'</div>'
+ +'<p class="meaning rv">'+esc(P.themeMeaning)+'</p>'
+ +'<div class="word rv">Word for the year: '+esc(P.word)+'</div>'
+ +'<div class="sign rv">'+esc(P.signature)+'<b>'+esc(P.name)+'</b></div></div><div class="scrollcue">Scroll</div></header>';
+h+='<nav class="bar" aria-label="Chapters"><div class="in">'+CH.slice(1).map(function(c){return '<a href="#'+c[0]+'" data-c="'+c[0]+'">'+c[1]+'</a>'}).join('')+'</div><div class="prog" id="prog"></div></nav><div class="wrap">';
+/* behind */
+var B=P.behind;
+h+='<section class="ch" id="behind">'+head('01','YearCompass look back',B.year+' in three words','Before we plan the year ahead, we close the one behind.')
+ +'<div class="cloud rv" style="margin-bottom:18px">'+B.words.map(function(w){return '<span style="font-size:1.6rem">'+esc(w)+'</span>'}).join('')+'</div>'
+ +'<div class="card rv" style="margin-bottom:14px"><div class="sub">The book of my past year</div><h3 style="font-size:1.9rem">“'+esc(B.book)+'”</h3></div>'
+ +'<div class="grid3 rv">'+B.sentences.map(function(s){return '<div class="card"><div class="sub">'+esc(s[0])+'</div><p style="margin:0">'+esc(s[1])+'</p></div>'}).join('')+'</div>'
+ +'<div class="grid2 rv" style="margin-top:14px"><div class="card"><div class="sub">Three biggest wins</div>'+B.wins.map(function(w){return '<p><b>'+esc(w[0])+'.</b> <span class="soft">'+esc(w[1])+'</span></p>'}).join('')+'</div><div class="card"><div class="sub">Three biggest challenges</div>'+B.challenges.map(function(w){return '<p><b>'+esc(w[0])+'.</b> <span class="soft">'+esc(w[1])+'</span></p>'}).join('')+'</div></div>'
+ +'<div class="grid3 rv" style="margin-top:14px"><div class="card"><div class="sub">Most proud of</div>'+esc(B.proud)+'</div><div class="card"><div class="sub">Most grateful for</div>'+esc(B.grateful)+'</div><div class="card"><div class="sub">Letting go of</div>'+esc(B.letgo)+'</div></div></section>';
+/* summary */
+h+='<section class="ch" id="summary">'+head('02','Executive Summary','Written as if the year is already done')+'<p class="exec" id="exec">'+P.exec.split(' ').map(function(w){return '<span class="w">'+esc(w)+'</span>'}).join(' ')+'</p></section>';
+/* compass */
+h+='<section class="ch" id="compass">'+head('03','Vision, Mission and Creed','Where this is all heading')
+ +'<div class="grid2 rv"><div class="card"><div class="sub">Vision Statement</div><p class="exec" style="font-size:1.35rem">'+esc(P.vision)+'</p></div><div class="card"><div class="sub">Mission Statement</div><p class="exec" style="font-size:1.35rem">'+esc(P.mission)+'</p></div></div>'
+ +'<div class="grid2 rv" style="margin-top:14px"><div class="card"><div class="sub">Morning Creed</div><div class="creed">'+P.creed.map(function(c){return '<div><b>'+esc(c[0])+'</b><span>is '+esc(c[1])+'</span></div>'}).join('')+'</div><p class="exec" style="font-size:1.2rem;margin:14px 0 0">“'+esc(P.creedLine)+'”</p></div><div class="card"><div class="sub">Keys To Success</div>'+li(P.keys)+'</div></div>'
+ +'<div class="card rv" style="margin-top:14px"><div class="sub">Skills Training and Hobbies</div><div class="cloud">'+P.skills.map(function(s){return '<span style="font-size:1rem">'+esc(s)+'</span>'}).join('')+'</div></div></section>';
+/* vision board */
+h+='<section class="ch" id="board">'+head('','Vision Board','What '+P.year+' looks like','Tap any picture to swap in your own photo. It stays on this phone.')
+ +'<div class="vb rv">'+P.board.map(function(b,i){return '<button class="tile '+b.s+'" data-i="'+i+'" aria-label="Change photo: '+esc(b.t)+'"><span class="bgx" style="background-image:'+b.g+'"></span><span class="em" aria-hidden="true">'+ic(b.e)+'</span><span class="add">Add photo</span><span class="cap"><small>'+esc(b.a)+'</small>'+esc(b.t)+'</span></button>'}).join('')+'</div><input type="file" accept="image/*" id="vbFile" hidden></section>';
+/* wheel */
+h+='<section class="ch" id="wheel">'+head('04','Wheel of Life','Where I am, where I’m going','Ten areas, scored 1 to 10. The gaps choose the focus. Tap an area to open its section.')
+ +'<div class="wheelbox rv"><div><div class="seg" role="group" aria-label="Show"><button data-m="both" aria-pressed="true">Both</button><button data-m="now" aria-pressed="false">Now</button><button data-m="goal" aria-pressed="false">Level 10 goal</button></div><svg id="wsvg" viewBox="-95 -30 590 460" role="img" aria-label="Wheel of Life chart"></svg></div><ul class="clean gaps" id="gaps" style="list-style:none;padding:0"></ul></div></section>';
+/* objectives */
+h+='<section class="ch" id="objectives">'+head('05','Key Objectives','Seven things that make it a great year','Every goal is rated Easy, Hard or Impossible. Hard is the sweet spot. Tap a card for the Why.')
+ +'<div class="goals rv">'+P.objectives.map(function(o,i){return '<div class="gc"><div class="flip"><button class="face" aria-label="Show why for objective '+(i+1)+'"><div class="num">'+(i+1)+'</div><div class="t">'+esc(o.text)+'</div><span class="pill lv-'+o.level+'">'+o.level+'</span>'+(o.milestone?'<div class="soft" style="font-size:.85rem">'+esc(o.milestone)+'</div>':'')+'<div class="tap">Tap for why</div></button><button class="face back" aria-label="Back"><div class="k">Why</div><div class="t">'+esc(o.why)+'</div><div class="k">How I want to feel</div><div>'+esc(o.feel)+'</div><div class="tap">Tap to flip back</div></button></div></div>'}).join('')+'</div>'
+ +'<div class="card rv" style="margin-top:14px"><div class="sub">Off the table this year</div><div class="cloud">'+P.offTable.map(function(s){return '<span style="font-size:1rem;text-decoration:line-through;text-decoration-color:var(--accent)">'+esc(s)+'</span>'}).join('')+'</div></div></section>';
+/* areas */
+h+='<section class="ch" id="areas">'+head('06','Goals and Objectives For Each Aspect Of Life','Every part of my life, planned','Each area has its own theme, a Level 10 vision, my commitments, objectives, habits and one question for Sunday.')+'<div id="arealist">'
+ +P.areas.map(function(a,i){var w=P.wheel[i];return '<div class="area rv" id="area-'+i+'"><button aria-expanded="false"><span class="ic" aria-hidden="true">'+ic(a.icon)+'</span><span><span class="ttl">'+esc(a.area)+'</span><br><span class="hash">#'+esc(a.hash)+'</span></span><span class="sc"><b><span data-count="'+w[1]+'">'+w[1]+'</span> → <span data-count="'+w[2]+'">'+w[2]+'</span></b>now → goal</span></button><div class="body"><div><div class="inner">'
+ +'<div class="lv10"><small>Level 10 looks like</small>'+esc(a.lv10)+'</div>'
+ +'<div class="grid2"><div><div class="sub">I will</div>'+li(a.will)+'</div><div><div class="sub">Key Objectives</div><ol class="num">'+a.obj.map(function(o){return '<li>'+esc(o[0])+(o[1].length?'<ol>'+o[1].map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>':'')+'</li>'}).join('')+'</ol></div></div>'
+ +'<div><div class="sub">Level 10 habits, tap to tick today</div>'+a.habits.map(function(x,j){return '<div class="habit"><button class="chk" data-h="'+i+'-'+j+'" aria-pressed="false" aria-label="Done today: '+esc(x)+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg></button>'+esc(x)+'</div>'}).join('')+'</div>'
+ +'<div class="score"><span class="sci" aria-hidden="true">'+ic('compass')+'</span><span><b>Sunday scoreboard:</b> '+esc(a.q)+'</span></div>'
+ +'</div></div></div></div>'}).join('')+'</div></section>';
+/* ahead */
+h+='<section class="ch" id="ahead">'+head('07','YearCompass look ahead','Who I’ll be in '+P.year)
+ +'<div class="card rv"><div class="sub">Things I want to BE</div><div class="cloud">'+P.be.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div></div>'
+ +'<div class="sub rv" style="margin:28px 0 10px">Magical Triplets</div><div class="trip rv">'+P.triplets.map(function(t){return '<div class="card"><h3>'+esc(t[0])+'</h3><ol>'+t[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>'
+ +'<div class="sub rv" style="margin:28px 0 10px">Six sentences about my next year</div><div class="grid3 rv">'+P.ahead.map(function(s){return '<div class="card"><div class="sub">'+esc(s[0])+'</div><p style="margin:0">'+esc(s[1])+'</p></div>'}).join('')+'</div>'
+ +'<div class="card secret rv" style="margin-top:14px" tabindex="0" role="button" aria-label="Reveal secret wish"><div class="sub">Secret wish</div><div class="wishbox"><p class="exec" style="font-size:1.4rem;margin:0">'+esc(P.secret)+'</p><div class="bars" aria-hidden="true"><i style="--d:0ms"></i><i style="--d:70ms"></i><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div><div class="hint">Tap to reveal</div></div></section>';
+/* mirror */
+var M=P.mirror;
+h+='<section class="ch" id="mirror">'+head('08','The Mirror','The honest part','What the chat noticed that I might not want to hear.')
+ +'<div class="card truth rv"><div class="sub">The uncomfortable truth</div>'+esc(M.truth)+'</div>'
+ +'<div class="contra rv" style="margin-top:14px">'+M.contra.map(function(c){return '<div>You said <em>'+esc(c[0])+'</em>, but '+esc(c[1])+'</div>'}).join('')+'</div>'
+ +'<div class="grid3 rv" style="margin-top:14px"><div class="card"><div class="sub">Fears to face</div>'+li(M.fears)+'</div><div class="card"><div class="sub">Beliefs to adopt</div>'+li(M.beliefs)+'</div><div class="card"><div class="sub">Stop doing</div>'+li(M.stop)+'</div></div></section>';
+/* swot */
+var S=P.swot;
+h+='<section class="ch" id="swot">'+head('09','SWOT Analysis','Me, like a business would see me')
+ +'<div class="swot rv"><div class="card"><h3>Strengths</h3>'+li(S.S)+'</div><div class="card"><h3>Weaknesses</h3>'+li(S.W)+'</div><div class="card"><h3>Opportunities</h3>'+li(S.O)+'</div><div class="card"><h3>Threats</h3>'+li(S.T)+'</div></div></section>';
+/* seasons */
+h+='<section class="ch" id="seasons">'+head('10','The year in three 100 Day Challenges','How the plan actually gets done')
+ +'<div class="tl rv" id="tl"></div>'
+ +'<div class="grid2 rv" style="margin-top:20px"><div class="card"><div class="sub">Challenge 1 daily habits</div>'+li(P.habits)+'<p class="soft" style="margin:12px 0 0"><b style="color:var(--accent)">Win rule:</b> '+esc(P.winRule)+'</p></div><div class="card"><div class="sub">Pre-mortem</div><p class="exec" style="font-size:1.2rem">'+esc(P.premortem)+'</p><div class="sub" style="margin-top:14px">If-Then rules</div><ul class="clean ifthen" style="list-style:none;padding:0">'+P.safeguards.map(function(s){return '<li><b>If</b> '+esc(s[0].replace(/^If /,''))+', <b>then</b> '+esc(s[1])+'</li>'}).join('')+'</ul></div></div></section>';
+/* rhythm */
+h+='<section class="ch" id="rhythm">'+head('11','Review Rhythm','How I stay on track all year')
+ +'<div class="rhythm rv">'+P.rhythm.map(function(r){return '<div class="card"><div class="sub">'+esc(r[1])+'</div><b>'+esc(r[0])+'</b><p class="soft" style="margin:6px 0 0">'+esc(r[2])+'</p></div>'}).join('')+'</div>'
+ +'<div class="card rv" style="margin-top:14px" id="refl"><div class="sub">This month’s 5% Reflection</div><h3>How am I feeling?</h3><p class="soft">Pick 3 to 5. Feelings first, story second.</p><div class="feel" id="feel"></div>'
+ +'<div class="pct" aria-hidden="true"><i style="width:10%;background:var(--card2)">10%</i><i style="width:10%;background:var(--line)">10%</i><i style="width:80%;background:var(--accent);color:var(--bg)">80% why it matters to me</i></div><p class="soft" style="font-size:.8rem;margin-bottom:14px">Feelings 10%, headline 10%, significance 80%.</p>'
+ +'<div class="grid3"><div><div class="sub">Work</div><textarea data-k="work" aria-label="Significance at work" placeholder="What do I realize about myself?"></textarea></div><div><div class="sub">Family</div><textarea data-k="family" aria-label="Significance in family" placeholder="Why is this significant to me?"></textarea></div><div><div class="sub">Personal</div><textarea data-k="personal" aria-label="Personal significance" placeholder="What is beneath the story?"></textarea></div></div>'
+ +'<div class="sub" style="margin-top:14px">Next 30 to 60 days</div><textarea data-k="next" aria-label="Next 30 to 60 days"></textarea></div></section>';
+h+='</div><footer class="wrap"><div class="tag grad" style="font-family:var(--hfont);font-size:clamp(2.6rem,10vw,5rem)">#'+esc(P.theme)+'</div><div class="sign">'+esc(P.signature)+'<b>'+esc(P.name)+'</b></div></footer>';
+$('#app').innerHTML=h;
+
+/* ---------- behaviour ---------- */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var KEY='truenorth.sample.plan',ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+/* theme + font */
+var TH=['midnight','daybreak','atlas','g2'],TN={midnight:'Midnight',daybreak:'Daybreak',atlas:'Atlas',g2:'G2'};var sw=document.createElement('div');sw.className='sweep';document.body.appendChild(sw);
+function setTheme(t){document.documentElement.dataset.theme=t;ST.theme=t;save();$('#thBtn').textContent=TN[t]||t}
+setTheme(ST.theme||'midnight');
+$('#thBtn').onclick=function(){var nx=TH[(TH.indexOf(document.documentElement.dataset.theme)+1)%TH.length];if(reduce){setTheme(nx);return}sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');setTimeout(function(){setTheme(nx)},400)};
+var fs=ST.fs||17;function setFs(v){fs=Math.max(14,Math.min(22,v));document.documentElement.style.setProperty('--fs',fs+'px');ST.fs=fs;save()}setFs(fs);
+$('#fsUp').onclick=function(){setFs(fs+1)};$('#fsDown').onclick=function(){setFs(fs-1)};
+/* stagger children */
+document.querySelectorAll('.grid2.rv,.grid3.rv,.goals.rv,.swot.rv,.rhythm.rv').forEach(function(c){c.classList.add('stg');[].forEach.call(c.children,function(k,i){k.style.setProperty('--d',Math.min(i*100,900)+'ms')})});
+/* count up */
+function countUp(el){var to=+el.dataset.count;if(reduce||isNaN(to))return;var t0=performance.now();el.textContent='0';(function f(n){var t=Math.min(1,(n-t0)/800),e=1-Math.pow(1-t,4);el.textContent=Math.round(e*to);if(t<1)requestAnimationFrame(f)})(t0)}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+/* vision board photos */
+ST.board=ST.board||{};var vbi=-1;
+function paintBoard(){document.querySelectorAll('.vb .tile').forEach(function(t){var u=ST.board[t.dataset.i];if(u){t.querySelector('.bgx').style.backgroundImage='url('+u+')';t.querySelector('.em').style.display='none';t.querySelector('.add').textContent='Change'}})}
+paintBoard();
+document.querySelectorAll('.vb .tile').forEach(function(t){t.onclick=function(){vbi=t.dataset.i;$('#vbFile').click()}});
+$('#vbFile').onchange=function(e){var f=e.target.files[0];if(!f)return;var img=new Image(),rd=new FileReader();rd.onload=function(){img.onload=function(){var sc=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);ST.board[vbi]=c.toDataURL('image/jpeg',.78);save();paintBoard()};img.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+/* cover: letters build one by one, then hand back to the shimmer */
+(function(){var t=$('.cover .tag');if(!t||reduce)return;var txt=t.textContent,n=txt.length;t.classList.remove('grad');t.setAttribute('aria-label',txt);t.innerHTML=txt.split('').map(function(c,i){return '<span class="lt" aria-hidden="true" style="--i:'+i+';--n:'+n+'">'+c+'</span>'}).join('');setTimeout(function(){t.textContent=txt;t.removeAttribute('aria-label');t.classList.add('grad')},250+n*55+1000)})();
+/* vision board: a stack of polaroids deals itself out */
+(function(){var vb=$('.vb');if(!vb||reduce||!vb.animate)return;var done=0;new IntersectionObserver(function(es,ob){es.forEach(function(e){if(!e.isIntersecting||done)return;done=1;ob.disconnect();var r=vb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+Math.min(r.height,420)/2;[].forEach.call(vb.children,function(t,i){var b=t.getBoundingClientRect(),dx=cx-(b.left+b.width/2),dy=cy-(b.top+b.height/2),rot=(i%2?1:-1)*(4+(i*7)%9),sc=Math.min(1,150/b.width);t.classList.add('pola');t.style.zIndex=20-i;var d=350+i*120;t.animate([{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale('+sc+')'},{transform:'none'}],{duration:1000,delay:d,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});setTimeout(function(){t.classList.remove('pola');t.style.zIndex=''},d+800)})})},{threshold:.25}).observe(vb)})();
+/* life areas: stagger the inside of each card */
+document.querySelectorAll('.area .inner').forEach(function(n){[].forEach.call(n.children,function(k,i){k.style.setProperty('--d',Math.min(i*80,640)+'ms')})});
+/* objective cards: pixel shimmer ripples out from your touch */
+function shimmer(face,x,y){if(reduce)return;var r=face.getBoundingClientRect(),c=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1);c.className='px';c.width=r.width*dpr;c.height=r.height*dpr;face.appendChild(c);var g=c.getContext('2d'),col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#888',gap=9*dpr,ox=(x-r.left)*dpr,oy=(y-r.top)*dpr,max=Math.hypot(Math.max(ox,c.width-ox),Math.max(oy,c.height-oy)),t0=performance.now();g.fillStyle=col;(function f(now){var t=(now-t0)/900;g.clearRect(0,0,c.width,c.height);for(var px=gap/2;px<c.width;px+=gap)for(var py=gap/2;py<c.height;py+=gap){var k=t-Math.hypot(px-ox,py-oy)/max*.6;if(k>0&&k<.4){var a=Math.sin(k/.4*Math.PI);g.globalAlpha=a*.55;var sz=(1+a*1.6)*dpr;g.fillRect(px-sz/2,py-sz/2,sz,sz)}}if(t<1.05)requestAnimationFrame(f);else c.remove()})(t0)}
+document.querySelectorAll('.gc .face').forEach(function(f){f.addEventListener('pointerdown',function(e){shimmer(f,e.clientX,e.clientY)});f.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')shimmer(f,e.clientX,e.clientY)})});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* exec words light up as you scroll */
+var words=[].slice.call(document.querySelectorAll('#exec .w'));
+function lightExec(){var r=$('#exec').getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));var n=reduce?words.length:Math.round(p*words.length);words.forEach(function(w,i){w.classList.toggle('lit',i<n)})}
+/* chapter bar + progress */
+var links=[].slice.call(document.querySelectorAll('.bar a'));
+var barIn=$('.bar .in'),navLock=0,navT;
+function centerChip(a,smooth){barIn.scrollTo({left:a.offsetLeft-(barIn.clientWidth-a.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'})}
+function setChip(id,smooth){links.forEach(function(a){var on=a.dataset.c===id;if(on&&!a.classList.contains('on'))centerChip(a,smooth);a.classList.toggle('on',on)})}
+function goTo(el,id){if(!el)return;navLock=1;clearTimeout(navT);if(id)setChip(id,true);var top=el.getBoundingClientRect().top+scrollY-($('.bar').offsetHeight+6);window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});var done=function(){navLock=0;removeEventListener('scrollend',done);onScroll()};addEventListener('scrollend',done);navT=setTimeout(done,1600)}
+links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();goTo(document.getElementById(a.dataset.c),a.dataset.c)})});
+function onScroll(){var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform='scaleX('+(y/max)+')';if(!navLock){var cur=null;CH.slice(1).forEach(function(c){var el=document.getElementById(c[0]);if(el&&el.getBoundingClientRect().top<140)cur=c[0]});setChip(cur,true)}lightExec()}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* wheel */
+var W=P.wheel,N=W.length,R=170,cx=200,cy=200,svg=$('#wsvg'),mode='both';
+function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]}
+function poly(k,t){return W.map(function(w,i){return pt(i,w[k]*t).join(',')}).join(' ')}
+var s='';for(var r=2;r<=10;r+=2)s+='<polygon class="ring" points="'+W.map(function(w,i){return pt(i,r).join(',')}).join(' ')+'"/>';
+W.forEach(function(w,i){var p=pt(i,10),l=pt(i,11.6);s+='<line class="axis" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'"/>';var anc=Math.abs(l[0]-cx)<10?'middle':(l[0]>cx?'start':'end');s+='<text class="lbl" data-i="'+i+'" x="'+l[0]+'" y="'+(l[1]+4)+'" text-anchor="'+anc+'" tabindex="0" role="button">'+esc(w[0])+'</text>'});
+s+='<polygon class="goal" id="pg"/><polygon class="now" id="pn"/>';
+svg.innerHTML=s;
+function draw(t){$('#pg').setAttribute('points',poly(2,t));$('#pn').setAttribute('points',poly(1,t));$('#pg').style.display=mode==='now'?'none':'';$('#pn').style.display=mode==='goal'?'none':''}
+draw(reduce?1:0);
+var drawn=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!drawn){drawn=true;if(reduce){draw(1);fillGaps();return}var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-t,3);draw(e);if(t<1)requestAnimationFrame(f)})(t0);fillGaps()}},{threshold:.3}).observe(svg);
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw(1)}});
+var order=W.map(function(w,i){return [i,w[2]-w[1]]}).sort(function(a,b){return b[1]-a[1]});
+$('#gaps').innerHTML='<li style="border:0;padding-top:0"><span class="sub" style="margin:0">Biggest gaps first</span></li>'+order.map(function(o){var w=W[o[0]];return '<li><b>'+esc(w[0])+'</b><span class="soft">'+w[1]+' → '+w[2]+' (+'+o[1]+')</span><span class="track"><i class="g" data-w="'+w[2]*10+'"></i><i class="n" data-w="'+w[1]*10+'"></i></span></li>'}).join('');
+function fillGaps(){document.querySelectorAll('#gaps .track i').forEach(function(i){i.style.width=i.dataset.w+'%'})}
+document.querySelectorAll('#gaps .track i').forEach(function(i){i.style.width='0'});
+function openArea(i){var a=document.getElementById('area-'+i);toggle(a,true);goTo(a,'areas')}
+svg.addEventListener('click',function(e){var t=e.target.closest('.lbl');if(t)openArea(+t.dataset.i)});
+svg.addEventListener('keydown',function(e){var t=e.target.closest('.lbl');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openArea(+t.dataset.i)}});
+/* goal cards */
+document.querySelectorAll('.gc').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.classList.toggle('f')}})});
+/* areas */
+function toggle(a,force){var o=force!==undefined?force:!a.classList.contains('open');a.classList.toggle('open',o);a.querySelector('button').setAttribute('aria-expanded',o);if(o&&force===undefined){var t=a.getBoundingClientRect().top;if(t<60||t>innerHeight*.45)goTo(a)}}
+document.querySelectorAll('.area>button').forEach(function(b){b.onclick=function(){toggle(b.parentNode)}});
+toggle($('#area-0'),true);
+/* habits ticks (today only) */
+var today=new Date().toISOString().slice(0,10);ST.ticks=ST.ticks||{};ST.ticks[today]=ST.ticks[today]||{};
+document.querySelectorAll('.chk').forEach(function(c){var k=c.dataset.h;c.setAttribute('aria-pressed',!!ST.ticks[today][k]);c.onclick=function(){var on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);if(on)ST.ticks[today][k]=1;else delete ST.ticks[today][k];save();}});
+/* secret */
+var sec=$('.secret');function reveal(){sec.classList.toggle('show')}sec.onclick=reveal;sec.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+/* timeline */
+var y0=new Date(P.year,0,1),y1=new Date(P.year,11,31),span=y1-y0,col={c:'var(--accent)',r:'var(--line)',h:'var(--accent2)'};
+var tl='<div class="rail">'+P.seasons.map(function(s){var w=(new Date(s[2])-new Date(s[1])+864e5)/span*100;return '<i style="width:'+w+'%;background:'+col[s[4]]+';opacity:'+(s[4]==='c'?1:.8)+'" title="'+esc(s[0])+'"></i>'}).join('')+'</div>';
+var now=new Date(),pos=Math.max(0,Math.min(1,(now-y0)/span)),label=now<y0?'Starts 1 Jan':(now>y1?'Year complete':'Today');
+tl+='<div class="today'+(pos<.08?' lft':pos>.92?' rgt':'')+'" style="left:'+(pos*100)+'%" data-l="'+label+'"></div>';
+tl+='<div class="legend">'+P.seasons.map(function(s){var d=function(x){return new Date(x).toLocaleDateString('en-AU',{day:'numeric',month:'short'})};return '<div><b><span class="sw" style="background:'+col[s[4]]+'"></span>'+esc(s[0])+'</b><small>'+d(s[1])+' to '+d(s[2])+'</small><p class="soft" style="margin:6px 0 0;font-size:.9rem">'+esc(s[3])+'</p></div>'}).join('')+'</div>';
+$('#tl').innerHTML=tl;
+/* 5% reflection */
+var FEEL=['Joy','Grateful','Proud','Calm','Excited','Tired','Anxious','Frustrated','Hopeful','Overwhelmed','Loved','Restless'];
+var mk=new Date().toISOString().slice(0,7);ST.refl=ST.refl||{};ST.refl[mk]=ST.refl[mk]||{feel:[]};var RF=ST.refl[mk];
+$('#feel').innerHTML=FEEL.map(function(f){return '<button aria-pressed="'+(RF.feel.indexOf(f)>-1)+'">'+f+'</button>'}).join('');
+$('#feel').onclick=function(e){var b=e.target.closest('button');if(!b)return;var f=b.textContent,i=RF.feel.indexOf(f);if(i>-1)RF.feel.splice(i,1);else if(RF.feel.length<5)RF.feel.push(f);b.setAttribute('aria-pressed',RF.feel.indexOf(f)>-1);save()};
+document.querySelectorAll('#refl textarea').forEach(function(t){t.value=RF[t.dataset.k]||'';t.oninput=function(){RF[t.dataset.k]=t.value;save()}});
+</script>
+</body>
+</html>
