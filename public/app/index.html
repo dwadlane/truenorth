@@ -202,6 +202,11 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
 /* Card screen */
 .bigcard .tc-theme{font-size:2.8rem}
 html[data-theme="midnight"] .bigcard .tc-theme{font-size:3.2rem}
+.tc-theme{overflow-wrap:anywhere}
+html .tc-theme.lg{font-size:1.8rem}html .tc-theme.xl{font-size:1.45rem}
+html[data-theme="midnight"] .tc-theme.lg{font-size:2.1rem}html[data-theme="midnight"] .tc-theme.xl{font-size:1.7rem}
+html .bigcard .tc-theme.lg{font-size:2.3rem}html .bigcard .tc-theme.xl{font-size:1.85rem}
+html[data-theme="midnight"] .bigcard .tc-theme.lg{font-size:2.6rem}html[data-theme="midnight"] .bigcard .tc-theme.xl{font-size:2.1rem}
 .emblem{width:84px;height:84px;align-self:center}
 .bigcard{padding:30px 24px 26px;gap:14px}
 .creed{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem;line-height:1.35;font-style:italic}
@@ -627,7 +632,7 @@ function themeCard(big){
   var h='<div class="tcard'+(big?' bigcard':'')+'">';
   if(big)h+=compass('');
   h+='<div class="eyebrow">'+esc(P.title?P.title:'Theme Card')+'</div>';
-  h+='<div class="tc-theme">'+esc(P.theme||'')+'</div>';
+  var tl=String(P.theme||'').length;h+='<div class="tc-theme'+(tl>16?' xl':tl>11?' lg':'')+'">'+esc(P.theme||'')+'</div>';
   if(P.vision)h+='<div class="tc-vision">'+esc(P.vision)+'</div>';
   if(big&&P.creed)h+='<div class="creed">'+esc(P.creed)+'</div>';
   if(P.keys&&P.keys.length)h+='<div class="tc-keys">'+P.keys.map(function(k){return '<span>'+esc(k)+'</span>'}).join('')+'</div>';
